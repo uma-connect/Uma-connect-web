@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ログイン | UMA CONNECT</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f5f5f5;
+  color: #164734;
+}
+
+header {
+  background: #164734;
+  color: #ffffff;
+  padding: 24px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 28px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px #00000010;
+}
+
+h2, p {
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.login {
+  background: #164734;
+  color: white;
+}
+
+.register {
+  background: #d4af37;
+  color: #164734;
+}
+
+.logout {
+  background: #eeeeee;
+  color: #164734;
+}
+
+a {
+  color: #164734;
+}
+
+#message {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🏇 UMA CONNECT</header>
+
+<div class="container">
+
+<h2>会員ログイン</h2>
+<p>競馬が好き。だから、つながる。</p>
+
+<div id="authForm">
+
+<input type="email" id="email"
+placeholder="メールアドレス"
+autocomplete="email">
+
+<input type="password" id="password"
+placeholder="パスワード（8文字以上）">
+
+<button class="login" onclick="login()">
+ログイン
+</button>
+
+<button class="register" onclick="register()">
+新規会員登録
+</button>
+
+</div>
+
+<div id="member" hidden>
+<p>ログイン中</p>
+<button class="logout" onclick="logout()">
+ログアウト
+</button>
+</div>
+
+<p id="message" role="status"></p>
+
+<p><a href="index.html">
+トップページに戻る
+</a></p>
+
+</div>
+
+<script>
+const SUPABASE_URL = "https://bwgejfnzggbbwgpsbnkg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_UiUJen86MkJyin7r75eZug_2mc6GZ1b";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+function showMessage(text) {
+  document.getElementById("message").textContent = text;
+}
+
+function updateScreen(session) {
+  document.getElementById("authForm").hidden = !!session;
+  document.getElementById("member").hidden = !session;
+}
+
+function credentials() {
+  return {
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value
+  };
+}
+
+async function register() {
+  const { email, password } = credentials();
+
+  if (!email || password.length < 8) {
+    showMessage("メールアドレスと8文字以上のパスワードを入力してください。");
+    return;
+  }
+
+  try {
+    const { error } = await client.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: new URL("login.html", location.href).href
+      }
+    });
+
+    showMessage(error
+      ? "登録できませんでした：" + error.message
+      : "確認メールをご確認ください。");
+  } catch {
+    showMessage("通信エラーが発生しました。");
+  }
+}
+
+async function login() {
+  try {
+    const { error } = await client.auth.signInWithPassword(
+      credentials()
+    );
+
+    showMessage(error
+      ? "ログインできませんでした：" + error.message
+      : "ログイン成功！");
+  } catch {
+    showMessage("通信エラーが発生しました。");
+  }
+}
+
+async function logout() {
+  const { error } = await client.auth.signOut();
+
+  showMessage(error
+    ? "ログアウトできませんでした。"
+    : "ログアウトしました。");
+}
+
+client.auth.onAuthStateChange((event, session) => {
+  updateScreen(session);
+});
+</script>
+
+</body>
+</html>
