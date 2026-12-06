@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マイページ | UMA CONNECT</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #214333;
+  font-family: sans-serif;
+}
+
+header {
+  background: #214333;
+  color: white;
+  padding: 25px;
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+h1, .avatar {
+  text-align: center;
+}
+
+.avatar {
+  font-size: 65px;
+  margin: 20px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  background: #ccac47;
+  color: #214333;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+a {
+  color: #214333;
+}
+
+.center {
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>🏇 UMA CONNECT</header>
+
+<main>
+<h1>マイページ</h1>
+
+<div class="avatar">👤</div>
+
+<p id="message" role="status"></p>
+
+<div id="profile" hidden>
+
+<label>ニックネーム</label>
+<input id="username" maxlength="30"
+placeholder="ニックネームを入力">
+
+<label>推し馬</label>
+<input id="favorite_horse" maxlength="100"
+placeholder="好きな競走馬を入力">
+
+<label>自己紹介</label>
+<textarea id="bio" rows="5" maxlength="500"
+placeholder="自己紹介を入力"></textarea>
+
+<button onclick="saveProfile()">
+プロフィールを保存
+</button>
+
+</div>
+
+<p class="center">
+<a href="login.html">ログイン画面</a>
+</p>
+
+<p class="center">
+<a href="index.html">トップページに戻る</a>
+</p>
+
+</main>
+
+<script>
+
+const SUPABASE_URL = "https://bwgejfnzggbbwgpsbnkg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_UiUJen86MkJyin7r75eZug_2mc6GZ1b";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+
+function showMessage(text) {
+  document.getElementById("message").textContent = text;
+}
+
+async function loadProfile() {
+
+  const { data, error } = await client.auth.getUser();
+
+  if (error || !data.user) {
+    showMessage("ログインしてください。");
+    return;
+  }
+
+  currentUser = data.user;
+
+  document.getElementById("profile").hidden = false;
+
+  const result = await client
+    .from("profiles")
+    .select("username,favorite_horse,bio")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (result.error) {
+    showMessage("読み込みエラー：" + result.error.message);
+    return;
+  }
+
+  if (result.data) {
+    document.getElementById("username").value =
+      result.data.username || "";
+
+    document.getElementById("favorite_horse").value =
+      result.data.favorite_horse || "";
+
+    document.getElementById("bio").value =
+      result.data.bio || "";
+  }
+}
+
+async function saveProfile() {
+
+  if (!currentUser) return;
+
+  const username =
+    document.getElementById("username").value.trim();
+
+  if (!username) {
+    showMessage("ニックネームを入力してください。");
+    return;
+  }
+
+  const { error } = await client
+    .from("profiles")
+    .upsert({
+      id: currentUser.id,
+      username: username,
+      favorite_horse:
+        document.getElementById("favorite_horse").value.trim(),
+      bio:
+        document.getElementById("bio").value.trim()
+    });
+
+  if (error) {
+    showMessage("保存エラー：" + error.message);
+  } else {
+    showMessage("プロフィールを保存しました！");
+  }
+}
+
+loadProfile();
+
+</script>
+
+</body>
+</html>
