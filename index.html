@@ -7,105 +7,185 @@
 <title>UMA CONNECT</title>
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: sans-serif;
-  background: #103d2d;
-  color: white;
+  background: #ffffff;
+  color: #164734;
 }
+
 header {
   padding: 22px;
-  border-bottom: 1px solid #46745c;
-  font-size: 24px;
+  text-align: center;
+  border-bottom: 3px solid #b99a50;
+  font-size: 26px;
   font-weight: bold;
+  letter-spacing: 2px;
 }
+
 main {
   max-width: 900px;
   margin: auto;
-  padding: 24px;
+  padding: 20px;
 }
+
 .hero {
   text-align: center;
-  padding: 40px 0;
+  padding: 45px 10px;
 }
+
 .hero small {
-  color: #e6cf8c;
-  letter-spacing: 2px;
+  color: #96752d;
+  letter-spacing: 3px;
 }
-h1 {
-  font-size: clamp(28px, 6vw, 46px);
-  line-height: 1.5;
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.6;
 }
-.menu {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+
+.hero p {
+  color: #666;
+  font-size: 14px;
 }
-.item {
-  background: #20543e;
-  border: 1px solid #46745c;
+
+.notice {
+  background: #f7f3e8;
+  border: 1px solid #d8c69b;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-title {
+  text-align: center;
+  margin: 30px 0 20px;
+}
+
+details {
+  background: white;
+  border: 1px solid #d8c69b;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+summary {
+  padding: 22px;
+  font-size: 21px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.content {
+  padding: 0 22px 22px;
+  color: #555;
+  line-height: 2;
+}
+
+.premium {
+  background: #164734;
+  color: white;
   border-radius: 16px;
-  padding: 25px 10px;
+  padding: 30px 20px;
   text-align: center;
+  margin-top: 35px;
 }
-.item span {
-  font-size: 32px;
+
+.premium h2 {
+  color: #dfc17c;
 }
-.item h2 {
-  font-size: 18px;
-}
-.item p {
-  color: #c4dbcc;
-  font-size: 13px;
-}
+
 footer {
+  padding: 30px 15px;
   text-align: center;
-  padding: 30px;
+  color: #777;
   font-size: 12px;
 }
 </style>
 </head>
+
 <body>
 
-<header>🏇 UMA CONNECT</header>
+<header>
+  🏇 UMA CONNECT
+</header>
 
 <main>
+
 <section class="hero">
-<small>HORSE RACING COMMUNITY</small>
-<h1>競馬が好き。<br>だから、つながる。</h1>
-<p>競馬好きのための総合プラットフォーム</p>
+  <small>HORSE RACING COMMUNITY</small>
+  <h1>競馬が好き。<br>だから、つながる。</h1>
+  <p>競馬好きのための総合プラットフォーム</p>
 </section>
 
-<section class="menu">
-
-<div class="item">
-<span>💬</span>
-<h2>みんなの広場</h2>
-<p>準備中</p>
-</div>
-
-<div class="item">
-<span>🏇</span>
-<h2>レース広場</h2>
-<p>準備中</p>
-</div>
-
-<div class="item">
-<span>❤️</span>
-<h2>馬 LOVE</h2>
-<p>準備中</p>
-</div>
-
-<div class="item">
-<span>🏆</span>
-<h2>予想大会</h2>
-<p>準備中</p>
-</div>
-
+<section class="notice">
+  <strong>COMING SOON</strong>
+  <p>有馬記念 プレリリース予定</p>
+  <p>2027年 金杯 正式リリース予定</p>
 </section>
+
+<h2 class="section-title">5つの楽しみ方</h2>
+
+<details>
+  <summary>🤝 つながる</summary>
+  <div class="content">
+    みんなの広場<br>
+    コミュニティルーム<br>
+    競馬仲間募集
+  </div>
+</details>
+
+<details>
+  <summary>🏇 楽しむ</summary>
+  <div class="content">
+    レース広場<br>
+    馬 LOVE<br>
+    予想大会
+  </div>
+</details>
+
+<details>
+  <summary>📚 学ぶ</summary>
+  <div class="content">
+    競馬脳<br>
+    競馬王
+  </div>
+</details>
+
+<details>
+  <summary>💬 語る</summary>
+  <div class="content">
+    ピックアップジョッキー<br>
+    歴戦の騎手達<br>
+    あの騎乗を語ろう
+  </div>
+</details>
+
+<details>
+  <summary>📷 残す</summary>
+  <div class="content">
+    フォトルーム<br>
+    推し馬ルーム<br>
+    観戦記録・競馬日記
+  </div>
+</details>
+
+<section class="premium">
+  <h2>👑 UMA CONNECT PREMIUM</h2>
+  <p>もっと深く、もっと楽しく。</p>
+  <h3>月額300円（予定）</h3>
+  <p>有料会員サービス準備中</p>
+  <small>現在、登録・課金は行っておりません。</small>
+</section>
+
 </main>
 
-<footer>© 2026 UMA CONNECT</footer>
+<footer>
+  © 2026 UMA CONNECT
+</footer>
 
 </body>
 </html>
