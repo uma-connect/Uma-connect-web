@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>みんなの広場 | UMA CONNECT</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 * {
@@ -75,20 +76,39 @@ button {
   font-size: 16px;
   font-weight: bold;
   margin-top: 12px;
+  cursor: pointer;
 }
 
 button:disabled {
   opacity: 0.65;
+  cursor: default;
 }
 
 .post {
   border-top: 1px solid #eee;
   padding: 15px 0;
   line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.post p {
+  white-space: pre-wrap;
+}
+
+.delete {
+  width: auto;
+  background: #eeeeee;
+  color: #a33;
+  font-size: 12px;
+  padding: 8px 16px;
 }
 
 small {
   color: #777;
+}
+
+a {
+  color: #164734;
 }
 
 .home {
@@ -128,22 +148,39 @@ footer {
 <section class="card">
   <h2>✏️ 投稿する</h2>
 
-  <textarea disabled
-    placeholder="今日の競馬について語ろう！">
-</textarea>
+  <p id="memberStatus">確認中...</p>
 
-  <button disabled>投稿する（準備中）</button>
+  <div id="loginGuide" hidden>
+    <p>投稿・閲覧にはログインが必要です。</p>
+    <a href="login.html">ログイン・新規会員登録</a>
+  </div>
 
-  <p>
-    <small>
-      会員登録・投稿機能は現在開発中です。
-    </small>
-  </p>
+  <div id="postForm" hidden>
+
+    <textarea id="content" maxlength="1000"
+      placeholder="今日の競馬について語ろう！"></textarea>
+
+    <small id="counter">0 / 1000文字</small>
+
+    <button id="postButton" onclick="createPost()">
+      投稿する
+    </button>
+
+    <p>
+      <small>
+        みんなが楽しめる広場にしましょう。
+      </small>
+    </p>
+
+  </div>
+
+  <p id="message" role="status"></p>
+
 </section>
 
 <section class="card">
   <h2>💬 みんなの投稿</h2>
-  <p>みんなの投稿をお楽しみに！</p>
+  <div id="posts">読み込み中...</div>
 </section>
 
 <section class="card">
@@ -154,13 +191,9 @@ footer {
     <br>
     <small>2026年12月6日</small>
 
-    <p>
-      UMA CONNECTへようこそ！
-    </p>
+    <p>UMA CONNECTへようこそ！</p>
 
-    <p>
-      競馬が好き。だから、つながる。
-    </p>
+    <p>競馬が好き。だから、つながる。</p>
 
     <p>
       競馬ファンのみなさんが楽しく交流できる
@@ -174,6 +207,10 @@ footer {
   </div>
 </section>
 
+<a class="home" href="mypage.html">
+  👤 マイページ
+</a>
+
 <a class="home" href="index.html">
   ← トップページに戻る
 </a>
@@ -183,6 +220,240 @@ footer {
 <footer>
   © 2026 UMA CONNECT
 </footer>
+
+<script>
+
+const SUPABASE_URL =
+  "https://bwgejfnzggbbwgpsbnkg.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_UiUJen86MkJyin7r75eZug_2mc6GZ1b";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+
+const content = document.getElementById("content");
+const postButton = document.getElementById("postButton");
+
+function showMessage(text) {
+  document.getElementById("message").textContent = text;
+}
+
+content.addEventListener("input", () => {
+  document.getElementById("counter").textContent =
+    content.value.length + " / 1000文字";
+});
+
+async function initialize() {
+
+  try {
+
+    const { data, error } = await client.auth.getUser();
+
+    if (error || !data.user) {
+
+      document.getElementById("memberStatus").textContent =
+        "ゲスト";
+
+      document.getElementById("loginGuide").hidden = false;
+
+      document.getElementById("posts").textContent =
+        "ログインすると投稿を閲覧できます。";
+
+      return;
+    }
+
+    currentUser = data.user;
+
+    document.getElementById("memberStatus").textContent =
+      "ログイン中";
+
+    document.getElementById("postForm").hidden = false;
+
+    await loadPosts();
+
+  } catch {
+
+    showMessage("通信エラーが発生しました。");
+
+  }
+}
+
+async function createPost() {
+
+  if (!currentUser) return;
+
+  const text = content.value.trim();
+
+  if (!text || text.length > 1000) {
+    showMessage("1〜1000文字で入力してください。");
+    return;
+  }
+
+  postButton.disabled = true;
+
+  try {
+
+    const { error } = await client
+      .from("posts")
+      .insert({
+        user_id: currentUser.id,
+        content: text
+      });
+
+    if (error) {
+      showMessage("投稿できませんでした：" + error.message);
+      return;
+    }
+
+    content.value = "";
+
+    document.getElementById("counter").textContent =
+      "0 / 1000文字";
+
+    showMessage("投稿しました！");
+
+    await loadPosts();
+
+  } catch {
+
+    showMessage("通信エラーが発生しました。");
+
+  } finally {
+
+    postButton.disabled = false;
+
+  }
+}
+
+async function loadPosts() {
+
+  if (!currentUser) return;
+
+  const container = document.getElementById("posts");
+
+  try {
+
+    const { data, error } = await client
+      .from("posts")
+      .select("id,user_id,content,created_at")
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (error) {
+      container.textContent =
+        "読み込みエラー：" + error.message;
+      return;
+    }
+
+    container.replaceChildren();
+
+    if (!data.length) {
+      container.textContent =
+        "まだ投稿がありません。最初の投稿をしてみよう！";
+      return;
+    }
+
+    const userIds = [...new Set(
+      data.map(post => post.user_id)
+    )];
+
+    const profiles = await client
+      .from("profiles")
+      .select("id,username")
+      .in("id", userIds);
+
+    const names = new Map(
+      (profiles.data || []).map(profile =>
+        [profile.id, profile.username]
+      )
+    );
+
+    for (const post of data) {
+
+      const item = document.createElement("div");
+      item.className = "post";
+
+      const name = document.createElement("strong");
+
+      name.textContent =
+        names.get(post.user_id) || "競馬ファン";
+
+      const date = document.createElement("small");
+
+      date.textContent =
+        new Date(post.created_at).toLocaleString("ja-JP");
+
+      const body = document.createElement("p");
+      body.textContent = post.content;
+
+      item.append(
+        name,
+        document.createElement("br"),
+        date,
+        body
+      );
+
+      if (post.user_id === currentUser.id) {
+
+        const button = document.createElement("button");
+
+        button.className = "delete";
+        button.textContent = "削除";
+
+        button.onclick = () => deletePost(post.id);
+
+        item.appendChild(button);
+      }
+
+      container.appendChild(item);
+    }
+
+  } catch {
+
+    container.textContent = "読み込みに失敗しました。";
+
+  }
+}
+
+async function deletePost(id) {
+
+  if (!currentUser) return;
+
+  if (!confirm("この投稿を削除しますか？")) return;
+
+  try {
+
+    const { data, error } = await client
+      .from("posts")
+      .delete()
+      .eq("id", id)
+      .eq("user_id", currentUser.id)
+      .select("id");
+
+    if (error || !data.length) {
+      showMessage("削除できませんでした。");
+      return;
+    }
+
+    showMessage("投稿を削除しました。");
+
+    await loadPosts();
+
+  } catch {
+
+    showMessage("通信エラーが発生しました。");
+
+  }
+}
+
+initialize();
+
+</script>
 
 </body>
 </html>
