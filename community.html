@@ -118,6 +118,57 @@ button:disabled {
   border-color: #e9a6b2;
 }
 
+.comment-button {
+  width: auto;
+  background: #edf5ef;
+  color: #164734;
+  border: 1px solid #b9d1c0;
+  border-radius: 20px;
+  font-size: 14px;
+  padding: 8px 16px;
+}
+
+.comment-area {
+  background: #f8f8f5;
+  border: 1px solid #e1e5dc;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 16px;
+}
+
+.comment-area h3 {
+  font-size: 16px;
+  margin-top: 0;
+}
+
+.comment-area textarea {
+  height: 85px;
+  background: white;
+}
+
+.comment-item {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.comment-item p {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comment-send {
+  background: #164734;
+  font-size: 14px;
+}
+
+.comment-status {
+  font-size: 13px;
+  color: #666;
+}
+
 .delete {
   width: auto;
   background: #eeeeee;
@@ -353,6 +404,22 @@ async function createPost() {
   }
 }
 
+async function getNames(userIds) {
+
+  if (!userIds.length) return new Map();
+
+  const profiles = await client
+    .from("public_profiles")
+    .select("id,username")
+    .in("id", [...new Set(userIds)]);
+
+  return new Map(
+    (profiles.data || []).map(profile =>
+      [profile.id, profile.username]
+    )
+  );
+}
+
 async function getLikeState(postId) {
 
   const [total, mine] = await Promise.all([
@@ -405,8 +472,6 @@ async function updateLikeButton(button, postId) {
     button.onclick = () =>
       toggleLike(postId, state.liked, button);
 
-    button.disabled = false;
-
   } catch (error) {
 
     button.textContent = "いいね取得失敗";
@@ -414,6 +479,8 @@ async function updateLikeButton(button, postId) {
 
     button.onclick = () =>
       updateLikeButton(button, postId);
+
+  } finally {
 
     button.disabled = false;
 
@@ -449,12 +516,9 @@ async function toggleLike(postId, liked, button) {
 
     }
 
-    if (result.error) {
-
-      if (result.error.code !== "23505") {
-        throw result.error;
-      }
-
+    if (result.error &&
+        result.error.code !== "23505") {
+      throw result.error;
     }
 
   } catch (error) {
@@ -467,6 +531,293 @@ async function toggleLike(postId, liked, button) {
   } finally {
 
     await updateLikeButton(button, postId);
+
+  }
+}
+
+async function updateCommentCount(button, postId) {
+
+  try {
+
+    const { count, error } = await client
+      .from("post_comments")
+      .select("id", {
+        count: "exact",
+        head: true
+      })
+      .eq("post_id", postId);
+
+    if (error) throw error;
+
+    button.textContent =
+      "💬 " + (count || 0) + " コメント";
+
+  } catch {
+
+    button.textContent = "💬 コメント";
+
+  }
+}
+
+function createCommentArea(postId, commentButton) {
+
+  const area = document.createElement("div");
+  area.className = "comment-area";
+  area.hidden = true;
+
+  const heading = document.createElement("h3");
+  heading.textContent = "💬 コメント一覧";
+
+  const list = document.createElement("div");
+
+  const input = document.createElement("textarea");
+  input.maxLength = 500;
+  input.placeholder = "コメントを書こう！";
+  input.setAttribute("aria-label", "コメント");
+
+  const counter = document.createElement("small");
+  counter.textContent = "0 / 500文字";
+
+  input.addEventListener("input", () => {
+    counter.textContent =
+      input.value.length + " / 500文字";
+  });
+
+  const send = document.createElement("button");
+  send.className = "comment-send";
+  send.textContent = "コメントする";
+
+  const status = document.createElement("p");
+  status.className = "comment-status";
+  status.setAttribute("role", "status");
+
+  async function refreshComments() {
+
+    await loadComments(
+      postId,
+      list,
+      commentButton,
+      status
+    );
+
+  }
+
+  send.onclick = async () => {
+
+    if (!currentUser || send.disabled) return;
+
+    const text = input.value.trim();
+
+    if (!text || text.length > 500) {
+      status.textContent =
+        "1〜500文字で入力してください。";
+      return;
+    }
+
+    send.disabled = true;
+
+    try {
+
+      const { error } = await client
+        .from("post_comments")
+        .insert({
+          post_id: postId,
+          user_id: currentUser.id,
+          content: text
+        });
+
+      if (error) throw error;
+
+      input.value = "";
+      counter.textContent = "0 / 500文字";
+
+      status.textContent =
+        "コメントしました！";
+
+      await refreshComments();
+
+    } catch (error) {
+
+      status.textContent =
+        "コメントできませんでした：" +
+        (error.message || "通信エラー");
+
+    } finally {
+
+      send.disabled = false;
+
+    }
+  };
+
+  commentButton.setAttribute(
+    "aria-expanded",
+    "false"
+  );
+
+  commentButton.onclick = async () => {
+
+    area.hidden = !area.hidden;
+
+    commentButton.setAttribute(
+      "aria-expanded",
+      String(!area.hidden)
+    );
+
+    if (!area.hidden) {
+
+      list.textContent = "読み込み中...";
+
+      await refreshComments();
+
+    }
+  };
+
+  area.append(
+    heading,
+    list,
+    input,
+    counter,
+    send,
+    status
+  );
+
+  return area;
+}
+
+async function loadComments(
+  postId,
+  list,
+  commentButton,
+  status
+) {
+
+  try {
+
+    const { data, error } = await client
+      .from("post_comments")
+      .select("id,post_id,user_id,content,created_at")
+      .eq("post_id", postId)
+      .order("created_at", { ascending: true })
+      .limit(100);
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!data.length) {
+
+      const empty = document.createElement("p");
+
+      empty.textContent =
+        "まだコメントがありません。";
+
+      list.appendChild(empty);
+
+    } else {
+
+      const names = await getNames(
+        data.map(comment => comment.user_id)
+      );
+
+      for (const comment of data) {
+
+        const item = document.createElement("div");
+        item.className = "comment-item";
+
+        const name = document.createElement("strong");
+
+        name.textContent =
+          names.get(comment.user_id) || "競馬ファン";
+
+        const date = document.createElement("small");
+
+        date.textContent =
+          new Date(comment.created_at)
+            .toLocaleString("ja-JP");
+
+        const body = document.createElement("p");
+
+        body.textContent = comment.content;
+
+        item.append(
+          name,
+          document.createElement("br"),
+          date,
+          body
+        );
+
+        if (comment.user_id === currentUser.id) {
+
+          const remove = document.createElement("button");
+
+          remove.className = "delete";
+          remove.textContent = "コメント削除";
+
+          remove.onclick = async () => {
+
+            if (!confirm(
+              "このコメントを削除しますか？"
+            )) return;
+
+            remove.disabled = true;
+
+            try {
+
+              const { data, error } = await client
+                .from("post_comments")
+                .delete()
+                .eq("id", comment.id)
+                .eq("user_id", currentUser.id)
+                .select("id");
+
+              if (error) throw error;
+
+              if (!data || !data.length) {
+                throw new Error("削除できませんでした。");
+              }
+
+              status.textContent =
+                "コメントを削除しました。";
+
+              await loadComments(
+                postId,
+                list,
+                commentButton,
+                status
+              );
+
+            } catch (error) {
+
+              status.textContent =
+                "削除に失敗しました：" +
+                (error.message || "通信エラー");
+
+            } finally {
+
+              remove.disabled = false;
+
+            }
+          };
+
+          item.appendChild(remove);
+
+        }
+
+        list.appendChild(item);
+
+      }
+    }
+
+    await updateCommentCount(
+      commentButton,
+      postId
+    );
+
+  } catch (error) {
+
+    list.textContent =
+      "コメント読み込みエラー：" +
+      (error.message || "通信エラー");
 
   }
 }
@@ -499,19 +850,8 @@ async function loadPosts() {
       return;
     }
 
-    const userIds = [...new Set(
+    const names = await getNames(
       data.map(post => post.user_id)
-    )];
-
-    const profiles = await client
-      .from("public_profiles")
-      .select("id,username")
-      .in("id", userIds);
-
-    const names = new Map(
-      (profiles.data || []).map(profile =>
-        [profile.id, profile.username]
-      )
     );
 
     for (const post of data) {
@@ -550,6 +890,14 @@ async function loadPosts() {
 
       actions.appendChild(likeButton);
 
+      const commentButton =
+        document.createElement("button");
+
+      commentButton.className = "comment-button";
+      commentButton.textContent = "💬 コメント";
+
+      actions.appendChild(commentButton);
+
       if (post.user_id === currentUser.id) {
 
         const button = document.createElement("button");
@@ -565,9 +913,18 @@ async function loadPosts() {
 
       item.appendChild(actions);
 
+      const commentArea = createCommentArea(
+        post.id,
+        commentButton
+      );
+
+      item.appendChild(commentArea);
+
       container.appendChild(item);
 
       updateLikeButton(likeButton, post.id);
+
+      updateCommentCount(commentButton, post.id);
 
     }
 
@@ -594,7 +951,12 @@ async function deletePost(id) {
       .select("id");
 
     if (error || !data || !data.length) {
-      showMessage("削除できませんでした。");
+
+      showMessage(
+        "削除できませんでした。" +
+        (error ? error.message : "")
+      );
+
       return;
     }
 
