@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>運営管理本部 | UMA CONNECT</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f8f8f5;
+  color: #164734;
+  font-family: sans-serif;
+}
+header {
+  background: #164734;
+  color: #dfc17c;
+  padding: 25px;
+  text-align: center;
+}
+header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+.count {
+  font-size: 36px;
+  font-weight: bold;
+}
+.report {
+  border-left: 4px solid #c5a059;
+  background: #faf9f5;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+button, .button {
+  display: inline-block;
+  background: #164734;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+[hidden] {
+  display: none !important;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>UMA CONNECT</h1>
+  <p>運営管理本部</p>
+  <small>ADMIN DASHBOARD</small>
+</header>
+
+<main>
+
+  <div class="card" id="message">
+    管理者権限を確認しています...
+  </div>
+
+  <section id="dashboard" hidden>
+
+    <div class="card">
+      <h2>通報件数</h2>
+      <div class="count" id="count">--</div>
+    </div>
+
+    <div class="card">
+      <h2>通報管理</h2>
+      <button id="refresh">最新情報に更新</button>
+      <div id="reports"></div>
+    </div>
+
+  </section>
+
+  <a class="button" href="community.html">
+    コミュニティへ戻る
+  </a>
+
+</main>
+
+<footer>
+  UMA CONNECT | Admin Ver.1.0
+</footer>
+
+<script>
+const SUPABASE_URL =
+  "https://bwgejfnzggbbwgpsbnkg.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_UiUJen86MkJyin7r75eZug_2mc6GZ1b";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const message = document.getElementById("message");
+const dashboard = document.getElementById("dashboard");
+const reports = document.getElementById("reports");
+const count = document.getElementById("count");
+
+let requestId = 0;
+
+async function loadAdmin() {
+  const current = ++requestId;
+
+  dashboard.hidden = true;
+  reports.replaceChildren();
+  count.textContent = "--";
+  message.textContent = "管理者権限を確認しています...";
+
+  try {
+    const { data, error } = await db.auth.getUser();
+
+    if (current !== requestId) return;
+
+    if (error || !data.user) {
+      message.textContent = "ログインしてください。";
+      return;
+    }
+
+    const admin = await db.rpc("is_admin");
+
+    if (current !== requestId) return;
+
+    if (admin.error) {
+      throw admin.error;
+    }
+
+    if (admin.data !== true) {
+      message.textContent =
+        "アクセス拒否：管理者専用ページです。";
+      return;
+    }
+
+    const result = await db
+      .from("post_reports")
+      .select(
+        "id,post_id,user_id,reason,details,status,created_at",
+        { count: "exact" }
+      )
+      .order("created_at", { ascending: false })
+      .limit(100);
+
+    if (current !== requestId) return;
+
+    if (result.error) {
+      throw result.error;
+    }
+
+    count.textContent = result.count ?? "--";
+
+    if (result.data.length === 0) {
+      reports.textContent = "現在、通報はありません。";
+    }
+
+    result.data.forEach(report => {
+      const item = document.createElement("div");
+      item.className = "report";
+
+      const date = new Date(report.created_at)
+        .toLocaleString("ja-JP");
+
+      item.textContent = [
+        "通報理由：" + (report.reason ?? ""),
+        "詳細：" + (report.details || "なし"),
+        "対応状況：" + (report.status ?? ""),
+        "通報日時：" + date,
+        "投稿ID：" + report.post_id,
+        "通報者ID：" + report.user_id
+      ].join("\n");
+
+      reports.appendChild(item);
+    });
+
+    message.textContent =
+      "管理者認証成功：運営管理本部へようこそ！";
+
+    dashboard.hidden = false;
+
+  } catch (error) {
+    if (current !== requestId) return;
+    dashboard.hidden = true;
+    message.textContent =
+      "情報の取得に失敗しました。再読み込みしてください。";
+    console.error(error);
+  }
+}
+
+document.getElementById("refresh")
+  .addEventListener("click", loadAdmin);
+
+db.auth.onAuthStateChange(() => {
+  dashboard.hidden = true;
+  reports.replaceChildren();
+  requestId++;
+  setTimeout(loadAdmin, 0);
+});
+</script>
+
+</body>
+</html>
