@@ -363,9 +363,9 @@ async function loadPosts() {
     )];
 
     const profiles = await client
-      .from("profiles")
-      .select("id,username")
-      .in("id", userIds);
+  .from("public_profiles")
+  .select("id,username")
+  .in("id", userIds);
 
     const names = new Map(
       (profiles.data || []).map(profile =>
