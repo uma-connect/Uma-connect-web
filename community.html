@@ -95,6 +95,29 @@ button:disabled {
   white-space: pre-wrap;
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.like {
+  width: auto;
+  background: #f5f5f5;
+  color: #666;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 14px;
+  padding: 8px 16px;
+}
+
+.like.active {
+  background: #fff0f2;
+  color: #c43b55;
+  border-color: #e9a6b2;
+}
+
 .delete {
   width: auto;
   background: #eeeeee;
@@ -330,6 +353,124 @@ async function createPost() {
   }
 }
 
+async function getLikeState(postId) {
+
+  const [total, mine] = await Promise.all([
+
+    client
+      .from("post_likes")
+      .select("post_id", {
+        count: "exact",
+        head: true
+      })
+      .eq("post_id", postId),
+
+    client
+      .from("post_likes")
+      .select("post_id")
+      .eq("post_id", postId)
+      .eq("user_id", currentUser.id)
+      .maybeSingle()
+
+  ]);
+
+  if (total.error) throw total.error;
+  if (mine.error) throw mine.error;
+
+  return {
+    count: total.count || 0,
+    liked: Boolean(mine.data)
+  };
+}
+
+async function updateLikeButton(button, postId) {
+
+  button.disabled = true;
+
+  try {
+
+    const state = await getLikeState(postId);
+
+    button.textContent =
+      (state.liked ? "❤️ " : "🤍 ") +
+      state.count + " いいね";
+
+    button.classList.toggle("active", state.liked);
+
+    button.setAttribute(
+      "aria-pressed",
+      String(state.liked)
+    );
+
+    button.onclick = () =>
+      toggleLike(postId, state.liked, button);
+
+    button.disabled = false;
+
+  } catch (error) {
+
+    button.textContent = "いいね取得失敗";
+    button.title = error.message || "";
+
+    button.onclick = () =>
+      updateLikeButton(button, postId);
+
+    button.disabled = false;
+
+  }
+}
+
+async function toggleLike(postId, liked, button) {
+
+  if (!currentUser || button.disabled) return;
+
+  button.disabled = true;
+
+  try {
+
+    let result;
+
+    if (liked) {
+
+      result = await client
+        .from("post_likes")
+        .delete()
+        .eq("post_id", postId)
+        .eq("user_id", currentUser.id);
+
+    } else {
+
+      result = await client
+        .from("post_likes")
+        .insert({
+          post_id: postId,
+          user_id: currentUser.id
+        });
+
+    }
+
+    if (result.error) {
+
+      if (result.error.code !== "23505") {
+        throw result.error;
+      }
+
+    }
+
+  } catch (error) {
+
+    showMessage(
+      "いいねの更新に失敗しました：" +
+      (error.message || "通信エラー")
+    );
+
+  } finally {
+
+    await updateLikeButton(button, postId);
+
+  }
+}
+
 async function loadPosts() {
 
   if (!currentUser) return;
@@ -363,9 +504,9 @@ async function loadPosts() {
     )];
 
     const profiles = await client
-  .from("public_profiles")
-  .select("id,username")
-  .in("id", userIds);
+      .from("public_profiles")
+      .select("id,username")
+      .in("id", userIds);
 
     const names = new Map(
       (profiles.data || []).map(profile =>
@@ -398,6 +539,17 @@ async function loadPosts() {
         body
       );
 
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const likeButton = document.createElement("button");
+
+      likeButton.className = "like";
+      likeButton.textContent = "🤍 読み込み中";
+      likeButton.disabled = true;
+
+      actions.appendChild(likeButton);
+
       if (post.user_id === currentUser.id) {
 
         const button = document.createElement("button");
@@ -407,10 +559,16 @@ async function loadPosts() {
 
         button.onclick = () => deletePost(post.id);
 
-        item.appendChild(button);
+        actions.appendChild(button);
+
       }
 
+      item.appendChild(actions);
+
       container.appendChild(item);
+
+      updateLikeButton(likeButton, post.id);
+
     }
 
   } catch {
@@ -435,7 +593,7 @@ async function deletePost(id) {
       .eq("user_id", currentUser.id)
       .select("id");
 
-    if (error || !data.length) {
+    if (error || !data || !data.length) {
       showMessage("削除できませんでした。");
       return;
     }
