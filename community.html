@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -56,14 +57,18 @@ main {
   margin-bottom: 20px;
 }
 
-textarea {
+textarea, select {
   width: 100%;
-  height: 110px;
   padding: 14px;
   border: 1px solid #ddd;
   border-radius: 10px;
   font-size: 16px;
   background: #f8f8f5;
+  font-family: inherit;
+}
+
+textarea {
+  height: 110px;
 }
 
 button {
@@ -128,7 +133,7 @@ button:disabled {
   padding: 8px 16px;
 }
 
-.comment-area {
+.comment-area, .report-area {
   background: #f8f8f5;
   border: 1px solid #e1e5dc;
   border-radius: 12px;
@@ -136,12 +141,13 @@ button:disabled {
   margin-top: 16px;
 }
 
-.comment-area h3 {
+.comment-area h3, .report-area h3 {
   font-size: 16px;
   margin-top: 0;
 }
 
-.comment-area textarea {
+.comment-area textarea,
+.report-area textarea {
   height: 85px;
   background: white;
 }
@@ -164,7 +170,7 @@ button:disabled {
   font-size: 14px;
 }
 
-.comment-status {
+.comment-status, .report-status {
   font-size: 13px;
   color: #666;
 }
@@ -175,6 +181,37 @@ button:disabled {
   color: #a33;
   font-size: 12px;
   padding: 8px 16px;
+}
+
+.report-button {
+  width: auto;
+  background: #f5f5f5;
+  color: #777;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 12px;
+  padding: 8px 16px;
+}
+
+.report-area {
+  background: #fffaf5;
+  border-color: #e5d6c7;
+}
+
+.report-area select {
+  background: white;
+  margin-bottom: 12px;
+}
+
+.report-send {
+  background: #164734;
+  font-size: 14px;
+}
+
+.report-cancel {
+  background: #eee;
+  color: #666;
+  font-size: 14px;
 }
 
 small {
@@ -201,6 +238,10 @@ footer {
   padding: 25px;
   font-size: 12px;
   color: #777;
+}
+
+[hidden] {
+  display: none !important;
 }
 </style>
 </head>
@@ -359,7 +400,7 @@ async function initialize() {
 
 async function createPost() {
 
-  if (!currentUser) return;
+  if (!currentUser || postButton.disabled) return;
 
   const text = content.value.trim();
 
@@ -822,6 +863,215 @@ async function loadComments(
   }
 }
 
+function createReportArea(post, reportButton) {
+
+  const area = document.createElement("div");
+  area.className = "report-area";
+  area.hidden = true;
+
+  const heading = document.createElement("h3");
+  heading.textContent = "🚩 投稿を通報する";
+
+  const guide = document.createElement("p");
+  guide.textContent =
+    "通報理由を選択してください。通報内容は運営確認用です。";
+
+  const reason = document.createElement("select");
+  reason.setAttribute("aria-label", "通報理由");
+
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "通報理由を選択";
+  placeholder.disabled = true;
+  placeholder.selected = true;
+
+  reason.appendChild(placeholder);
+
+  const reasons = [
+    "誹謗中傷",
+    "迷惑行為",
+    "スパム・宣伝",
+    "不適切な内容",
+    "その他"
+  ];
+
+  for (const value of reasons) {
+
+    const option = document.createElement("option");
+
+    option.value = value;
+    option.textContent = value;
+
+    reason.appendChild(option);
+
+  }
+
+  const details = document.createElement("textarea");
+
+  details.maxLength = 1000;
+  details.placeholder = "詳細を入力（任意）";
+  details.setAttribute("aria-label", "通報の詳細");
+
+  const counter = document.createElement("small");
+  counter.textContent = "0 / 1000文字";
+
+  details.addEventListener("input", () => {
+
+    counter.textContent =
+      details.value.length + " / 1000文字";
+
+  });
+
+  const send = document.createElement("button");
+  send.className = "report-send";
+  send.textContent = "通報する";
+
+  const cancel = document.createElement("button");
+  cancel.className = "report-cancel";
+  cancel.textContent = "キャンセル";
+
+  const status = document.createElement("p");
+  status.className = "report-status";
+  status.setAttribute("role", "status");
+
+  let submitted = false;
+
+  reportButton.setAttribute("aria-expanded", "false");
+
+  reportButton.onclick = () => {
+
+    area.hidden = !area.hidden;
+
+    reportButton.setAttribute(
+      "aria-expanded",
+      String(!area.hidden)
+    );
+
+  };
+
+  cancel.onclick = () => {
+
+    area.hidden = true;
+
+    reportButton.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+  };
+
+  function finishReport(message) {
+
+    submitted = true;
+
+    status.textContent = message;
+
+    reportButton.textContent = "🚩 通報済み";
+
+    reason.hidden = true;
+    details.hidden = true;
+    counter.hidden = true;
+    send.hidden = true;
+    guide.hidden = true;
+
+    cancel.textContent = "閉じる";
+
+  }
+
+  send.onclick = async () => {
+
+    if (!currentUser ||
+        send.disabled ||
+        submitted) return;
+
+    if (post.user_id === currentUser.id) return;
+
+    if (!reasons.includes(reason.value)) {
+
+      status.textContent =
+        "通報理由を選択してください。";
+
+      return;
+    }
+
+    const text = details.value.trim();
+
+    if (text.length > 1000) {
+
+      status.textContent =
+        "詳細は1000文字以内で入力してください。";
+
+      return;
+    }
+
+    if (!confirm(
+      "この投稿を運営に通報しますか？"
+    )) return;
+
+    send.disabled = true;
+
+    status.textContent = "送信中...";
+
+    try {
+
+      const { error } = await client
+        .from("post_reports")
+        .insert({
+          post_id: post.id,
+          user_id: currentUser.id,
+          reason: reason.value,
+          details: text || null
+        });
+
+      if (error) {
+
+        if (error.code === "23505") {
+
+          finishReport(
+            "この投稿はすでに通報済みです。"
+          );
+
+          return;
+        }
+
+        throw error;
+
+      }
+
+      details.value = "";
+
+      finishReport(
+        "通報を受け付けました。ありがとうございます。"
+      );
+
+    } catch (error) {
+
+      status.textContent =
+        "通報できませんでした。時間をおいて再度お試しください。";
+
+      console.error("Report error:", error);
+
+    } finally {
+
+      send.disabled = false;
+
+    }
+  };
+
+  area.append(
+    heading,
+    guide,
+    reason,
+    details,
+    counter,
+    send,
+    cancel,
+    status
+  );
+
+  return area;
+}
+
 async function loadPosts() {
 
   if (!currentUser) return;
@@ -898,6 +1148,8 @@ async function loadPosts() {
 
       actions.appendChild(commentButton);
 
+      let reportArea = null;
+
       if (post.user_id === currentUser.id) {
 
         const button = document.createElement("button");
@@ -909,6 +1161,21 @@ async function loadPosts() {
 
         actions.appendChild(button);
 
+      } else {
+
+        const reportButton =
+          document.createElement("button");
+
+        reportButton.className = "report-button";
+        reportButton.textContent = "🚩 通報";
+
+        actions.appendChild(reportButton);
+
+        reportArea = createReportArea(
+          post,
+          reportButton
+        );
+
       }
 
       item.appendChild(actions);
@@ -919,6 +1186,10 @@ async function loadPosts() {
       );
 
       item.appendChild(commentArea);
+
+      if (reportArea) {
+        item.appendChild(reportArea);
+      }
 
       container.appendChild(item);
 
