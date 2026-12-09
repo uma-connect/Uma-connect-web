@@ -168,7 +168,7 @@ async function loadAdmin() {
     const result = await db
       .from("post_reports")
       .select(
-        "id,post_id,user_id,reason,details,status,created_at",
+        "id,post_id,user_id,reason,details,status,created_at,posts(content)",
         { count: "exact" }
       )
       .order("created_at", { ascending: false })
@@ -186,6 +186,7 @@ async function loadAdmin() {
       reports.textContent = "現在、通報はありません。";
     }
 
+
     result.data.forEach(report => {
       const item = document.createElement("div");
       item.className = "report";
@@ -193,42 +194,75 @@ async function loadAdmin() {
       const date = new Date(report.created_at)
         .toLocaleString("ja-JP");
 
+      const statusNames = {
+        pending: "未対応",
+        resolved: "対応済み",
+        dismissed: "却下"
+      };
+
       item.textContent = [
         "通報理由：" + (report.reason ?? ""),
         "詳細：" + (report.details || "なし"),
-        "対応状況：" + (report.status ?? ""),
+        "対応状況：" +
+          (statusNames[report.status] ?? report.status),
         "通報日時：" + date,
         "投稿ID：" + report.post_id,
-        "通報者ID：" + report.user_id
+        "通報者ID：" + report.user_id,
+        "",
+        "【通報された投稿】",
+        report.posts?.content ?? "投稿を取得できません"
       ].join("\n");
+
+      if (report.status === "pending") {
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.flexWrap = "wrap";
+        actions.style.gap = "10px";
+        actions.style.marginTop = "15px";
+
+        function addButton(label, status, color) {
+          const button = document.createElement("button");
+          button.textContent = label;
+          button.style.background = color;
+
+          button.addEventListener("click", async () => {
+            if (!confirm(label + "でよろしいですか？")) return;
+
+            const buttons = actions.querySelectorAll("button");
+            buttons.forEach(b => b.disabled = true);
+
+            try {
+              const { data, error } = await db
+                .from("post_reports")
+                .update({ status: status })
+                .eq("id", report.id)
+                .eq("status", "pending")
+                .select("id");
+
+              if (error) throw error;
+
+              if (!data || data.length !== 1) {
+                throw new Error("更新対象がありません");
+              }
+
+              alert("通報の対応状況を更新しました。");
+              await loadAdmin();
+
+            } catch (error) {
+              console.error(error);
+              alert("更新できませんでした。再確認してください。");
+              buttons.forEach(b => b.disabled = false);
+            }
+          });
+
+          actions.appendChild(button);
+        }
+
+        addButton("対応済みにする", "resolved", "#164734");
+        addButton("通報を却下する", "dismissed", "#777777");
+
+        item.appendChild(actions);
+      }
 
       reports.appendChild(item);
     });
-
-    message.textContent =
-      "管理者認証成功：運営管理本部へようこそ！";
-
-    dashboard.hidden = false;
-
-  } catch (error) {
-    if (current !== requestId) return;
-    dashboard.hidden = true;
-    message.textContent =
-      "情報の取得に失敗しました。再読み込みしてください。";
-    console.error(error);
-  }
-}
-
-document.getElementById("refresh")
-  .addEventListener("click", loadAdmin);
-
-db.auth.onAuthStateChange(() => {
-  dashboard.hidden = true;
-  reports.replaceChildren();
-  requestId++;
-  setTimeout(loadAdmin, 0);
-});
-</script>
-
-</body>
-</html>
