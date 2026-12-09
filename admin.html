@@ -266,3 +266,32 @@ async function loadAdmin() {
 
       reports.appendChild(item);
     });
+    
+    message.textContent =
+      "管理者認証成功：運営管理本部へようこそ！";
+
+    dashboard.hidden = false;
+
+  } catch (error) {
+    if (current !== requestId) return;
+    dashboard.hidden = true;
+    message.textContent =
+      "情報の取得に失敗しました。再読み込みしてください。";
+    console.error(error);
+  }
+}
+
+document.getElementById("refresh")
+  .addEventListener("click", loadAdmin);
+
+db.auth.onAuthStateChange(() => {
+  dashboard.hidden = true;
+  reports.replaceChildren();
+  requestId++;
+  setTimeout(loadAdmin, 0);
+});
+</script>
+
+</body>
+</html>
+
