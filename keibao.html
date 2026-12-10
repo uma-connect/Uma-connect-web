@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>競馬王 | UMA CONNECT</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8f8f5;
+  color: #164734;
+  font-family: sans-serif;
+}
+
+header {
+  background: #164734;
+  color: #dfc17c;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 38px;
+  margin: 10px 0;
+}
+
+header p {
+  color: white;
+}
+
+nav {
+  background: white;
+  padding: 16px;
+  text-align: center;
+  border-bottom: 2px solid #dfc17c;
+}
+
+nav a {
+  color: #164734;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 8px;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 20px 15px;
+}
+
+.panel {
+  background: white;
+  border-radius: 15px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px #0000000d;
+}
+
+.center {
+  text-align: center;
+}
+
+button {
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.level {
+  display: block;
+  width: 100%;
+  padding: 20px;
+  margin: 14px 0;
+  border: 1px solid #ddd;
+  border-left: 6px solid;
+  border-radius: 12px;
+  background: white;
+  text-align: left;
+  color: #164734;
+}
+
+.level strong {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.level small {
+  color: #666;
+}
+
+.easy {
+  border-left-color: #39805a;
+}
+
+.normal {
+  border-left-color: #3979b8;
+}
+
+.hard {
+  border-left-color: #c54b4b;
+}
+
+.master {
+  border-left-color: #c6a354;
+  background: #fffaf0;
+}
+
+.choice {
+  width: 100%;
+  padding: 16px;
+  margin: 8px 0;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  text-align: left;
+  color: #164734;
+}
+
+.choice:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.correct {
+  background: #e0f3e5;
+  border: 2px solid #39805a;
+}
+
+.wrong {
+  background: #fde7e7;
+  border: 2px solid #c54b4b;
+}
+
+.action {
+  width: 100%;
+  padding: 16px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #164734;
+  color: white;
+  font-weight: bold;
+}
+
+.secondary {
+  background: #eee;
+  color: #164734;
+}
+
+.progress {
+  height: 8px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#bar {
+  height: 100%;
+  background: #c6a354;
+  transition: width .3s;
+}
+
+#question {
+  line-height: 1.7;
+  font-size: 21px;
+}
+
+#feedback {
+  line-height: 1.8;
+  padding: 15px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+#score {
+  font-size: 48px;
+  color: #a17c30;
+  font-weight: bold;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  padding: 30px 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <small>UMA CONNECT QUIZ</small>
+  <h1>👑 競馬王</h1>
+  <p>君はどこまで競馬を知っている？</p>
+</header>
+
+<nav>
+  <a href="index.html">トップ</a>
+  <a href="keibano.html">📚 競馬脳</a>
+</nav>
+
+<main>
+
+<section id="menu" class="panel">
+
+  <div class="center">
+    <h2>競馬王への挑戦</h2>
+    <p>難易度を選んで挑戦しよう！</p>
+  </div>
+
+  <button class="level easy" onclick="startQuiz('easy')">
+    <strong>🟢 初級</strong>
+    <small>競馬の基本をマスターしよう</small>
+  </button>
+
+  <button class="level normal" onclick="startQuiz('normal')">
+    <strong>🔵 中級</strong>
+    <small>競馬ファンなら答えたい問題</small>
+  </button>
+
+  <button class="level hard" onclick="startQuiz('hard')">
+    <strong>🔴 上級</strong>
+    <small>名馬・騎手・競馬史に挑戦</small>
+  </button>
+
+  <button class="level master" onclick="startQuiz('master')">
+    <strong>👑 マニア級</strong>
+    <small>競馬知識に自信のある者への挑戦状</small>
+  </button>
+
+  <p class="center" style="font-size:12px;color:#777;">
+    Ver.1.0 β版 ／ 各難易度3問
+  </p>
+
+</section>
+
+<section id="quiz" class="panel" hidden>
+
+  <p id="levelName"></p>
+  <p id="counter"></p>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <h2 id="question"></h2>
+
+  <div id="choices"></div>
+
+  <div id="feedback" aria-live="polite" hidden></div>
+
+  <button id="next" class="action" onclick="nextQuestion()" hidden>
+    次の問題へ
+  </button>
+
+  <button class="action secondary" onclick="showMenu()">
+    難易度選択に戻る
+  </button>
+
+</section>
+
+<section id="result" class="panel center" hidden>
+
+  <h2>🏆 挑戦結果</h2>
+
+  <p id="resultLevel"></p>
+
+  <div id="score"></div>
+
+  <h3 id="accuracy"></h3>
+
+  <p id="message"></p>
+
+  <button class="action" onclick="startQuiz(currentLevel)">
+    もう一度挑戦する
+  </button>
+
+  <button class="action secondary" onclick="showMenu()">
+    難易度選択に戻る
+  </button>
+
+</section>
+
+</main>
+
+<footer>
+  競馬が好き。だから、つながる。<br><br>
+  © 2026 UMA CONNECT
+</footer>
+
+<script>
+
+const questions = {
+
+easy: [
+
+{
+  q: "単勝とは、どのような馬券？",
+  a: ["1着馬を当てる", "2着馬を当てる", "3着馬を当てる", "最下位の馬を当てる"],
+  correct: 0,
+  exp: "単勝は1着になる馬を当てる馬券です。"
+},
+
+{
+  q: "日本ダービーが行われる競馬場は？",
+  a: ["中山競馬場", "阪神競馬場", "東京競馬場", "京都競馬場"],
+  correct: 2,
+  exp: "日本ダービーは東京競馬場の芝2400mで行われます。"
+},
+
+{
+  q: "馬券を購入できるのは何歳から？",
+  a: ["16歳", "18歳", "19歳", "20歳"],
+  correct: 3,
+  exp: "成年年齢が18歳になった後も、馬券の購入は20歳からです。"
+}
+
+],
+
+normal: [
+
+{
+  q: "中央競馬の牡馬クラシック三冠に含まれないレースは？",
+  a: ["皐月賞", "日本ダービー", "天皇賞・春", "菊花賞"],
+  correct: 2,
+  exp: "クラシック三冠は皐月賞、日本ダービー、菊花賞です。"
+},
+
+{
+  q: "有馬記念の施行距離は？",
+  a: ["2000m", "2200m", "2400m", "2500m"],
+  correct: 3,
+  exp: "有馬記念は中山競馬場の芝2500mで行われます。"
+},
+
+{
+  q: "父馬が同じで母馬が異なる馬同士の関係は？",
+  a: ["全兄弟", "父を同じくする馬", "母を同じくする馬", "親子"],
+  correct: 1,
+  exp: "父馬が共通する関係です。競馬では一般に母馬を基準に兄弟関係を表します。"
+}
+
+],
+
+hard: [
+
+{
+  q: "2009年の秋華賞をレッドディザイアで制した騎手は？",
+  a: ["武豊", "四位洋文", "横山典弘", "岩田康誠"],
+  correct: 1,
+  exp: "四位洋文騎手とレッドディザイアのコンビが2009年の秋華賞を制しました。"
+},
+
+{
+  q: "ディープインパクトが三冠を達成した年は？",
+  a: ["2003年", "2004年", "2005年", "2006年"],
+  correct: 2,
+  exp: "2005年に無敗でクラシック三冠を達成しました。"
+},
+
+{
+  q: "2012年の凱旋門賞でオルフェーヴルに騎乗した騎手は？",
+  a: ["池添謙一", "武豊", "C.ルメール", "C.スミヨン"],
+  correct: 3,
+  exp: "クリストフ・スミヨン騎手が騎乗し、2着となりました。"
+}
+
+],
+
+master: [
+
+{
+  q: "1989年のジャパンカップを制したニュージーランドの競走馬は？",
+  a: ["ホーリックス", "ベタールースンアップ", "レガシーワールド", "カツラギエース"],
+  correct: 0,
+  exp: "ホーリックスがオグリキャップとの接戦を制しました。"
+},
+
+{
+  q: "武豊騎手が初めてJRAのGIを制した際の騎乗馬は？",
+  a: ["オグリキャップ", "スーパークリーク", "イナリワン", "メジロマックイーン"],
+  correct: 1,
+  exp: "1988年の菊花賞をスーパークリークで制し、JRAのGI初勝利を挙げました。"
+},
+
+{
+  q: "1984年のジャパンカップで日本調教馬として初優勝した馬は？",
+  a: ["シンボリルドルフ", "ミスターシービー", "カツラギエース", "ニホンピロウイナー"],
+  correct: 2,
+  exp: "カツラギエースが日本調教馬として初めてジャパンカップを制しました。"
+}
+
+]
+
+};
+
+const names = {
+  easy: "🟢 初級",
+  normal: "🔵 中級",
+  hard: "🔴 上級",
+  master: "👑 マニア級"
+};
+
+let currentLevel = "easy";
+let currentQuestions = [];
+let index = 0;
+let score = 0;
+let answered = false;
+
+const el = id => document.getElementById(id);
+
+function startQuiz(level) {
+
+  currentLevel = level;
+  currentQuestions = [...questions[level]];
+  index = 0;
+  score = 0;
+
+  el("menu").hidden = true;
+  el("result").hidden = true;
+  el("quiz").hidden = false;
+
+  showQuestion();
+
+}
+
+function showQuestion() {
+
+  answered = false;
+
+  const item = currentQuestions[index];
+
+  el("levelName").textContent = names[currentLevel];
+
+  el("counter").textContent =
+    "第 " + (index + 1) + " 問 / 全 " +
+    currentQuestions.length + " 問";
+
+  el("bar").style.width =
+    ((index + 1) / currentQuestions.length * 100) + "%";
+
+  el("question").textContent = item.q;
+
+  el("choices").replaceChildren();
+
+  el("feedback").hidden = true;
+  el("next").hidden = true;
+
+  item.a.forEach((answer, i) => {
+
+    const button = document.createElement("button");
+
+    button.className = "choice";
+    button.textContent = (i + 1) + ". " + answer;
+
+    button.onclick = () => checkAnswer(i);
+
+    el("choices").appendChild(button);
+
+  });
+
+  window.scrollTo(0, 0);
+
+}
+
+function checkAnswer(selected) {
+
+  if (answered) return;
+
+  answered = true;
+
+  const item = currentQuestions[index];
+
+  const buttons =
+    el("choices").querySelectorAll("button");
+
+  buttons.forEach(button => button.disabled = true);
+
+  buttons[item.correct].classList.add("correct");
+
+  let text;
+
+  if (selected === item.correct) {
+
+    score++;
+    text = "⭕ 正解！";
+
+  } else {
+
+    buttons[selected].classList.add("wrong");
+    text = "❌ 不正解";
+
+  }
+
+  el("feedback").textContent =
+    text + "　正解：" + item.a[item.correct] +
+    "　解説：" + item.exp;
+
+  el("feedback").hidden = false;
+
+  el("next").textContent =
+    index === currentQuestions.length - 1
+    ? "結果を見る"
+    : "次の問題へ";
+
+  el("next").hidden = false;
+
+}
+
+function nextQuestion() {
+
+  if (!answered) return;
+
+  index++;
+
+  if (index >= currentQuestions.length) {
+
+    showResult();
+
+  } else {
+
+    showQuestion();
+
+  }
+
+}
+
+function showResult() {
+
+  el("quiz").hidden = true;
+  el("result").hidden = false;
+
+  const total = currentQuestions.length;
+  const rate = Math.round(score / total * 100);
+
+  el("resultLevel").textContent = names[currentLevel];
+
+  el("score").textContent = score + " / " + total;
+
+  el("accuracy").textContent = "正答率 " + rate + "%";
+
+  el("message").textContent =
+    rate === 100
+    ? "全問正解！素晴らしい競馬知識です！"
+    : rate >= 60
+    ? "お見事！さらなる高みを目指そう！"
+    : "競馬脳で学んで、もう一度挑戦しよう！";
+
+  window.scrollTo(0, 0);
+
+}
+
+function showMenu() {
+
+  el("quiz").hidden = true;
+  el("result").hidden = true;
+  el("menu").hidden = false;
+
+  window.scrollTo(0, 0);
+
+}
+
+</script>
+
+</body>
+</html>
