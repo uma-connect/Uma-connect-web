@@ -121,6 +121,7 @@ button {
   border-radius: 10px;
   text-align: left;
   color: #164734;
+  line-height: 1.6;
 }
 
 .choice:disabled {
@@ -178,11 +179,17 @@ button {
   background: #f8f8f5;
   border-radius: 10px;
   margin-top: 15px;
+  white-space: pre-line;
 }
 
 #score {
   font-size: 48px;
   color: #a17c30;
+  font-weight: bold;
+}
+
+#counter {
+  color: #96752d;
   font-weight: bold;
 }
 
@@ -241,8 +248,9 @@ footer {
     <small>競馬知識に自信のある者への挑戦状</small>
   </button>
 
-  <p class="center" style="font-size:12px;color:#777;">
-    Ver.1.0 β版 ／ 各難易度3問
+  <p id="dataStatus" class="center"
+     style="font-size:12px;color:#777;">
+    問題データ読み込み中
   </p>
 
 </section>
@@ -262,11 +270,13 @@ footer {
 
   <div id="feedback" aria-live="polite" hidden></div>
 
-  <button id="next" class="action" onclick="nextQuestion()" hidden>
+  <button id="next" class="action"
+          onclick="nextQuestion()" hidden>
     次の問題へ
   </button>
 
-  <button class="action secondary" onclick="showMenu()">
+  <button class="action secondary"
+          onclick="showMenu()">
     難易度選択に戻る
   </button>
 
@@ -284,11 +294,13 @@ footer {
 
   <p id="message"></p>
 
-  <button class="action" onclick="startQuiz(currentLevel)">
+  <button class="action"
+          onclick="startQuiz(currentLevel)">
     もう一度挑戦する
   </button>
 
-  <button class="action secondary" onclick="showMenu()">
+  <button class="action secondary"
+          onclick="showMenu()">
     難易度選択に戻る
   </button>
 
@@ -301,111 +313,9 @@ footer {
   © 2026 UMA CONNECT
 </footer>
 
+<script src="questions.js"></script>
+
 <script>
-
-const questions = {
-
-easy: [
-
-{
-  q: "単勝とは、どのような馬券？",
-  a: ["1着馬を当てる", "2着馬を当てる", "3着馬を当てる", "最下位の馬を当てる"],
-  correct: 0,
-  exp: "単勝は1着になる馬を当てる馬券です。"
-},
-
-{
-  q: "日本ダービーが行われる競馬場は？",
-  a: ["中山競馬場", "阪神競馬場", "東京競馬場", "京都競馬場"],
-  correct: 2,
-  exp: "日本ダービーは東京競馬場の芝2400mで行われます。"
-},
-
-{
-  q: "馬券を購入できるのは何歳から？",
-  a: ["16歳", "18歳", "19歳", "20歳"],
-  correct: 3,
-  exp: "成年年齢が18歳になった後も、馬券の購入は20歳からです。"
-}
-
-],
-
-normal: [
-
-{
-  q: "中央競馬の牡馬クラシック三冠に含まれないレースは？",
-  a: ["皐月賞", "日本ダービー", "天皇賞・春", "菊花賞"],
-  correct: 2,
-  exp: "クラシック三冠は皐月賞、日本ダービー、菊花賞です。"
-},
-
-{
-  q: "有馬記念の施行距離は？",
-  a: ["2000m", "2200m", "2400m", "2500m"],
-  correct: 3,
-  exp: "有馬記念は中山競馬場の芝2500mで行われます。"
-},
-
-{
-  q: "父馬が同じで母馬が異なる馬同士の関係は？",
-  a: ["全兄弟", "父を同じくする馬", "母を同じくする馬", "親子"],
-  correct: 1,
-  exp: "父馬が共通する関係です。競馬では一般に母馬を基準に兄弟関係を表します。"
-}
-
-],
-
-hard: [
-
-{
-  q: "2009年の秋華賞をレッドディザイアで制した騎手は？",
-  a: ["武豊", "四位洋文", "横山典弘", "岩田康誠"],
-  correct: 1,
-  exp: "四位洋文騎手とレッドディザイアのコンビが2009年の秋華賞を制しました。"
-},
-
-{
-  q: "ディープインパクトが三冠を達成した年は？",
-  a: ["2003年", "2004年", "2005年", "2006年"],
-  correct: 2,
-  exp: "2005年に無敗でクラシック三冠を達成しました。"
-},
-
-{
-  q: "2012年の凱旋門賞でオルフェーヴルに騎乗した騎手は？",
-  a: ["池添謙一", "武豊", "C.ルメール", "C.スミヨン"],
-  correct: 3,
-  exp: "クリストフ・スミヨン騎手が騎乗し、2着となりました。"
-}
-
-],
-
-master: [
-
-{
-  q: "1989年のジャパンカップを制したニュージーランドの競走馬は？",
-  a: ["ホーリックス", "ベタールースンアップ", "レガシーワールド", "カツラギエース"],
-  correct: 0,
-  exp: "ホーリックスがオグリキャップとの接戦を制しました。"
-},
-
-{
-  q: "武豊騎手が初めてJRAのGIを制した際の騎乗馬は？",
-  a: ["オグリキャップ", "スーパークリーク", "イナリワン", "メジロマックイーン"],
-  correct: 1,
-  exp: "1988年の菊花賞をスーパークリークで制し、JRAのGI初勝利を挙げました。"
-},
-
-{
-  q: "1984年のジャパンカップで日本調教馬として初優勝した馬は？",
-  a: ["シンボリルドルフ", "ミスターシービー", "カツラギエース", "ニホンピロウイナー"],
-  correct: 2,
-  exp: "カツラギエースが日本調教馬として初めてジャパンカップを制しました。"
-}
-
-]
-
-};
 
 const names = {
   easy: "🟢 初級",
@@ -414,18 +324,116 @@ const names = {
   master: "👑 マニア級"
 };
 
+const QUESTIONS_PER_GAME = 3;
+
 let currentLevel = "easy";
 let currentQuestions = [];
 let index = 0;
 let score = 0;
 let answered = false;
 
+const previousQuestions = {};
+
 const el = id => document.getElementById(id);
+
+function shuffle(array) {
+
+  const copy = [...array];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+
+  }
+
+  return copy;
+
+}
+
+function validQuestions(level) {
+
+  if (typeof questions === "undefined") return [];
+
+  if (!Array.isArray(questions[level])) return [];
+
+  const seen = new Set();
+
+  return questions[level].filter(item => {
+
+    if (!item || typeof item.q !== "string") return false;
+
+    if (!Array.isArray(item.a) || item.a.length !== 4) return false;
+
+    if (!item.a.every(a => typeof a === "string")) return false;
+
+    if (!Number.isInteger(item.correct)) return false;
+
+    if (item.correct < 0 || item.correct >= item.a.length) return false;
+
+    if (typeof item.exp !== "string") return false;
+
+    if (seen.has(item.q)) return false;
+
+    seen.add(item.q);
+
+    return true;
+
+  });
+
+}
+
+function prepareQuestion(item) {
+
+  const options = shuffle(
+    item.a.map((text, i) => ({
+      text: text,
+      isCorrect: i === item.correct
+    }))
+  );
+
+  return {
+    q: item.q,
+    a: options.map(option => option.text),
+    correct: options.findIndex(option => option.isCorrect),
+    exp: item.exp
+  };
+
+}
 
 function startQuiz(level) {
 
+  const pool = validQuestions(level);
+
+  if (pool.length === 0) {
+
+    alert("問題データを読み込めません。ページを再読み込みしてください。");
+
+    return;
+
+  }
+
   currentLevel = level;
-  currentQuestions = [...questions[level]];
+
+  const previous = previousQuestions[level] || [];
+
+  const fresh = shuffle(
+    pool.filter(item => !previous.includes(item.q))
+  );
+
+  const repeated = shuffle(
+    pool.filter(item => previous.includes(item.q))
+  );
+
+  const selected = [...fresh, ...repeated]
+    .slice(0, QUESTIONS_PER_GAME);
+
+  previousQuestions[level] = selected.map(item => item.q);
+
+  currentQuestions = shuffle(selected)
+    .map(prepareQuestion);
+
   index = 0;
   score = 0;
 
@@ -464,7 +472,9 @@ function showQuestion() {
     const button = document.createElement("button");
 
     button.className = "choice";
-    button.textContent = (i + 1) + ". " + answer;
+
+    button.textContent =
+      ["A", "B", "C", "D"][i] + ". " + answer;
 
     button.onclick = () => checkAnswer(i);
 
@@ -506,8 +516,9 @@ function checkAnswer(selected) {
   }
 
   el("feedback").textContent =
-    text + "　正解：" + item.a[item.correct] +
-    "　解説：" + item.exp;
+    text +
+    "\n\n正解：" + item.a[item.correct] +
+    "\n\n解説：" + item.exp;
 
   el("feedback").hidden = false;
 
@@ -544,6 +555,7 @@ function showResult() {
   el("result").hidden = false;
 
   const total = currentQuestions.length;
+
   const rate = Math.round(score / total * 100);
 
   el("resultLevel").textContent = names[currentLevel];
@@ -572,6 +584,23 @@ function showMenu() {
   window.scrollTo(0, 0);
 
 }
+
+function initialize() {
+
+  const total = Object.keys(names).reduce(
+    (sum, level) => sum + validQuestions(level).length,
+    0
+  );
+
+  el("dataStatus").textContent =
+    total > 0
+    ? "Ver.1.1 β版 ／ 登録問題数 " + total +
+      "問 ／ ランダム出題"
+    : "問題データの読み込みに失敗しました。";
+
+}
+
+initialize();
 
 </script>
 
