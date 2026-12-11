@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>競馬NEWS | UMA CONNECT</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8f8f5;
+  color: #164734;
+  font-family: sans-serif;
+}
+
+header {
+  background: #164734;
+  color: #dfc17c;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+header h1 {
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+header p {
+  color: white;
+}
+
+nav {
+  background: white;
+  padding: 18px;
+  text-align: center;
+  border-bottom: 2px solid #dfc17c;
+}
+
+nav a {
+  color: #164734;
+  font-weight: bold;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+main {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px 15px;
+}
+
+.intro {
+  background: white;
+  border: 1px solid #d8c69b;
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.intro small {
+  color: #96752d;
+}
+
+.section-title {
+  margin: 30px 0 18px;
+  font-size: 23px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter {
+  padding: 10px 15px;
+  border: 1px solid #d8c69b;
+  border-radius: 20px;
+  background: white;
+  color: #164734;
+  cursor: pointer;
+}
+
+.filter.active {
+  background: #164734;
+  color: white;
+}
+
+.news-card {
+  background: white;
+  border-radius: 14px;
+  border-left: 5px solid #b99a50;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px #0000000d;
+}
+
+.news-card h3 {
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 14px 0;
+}
+
+.news-card p {
+  color: #555;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.category {
+  background: #f4efdf;
+  color: #96752d;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.date {
+  color: #888;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.source {
+  display: inline-block;
+  color: #164734;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.empty {
+  padding: 30px 20px;
+  text-align: center;
+  background: white;
+  border-radius: 14px;
+  color: #777;
+  line-height: 1.8;
+}
+
+.official {
+  background: #164734;
+  color: white;
+  padding: 24px;
+  border-radius: 14px;
+  margin-top: 30px;
+}
+
+.official h2 {
+  color: #dfc17c;
+}
+
+.official a {
+  display: block;
+  background: white;
+  color: #164734;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 10px 0;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 30px 15px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <small>UMA CONNECT NEWS</small>
+  <h1>📰 競馬NEWS</h1>
+  <p>競馬の今を、毎日お届け。</p>
+</header>
+
+<nav>
+  <a href="index.html">トップ</a>
+  <a href="community.html">みんなの広場</a>
+</nav>
+
+<main>
+
+<section class="intro">
+  <small>DAILY HORSE RACING NEWS</small>
+  <h2>今日の競馬を知ろう！</h2>
+  <p>
+    重賞情報から競走馬、騎手の話題まで。<br>
+    注目の競馬ニュースをピックアップ。
+  </p>
+  <small id="update">ニュース配信準備中</small>
+</section>
+
+<h2 class="section-title">
+  📰 最新ニュース
+</h2>
+
+<div class="filters">
+  <button class="filter active"
+    onclick="filterNews('all',this)">すべて</button>
+
+  <button class="filter"
+    onclick="filterNews('race',this)">重賞・レース</button>
+
+  <button class="filter"
+    onclick="filterNews('horse',this)">競走馬</button>
+
+  <button class="filter"
+    onclick="filterNews('jockey',this)">騎手・調教師</button>
+
+  <button class="filter"
+    onclick="filterNews('other',this)">その他</button>
+</div>
+
+<div id="newsList"></div>
+
+<section class="official">
+  <h2>🔗 公式情報リンク</h2>
+
+  <a href="https://jra.jp/news/"
+     target="_blank"
+     rel="noopener noreferrer">
+    JRA公式ニュース ↗
+  </a>
+
+  <a href="https://www.jra.go.jp/"
+     target="_blank"
+     rel="noopener noreferrer">
+    JRA公式サイト ↗
+  </a>
+
+  <a href="https://www.jbis.or.jp/"
+     target="_blank"
+     rel="noopener noreferrer">
+    JBIS 競走馬情報 ↗
+  </a>
+</section>
+
+</main>
+
+<footer>
+  掲載情報の詳細は各情報元をご確認ください。<br>
+  <br>
+  競馬が好き。だから、つながる。<br>
+  © 2026 UMA CONNECT
+</footer>
+
+<script>
+
+const news = [
+
+  // 今後ここにニュースを追加します。
+
+];
+
+const categories = {
+  race: "🏆 重賞・レース",
+  horse: "🐎 競走馬",
+  jockey: "🏇 騎手・調教師",
+  other: "📢 その他"
+};
+
+function renderNews(category = "all") {
+
+  const list = document.getElementById("newsList");
+
+  list.replaceChildren();
+
+  const filtered = news
+    .filter(item =>
+      category === "all" ||
+      item.category === category
+    )
+    .sort((a,b) =>
+      b.date.localeCompare(a.date)
+    );
+
+  if (filtered.length === 0) {
+
+    const empty = document.createElement("div");
+
+    empty.className = "empty";
+
+    empty.textContent =
+      "現在掲載中のニュースはありません。配信開始までお待ちください。";
+
+    list.appendChild(empty);
+
+    return;
+  }
+
+  filtered.forEach(item => {
+
+    const card = document.createElement("article");
+
+    card.className = "news-card";
+
+    const categoryLabel = document.createElement("span");
+
+    categoryLabel.className = "category";
+
+    categoryLabel.textContent =
+      categories[item.category] || "その他";
+
+    const date = document.createElement("span");
+
+    date.className = "date";
+
+    date.textContent = item.date;
+
+    const title = document.createElement("h3");
+
+    title.textContent = item.title;
+
+    const summary = document.createElement("p");
+
+    summary.textContent = item.summary;
+
+    card.append(categoryLabel,date,title,summary);
+
+    try {
+
+      const url = new URL(item.url);
+
+      if (url.protocol === "https:") {
+
+        const link = document.createElement("a");
+
+        link.className = "source";
+        link.href = url.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        link.textContent =
+          "情報元：" + item.source + " ↗";
+
+        card.appendChild(link);
+
+      }
+
+    } catch (error) {
+      console.warn("情報元URLを確認してください");
+    }
+
+    list.appendChild(card);
+
+  });
+
+}
+
+function filterNews(category,button) {
+
+  document.querySelectorAll(".filter")
+    .forEach(item =>
+      item.classList.remove("active")
+    );
+
+  button.classList.add("active");
+
+  renderNews(category);
+
+}
+
+if (news.length > 0) {
+
+  const latest = [...news]
+    .sort((a,b) =>
+      b.date.localeCompare(a.date)
+    )[0];
+
+  document.getElementById("update").textContent =
+    "最新掲載日：" + latest.date;
+
+}
+
+renderNews();
+
+</script>
+
+</body>
+</html>
