@@ -261,7 +261,13 @@ footer {
 
 
 </script>
-<script src="news-data.js?v=3"></script>
+<script>
+  document.write(
+    '<script src="news-data.js?v=' +
+    Date.now() +
+    '"><\/script>'
+  );
+</script>
 <script>
 
 
