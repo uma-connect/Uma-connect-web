@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォトルーム | UMA CONNECT</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f8f8f5;
+  color: #164734;
+}
+
+header {
+  background: #164734;
+  color: #dfc17c;
+  padding: 25px;
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav {
+  background: white;
+  padding: 18px;
+  text-align: center;
+  border-bottom: 2px solid #dfc17c;
+}
+
+a {
+  color: #164734;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+main {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 25px 5px;
+}
+
+.hero h1 {
+  font-size: 32px;
+}
+
+.hero p {
+  color: #666;
+  line-height: 1.9;
+}
+
+.card {
+  background: white;
+  border: 1px solid #d8c69b;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+textarea, input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #f8f8f5;
+  font-size: 16px;
+  font-family: inherit;
+  margin: 10px 0;
+}
+
+textarea {
+  height: 100px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #b99a50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.photo {
+  border: 1px solid #e3e3dc;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+  background: #f0f0ed;
+}
+
+.photo-info {
+  padding: 18px;
+}
+
+.photo-info p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+
+.preview {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+.delete {
+  width: auto;
+  background: #eee;
+  color: #a33;
+  font-size: 13px;
+}
+
+small {
+  color: #777;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #777;
+  font-size: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<header>🏇 UMA CONNECT</header>
+
+<nav>
+  <a href="index.html">← UMA CONNECT トップ</a>
+</nav>
+
+<main>
+
+<section class="hero">
+  <small>UMA CONNECT MEMORY</small>
+  <h1>📷 フォトルーム</h1>
+  <p>
+    あの日の感動を、いつまでも。<br>
+    推し馬・競馬場・パドック・観戦の思い出。<br>
+    あなたの競馬愛を写真に残そう。
+  </p>
+</section>
+
+<section class="card">
+
+  <h2>📸 写真を投稿する</h2>
+
+  <p id="memberStatus">確認中...</p>
+
+  <div id="loginGuide" hidden>
+    <p>写真の投稿・閲覧にはログインが必要です。</p>
+    <a href="login.html">ログイン・新規会員登録 →</a>
+  </div>
+
+  <div id="photoForm" hidden>
+
+    <input type="file" id="photoInput"
+      accept="image/jpeg,image/png,image/webp">
+
+    <small>JPEG・PNG・WebP ／ 最大3MB</small>
+
+    <img id="preview" class="preview" alt="投稿写真のプレビュー" hidden>
+
+    <textarea id="caption" maxlength="500"
+      placeholder="写真の思い出や推し馬への想いを書こう！"></textarea>
+
+    <small id="counter">0 / 500文字</small>
+
+    <button id="uploadButton">写真を投稿する</button>
+
+    <p>
+      <small>
+        ご自身が撮影した写真、または投稿許可のある写真をご利用ください。
+        他の方のプライバシーにも配慮しましょう。
+        位置情報などが写真に含まれていないかご確認ください。
+      </small>
+    </p>
+
+  </div>
+
+  <p id="message" role="status"></p>
+
+</section>
+
+<section class="card">
+  <h2>🏇 みんなの思い出</h2>
+  <div id="photos">読み込み中...</div>
+</section>
+
+</main>
+
+<footer>
+  競馬が好き。だから、つながる。<br><br>
+  © 2026 UMA CONNECT
+</footer>
+
+<script>
+
+const SUPABASE_URL =
+  "https://bwgejfnzggbbwgpsbnkg.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_UiUJen86MkJyin7r75eZug_2mc6GZ1b";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+let previewUrl = null;
+
+const photoInput = document.getElementById("photoInput");
+const caption = document.getElementById("caption");
+const preview = document.getElementById("preview");
+const uploadButton = document.getElementById("uploadButton");
+
+const allowedTypes = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp"
+};
+
+function showMessage(text) {
+  document.getElementById("message").textContent = text;
+}
+
+function validateFile(file) {
+
+  if (!file) return "写真を選択してください。";
+
+  if (!Object.hasOwn(allowedTypes, file.type)) {
+    return "JPEG・PNG・WebPの写真を選択してください。";
+  }
+
+  if (file.size > 3 * 1024 * 1024) {
+    return "写真は3MB以内にしてください。";
+  }
+
+  return "";
+}
+
+function clearPreview() {
+
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+
+  previewUrl = null;
+  preview.removeAttribute("src");
+  preview.hidden = true;
+
+}
+
+photoInput.addEventListener("change", () => {
+
+  clearPreview();
+
+  const file = photoInput.files[0];
+
+  if (!file) return;
+
+  const error = validateFile(file);
+
+  if (error) {
+    showMessage(error);
+    photoInput.value = "";
+    return;
+  }
+
+  previewUrl = URL.createObjectURL(file);
+  preview.src = previewUrl;
+  preview.hidden = false;
+
+  showMessage("");
+
+});
+
+caption.addEventListener("input", () => {
+
+  document.getElementById("counter").textContent =
+    caption.value.length + " / 500文字";
+
+});
+
+async function initialize() {
+
+  try {
+
+    const { data, error } = await client.auth.getUser();
+
+    if (error || !data.user) {
+
+      document.getElementById("memberStatus").textContent =
+        "ゲスト";
+
+      document.getElementById("loginGuide").hidden = false;
+
+      document.getElementById("photos").textContent =
+        "ログインすると写真を閲覧できます。";
+
+      return;
+
+    }
+
+    currentUser = data.user;
+
+    document.getElementById("memberStatus").textContent =
+      "ログイン中";
+
+    document.getElementById("photoForm").hidden = false;
+
+    await loadPhotos();
+
+  } catch {
+
+    showMessage("通信エラーが発生しました。");
+
+  }
+
+}
+
+async function uploadPhoto() {
+
+  if (!currentUser || uploadButton.disabled) return;
+
+  const file = photoInput.files[0];
+  const validationError = validateFile(file);
+
+  if (validationError) {
+    showMessage(validationError);
+    return;
+  }
+
+  const text = caption.value.trim();
+
+  if (text.length > 500) {
+    showMessage("文章は500文字以内にしてください。");
+    return;
+  }
+
+  uploadButton.disabled = true;
+  photoInput.disabled = true;
+  caption.disabled = true;
+
+  showMessage("写真をアップロード中...");
+
+  const extension = allowedTypes[file.type];
+
+  const path =
+    currentUser.id + "/" +
+    crypto.randomUUID() + "." + extension;
+
+  let uploaded = false;
+  let registered = false;
+
+  try {
+
+    const { error: uploadError } = await client.storage
+      .from("photos")
+      .upload(path, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (uploadError) throw uploadError;
+
+    uploaded = true;
+
+    const { error: insertError } = await client
+      .from("photo_posts")
+      .insert({
+        user_id: currentUser.id,
+        image_path: path,
+        caption: text
+      });
+
+    if (insertError) throw insertError;
+
+    registered = true;
+
+    photoInput.value = "";
+    caption.value = "";
+
+    clearPreview();
+
+    document.getElementById("counter").textContent =
+      "0 / 500文字";
+
+    showMessage("写真を投稿しました！");
+
+    await loadPhotos();
+
+  } catch (error) {
+
+    if (uploaded && !registered) {
+
+      const cleanup = await client.storage
+        .from("photos")
+        .remove([path]);
+
+      if (cleanup.error) {
+        console.error("Cleanup error:", cleanup.error);
+        showMessage("投稿に失敗しました。画像の後処理も失敗したため運営にご連絡ください。");
+        return;
+      }
+
+    }
+
+    showMessage(
+      "投稿できませんでした：" +
+      (error.message || "通信エラー")
+    );
+
+  } finally {
+
+    uploadButton.disabled = false;
+    photoInput.disabled = false;
+    caption.disabled = false;
+
+  }
+
+}
+
+async function loadPhotos() {
+
+  if (!currentUser) return;
+
+  const container = document.getElementById("photos");
+
+  container.textContent = "読み込み中...";
+
+  try {
+
+    const { data, error } = await client
+      .from("photo_posts")
+      .select("id,user_id,image_path,caption,created_at")
+      .order("created_at", { ascending: false })
+      .limit(30);
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data.length) {
+
+      container.textContent =
+        "まだ写真がありません。最初の思い出を投稿しよう！";
+
+      return;
+
+    }
+
+    const userIds = [...new Set(
+      data.map(post => post.user_id)
+    )];
+
+    const profiles = await client
+      .from("public_profiles")
+      .select("id,username")
+      .in("id", userIds);
+
+    const names = new Map(
+      (profiles.data || []).map(profile =>
+        [profile.id, profile.username]
+      )
+    );
+
+    for (const post of data) {
+
+      const item = document.createElement("article");
+      item.className = "photo";
+
+      const signed = await client.storage
+        .from("photos")
+        .createSignedUrl(post.image_path, 3600);
+
+      if (!signed.error && signed.data) {
+
+        const image = document.createElement("img");
+
+        image.src = signed.data.signedUrl;
+        image.alt = "競馬ファンの投稿写真";
+        image.loading = "lazy";
+
+        item.appendChild(image);
+
+      } else {
+
+        const warning = document.createElement("p");
+        warning.textContent = "写真を表示できません。";
+        item.appendChild(warning);
+
+      }
+
+      const info = document.createElement("div");
+      info.className = "photo-info";
+
+      const name = document.createElement("strong");
+
+      name.textContent =
+        names.get(post.user_id) || "競馬ファン";
+
+      const date = document.createElement("small");
+
+      date.textContent =
+        new Date(post.created_at)
+          .toLocaleString("ja-JP");
+
+      const body = document.createElement("p");
+      body.textContent = post.caption || "";
+
+      info.append(
+        name,
+        document.createElement("br"),
+        date,
+        body
+      );
+
+      if (post.user_id === currentUser.id) {
+
+        const remove = document.createElement("button");
+
+        remove.className = "delete";
+        remove.textContent = "写真を削除";
+
+        remove.onclick = () => deletePhoto(post, remove);
+
+        info.appendChild(remove);
+
+      }
+
+      item.appendChild(info);
+      container.appendChild(item);
+
+    }
+
+  } catch (error) {
+
+    container.textContent =
+      "読み込みエラー：" +
+      (error.message || "通信エラー");
+
+  }
+
+}
+
+async function deletePhoto(post, button) {
+
+  if (!currentUser ||
+      post.user_id !== currentUser.id ||
+      button.disabled) return;
+
+  if (!confirm("この写真を削除しますか？")) return;
+
+  button.disabled = true;
+
+  try {
+
+    const { error: storageError } = await client.storage
+      .from("photos")
+      .remove([post.image_path]);
+
+    if (storageError) throw storageError;
+
+    const { data, error } = await client
+      .from("photo_posts")
+      .delete()
+      .eq("id", post.id)
+      .eq("user_id", currentUser.id)
+      .select("id");
+
+    if (error || !data || !data.length) {
+      throw new Error(
+        "画像削除後の投稿情報の削除に失敗しました。再度お試しください。"
+      );
+    }
+
+    showMessage("写真を削除しました。");
+
+    await loadPhotos();
+
+  } catch (error) {
+
+    showMessage(
+      "削除に失敗しました：" +
+      (error.message || "通信エラー")
+    );
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+}
+
+uploadButton.addEventListener("click", uploadPhoto);
+
+initialize();
+
+</script>
+
+</body>
+</html>
