@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -76,9 +77,7 @@ main {
 
 .weekly {
   background: linear-gradient(
-    145deg,
-    #164734,
-    #0b3022
+    145deg, #164734, #0b3022
   );
   color: white;
   padding: 25px;
@@ -171,8 +170,7 @@ main {
 }
 
 .section-title {
-  margin-top: 35px;
-  margin-bottom: 18px;
+  margin: 35px 0 18px;
 }
 
 .legend {
@@ -205,7 +203,8 @@ main {
   line-height: 1.7;
 }
 
-.legend-label {
+.legend-label,
+.story-label {
   color: #a17c30;
   font-size: 12px;
   letter-spacing: 2px;
@@ -238,13 +237,6 @@ main {
   border-radius: 15px;
   padding: 22px;
   margin-bottom: 15px;
-}
-
-.story-label {
-  font-size: 12px;
-  color: #a17c30;
-  font-weight: bold;
-  letter-spacing: 2px;
 }
 
 .story h3 {
@@ -318,349 +310,11 @@ footer {
   line-height: 1.8;
   padding: 30px 15px;
 }
-</style>
-</head>
 
-<body>
+/* =========================
+   現役ジョッキー名鑑
+========================= */
 
-<header>
-  <small>UMA CONNECT</small>
-  <h1>🏇 JOCKEY'S ROOM</h1>
-  <p>馬とともに、歴史を刻む。</p>
-</header>
-
-<nav>
-  <a href="index.html">
-    ← UMA CONNECT トップ
-  </a>
-</nav>
-
-<main>
-
-<section class="intro">
-  <h2>騎手をもっと知ろう。</h2>
-  <p>
-    名馬のそばには、いつも騎手がいる。<br>
-    現役から歴戦の名騎手まで。<br>
-    その魅力と物語を紹介します。
-  </p>
-</section>
-
-<div id="weeklyArea"></div>
-
-<h2 class="section-title">
-  🏆 歴戦の名騎手
-</h2>
-
-<div id="legendsArea"></div>
-
-<h2 class="section-title">
-  📖 騎手と名馬の物語
-</h2>
-
-<div id="storiesArea"></div>
-
-<section class="community">
-  <h2>あなたの好きな騎手は？</h2>
-  <p>
-    応援している騎手や思い出の名勝負を<br>
-    競馬仲間と語り合おう！
-  </p>
-
-  <a href="community.html">
-    みんなの広場へ →
-  </a>
-</section>
-
-<p class="notice">
-  掲載内容はUMA CONNECT独自の紹介記事です。
-  現在はβ版のため、内容の確認・更新を順次行います。
-</p>
-
-</main>
-
-<footer>
-  競馬が好き。だから、つながる。<br><br>
-  Ver.1.0 β版<br>
-  © 2026 UMA CONNECT
-</footer>
-
-<script src="jockey-data.js?v=1.0"></script>
-
-<script>
-
-function createElement(tag, className, text) {
-  const element = document.createElement(tag);
-
-  if (className) {
-    element.className = className;
-  }
-
-  if (text !== undefined) {
-    element.textContent = text;
-  }
-
-  return element;
-}
-
-function createHorses(horses) {
-  const area = createElement("div", "horses");
-
-  horses.forEach(name => {
-    area.appendChild(
-      createElement("span", "horse", name)
-    );
-  });
-
-  return area;
-}
-
-function createProfileRow(label, value) {
-  const row = createElement("div", "profile-row");
-
-  row.append(
-    createElement("span", "", label),
-    createElement("strong", "", value)
-  );
-
-  return row;
-}
-
-function renderWeekly() {
-  const data = jockeyData.weekly;
-
-  const card = createElement("section", "weekly");
-
-  card.append(
-    createElement(
-      "div",
-      "label",
-      "WEEKLY PICK UP"
-    ),
-
-    createElement(
-      "p",
-      "reading",
-      data.period
-    ),
-
-    createElement("h2", "", data.name),
-
-    createElement(
-      "div",
-      "reading",
-      data.reading
-    ),
-
-    createElement(
-      "div",
-      "english",
-      data.english
-    ),
-
-    createElement(
-      "div",
-      "catchcopy",
-      data.title
-    )
-  );
-
-  const profile = createElement("div", "profile");
-
-  profile.append(
-    createProfileRow("生年月日", data.birthday),
-    createProfileRow("出身地", data.birthplace),
-    createProfileRow("デビュー", data.debut)
-  );
-
-  card.append(
-    profile,
-
-    createElement(
-      "p",
-      "",
-      data.introduction
-    ),
-
-    createElement(
-      "h3",
-      "",
-      "🏇 代表的な騎乗馬"
-    ),
-
-    createHorses(data.horses),
-
-    createElement(
-      "h3",
-      "",
-      "歴史に刻んだ偉業"
-    ),
-
-    createElement(
-      "p",
-      "highlight",
-      data.story
-    ),
-
-    createElement(
-      "p",
-      "",
-      data.message
-    )
-  );
-
-  document.getElementById("weeklyArea")
-    .appendChild(card);
-}
-
-function renderLegends() {
-  const area = document.getElementById(
-    "legendsArea"
-  );
-
-  jockeyData.legends.forEach(data => {
-
-    const card = createElement(
-      "details",
-      "legend"
-    );
-
-    const summary = createElement("summary");
-
-    summary.append(
-      createElement(
-        "div",
-        "legend-label",
-        "LEGEND JOCKEY"
-      ),
-
-      createElement("h3", "", data.name),
-
-      createElement("p", "", data.title),
-
-      createElement(
-        "span",
-        "open-label",
-        "プロフィールを読む ▼"
-      )
-    );
-
-    const content = createElement(
-      "div",
-      "legend-content"
-    );
-
-    content.append(
-      createElement(
-        "p",
-        "",
-        "デビュー：" + data.debut
-      ),
-
-      createElement(
-        "p",
-        "",
-        "騎手引退：" + data.retirement
-      ),
-
-      createElement(
-        "h4",
-        "",
-        "代表的な騎乗馬"
-      ),
-
-      createHorses(data.horses),
-
-      createElement(
-        "p",
-        "",
-        data.story
-      )
-    );
-
-    card.append(summary, content);
-    area.appendChild(card);
-
-  });
-}
-
-function renderStories() {
-  const area = document.getElementById(
-    "storiesArea"
-  );
-
-  jockeyData.stories.forEach(data => {
-
-    const card = createElement(
-      "article",
-      "story"
-    );
-
-    card.append(
-      createElement(
-        "div",
-        "story-label",
-        "JOCKEY & HORSE STORY"
-      ),
-
-      createElement(
-        "h3",
-        "",
-        data.jockey + " × " + data.horse
-      ),
-
-      createElement(
-        "div",
-        "race",
-        data.race
-      ),
-
-      createElement(
-        "h4",
-        "",
-        data.title
-      ),
-
-      createElement(
-        "p",
-        "",
-        data.text
-      )
-    );
-
-    area.appendChild(card);
-
-  });
-}
-
-try {
-
-  if (typeof jockeyData === "undefined") {
-    throw new Error("Data not found");
-  }
-
-  renderWeekly();
-  renderLegends();
-  renderStories();
-
-} catch (error) {
-
-  document.getElementById("weeklyArea")
-    .appendChild(
-      createElement(
-        "p",
-        "error",
-        "記事データを読み込めませんでした。ページを再読み込みしてください。"
-      )
-    );
-
-  console.error(error);
-}
-
-</script>
-
-
-<style>
 .directory {
   background: white;
   border: 1px solid #dfc17c;
@@ -670,7 +324,7 @@ try {
 }
 
 .directory h2 {
-  margin-top: 0;
+  margin: 10px 0;
 }
 
 .directory-subtitle {
@@ -680,35 +334,86 @@ try {
   letter-spacing: 2px;
 }
 
-.directory-search {
-  width: 100%;
-  padding: 14px;
+.directory-total {
+  font-size: 13px;
+  color: #777;
   margin: 15px 0;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  font-size: 16px;
 }
 
-.directory-filters {
+.area-button {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: linear-gradient(
+    145deg, #164734, #0b3022
+  );
+  color: white;
+  border: 1px solid #dfc17c;
+  border-radius: 12px;
+  padding: 22px 18px;
+  margin: 12px 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.area-button.active {
+  background: #dfc17c;
+  color: #164734;
+}
+
+.area-english {
+  display: block;
+  color: #dfc17c;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 7px;
+}
+
+.area-button.active .area-english {
+  color: #164734;
+}
+
+.area-name {
+  display: block;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.area-count {
+  display: block;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.area-arrow {
+  color: #dfc17c;
+  font-size: 18px;
+}
+
+.area-button.active .area-arrow {
+  color: #164734;
+}
+
+.area-panel {
+  background: #f8f8f5;
+  border-radius: 12px;
+  padding: 12px;
   margin-bottom: 15px;
 }
 
-.directory-filters button {
-  flex: 1;
-  padding: 12px 5px;
-  background: #f4eddb;
-  color: #164734;
-  border: 1px solid #dfc17c;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
+[hidden] {
+  display: none !important;
 }
 
-.directory-filters button.active {
-  background: #164734;
-  color: #dfc17c;
+.directory-search {
+  width: 100%;
+  padding: 14px;
+  margin: 5px 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
 }
 
 .directory-count {
@@ -718,6 +423,7 @@ try {
 }
 
 .directory-card {
+  background: white;
   border: 1px solid #ddd;
   border-radius: 12px;
   margin-bottom: 10px;
@@ -786,85 +492,371 @@ try {
   line-height: 1.9;
 }
 </style>
+</head>
 
-<script src="jockey-directory.js?v=2.1"></script>
+<body>
 
-<script>
-(function () {
+<header>
+  <small>UMA CONNECT</small>
+  <h1>🏇 JOCKEY'S ROOM</h1>
+  <p>馬とともに、歴史を刻む。</p>
+</header>
 
-  const directory = document.createElement("section");
-  directory.className = "directory";
+<nav>
+  <a href="index.html">
+    ← UMA CONNECT トップ
+  </a>
+</nav>
 
-  directory.innerHTML = `
-    <div class="directory-subtitle">
-      JOCKEY DIRECTORY
-    </div>
+<main>
 
-    <h2>🏇 現役ジョッキー名鑑</h2>
+<section class="intro">
+  <h2>騎手をもっと知ろう。</h2>
+  <p>
+    名馬のそばには、いつも騎手がいる。<br>
+    現役から歴戦の名騎手まで。<br>
+    その魅力と物語を紹介します。
+  </p>
+</section>
 
-    <p>あなたの推し騎手を見つけよう。</p>
+<div id="weeklyArea"></div>
+
+<section class="directory">
+
+  <div class="directory-subtitle">
+    JOCKEY DIRECTORY
+  </div>
+
+  <h2>🏇 現役ジョッキー名鑑</h2>
+
+  <p>あなたの推し騎手を見つけよう。</p>
+
+  <div id="directoryTotal"
+       class="directory-total"></div>
+
+  <button
+    type="button"
+    class="area-button"
+    id="mihoButton"
+    aria-expanded="false"
+    aria-controls="mihoPanel"
+  >
+    <span>
+      <span class="area-english">MIHO</span>
+      <span class="area-name">関東・美浦</span>
+      <span class="area-count"
+            id="mihoCount"></span>
+    </span>
+
+    <span class="area-arrow">▼</span>
+  </button>
+
+  <div id="mihoPanel"
+       class="area-panel"
+       hidden>
 
     <input
       type="search"
-      id="jockeySearch"
+      id="mihoSearch"
       class="directory-search"
-      placeholder="🔍 騎手名・ふりがなで検索"
-      aria-label="騎手名・ふりがなで検索"
+      placeholder="🔍 美浦所属騎手を検索"
+      aria-label="美浦所属騎手を検索"
     >
 
-    <div class="directory-filters">
-      <button class="active" data-area="all">
-        すべて
-      </button>
-      <button data-area="美浦">
-        美浦
-      </button>
-      <button data-area="栗東">
-        栗東
-      </button>
-    </div>
-
-    <div id="jockeyCount"
+    <div id="mihoResult"
          class="directory-count"
          aria-live="polite"></div>
 
-    <div id="jockeyList"></div>
+    <div id="mihoList"></div>
 
-    <p class="notice">
-      現在はβ版です。
-      騎手情報は確認のうえ順次追加します。
-    </p>
-  `;
+  </div>
 
-  const weeklyArea =
-    document.getElementById("weeklyArea");
+  <button
+    type="button"
+    class="area-button"
+    id="rittoButton"
+    aria-expanded="false"
+    aria-controls="rittoPanel"
+  >
+    <span>
+      <span class="area-english">RITTO</span>
+      <span class="area-name">関西・栗東</span>
+      <span class="area-count"
+            id="rittoCount"></span>
+    </span>
 
-  if (!weeklyArea) return;
+    <span class="area-arrow">▼</span>
+  </button>
 
-  weeklyArea.after(directory);
+  <div id="rittoPanel"
+       class="area-panel"
+       hidden>
 
-  const list =
-    document.getElementById("jockeyList");
+    <input
+      type="search"
+      id="rittoSearch"
+      class="directory-search"
+      placeholder="🔍 栗東所属騎手を検索"
+      aria-label="栗東所属騎手を検索"
+    >
 
-  const count =
-    document.getElementById("jockeyCount");
+    <div id="rittoResult"
+         class="directory-count"
+         aria-live="polite"></div>
 
-  const search =
-    document.getElementById("jockeySearch");
+    <div id="rittoList"></div>
 
-  const buttons =
-    directory.querySelectorAll("[data-area]");
+  </div>
 
-  let selectedArea = "all";
+  <p class="notice">
+    現在はβ版です。<br>
+    騎手情報は確認のうえ順次更新します。
+  </p>
+
+</section>
+
+<h2 class="section-title">
+  🏆 歴戦の名騎手
+</h2>
+
+<div id="legendsArea"></div>
+
+<h2 class="section-title">
+  📖 騎手と名馬の物語
+</h2>
+
+<div id="storiesArea"></div>
+
+<section class="community">
+  <h2>あなたの好きな騎手は？</h2>
+
+  <p>
+    応援している騎手や思い出の名勝負を<br>
+    競馬仲間と語り合おう！
+  </p>
+
+  <a href="community.html">
+    みんなの広場へ →
+  </a>
+</section>
+
+<p class="notice">
+  掲載内容はUMA CONNECT独自の紹介記事です。
+  現在はβ版のため、内容の確認・更新を順次行います。
+</p>
+
+</main>
+
+<footer>
+  競馬が好き。だから、つながる。<br><br>
+  Ver.2.2 β版<br>
+  © 2026 UMA CONNECT
+</footer>
+
+<!-- データ読み込み -->
+
+<script src="jockey-data.js?v=2.2"></script>
+<script src="jockey-directory.js?v=2.2"></script>
+
+<script>
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) {
+    element.className = className;
+  }
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function createHorses(horses) {
+  const area = createElement("div", "horses");
+
+  if (!Array.isArray(horses)) return area;
+
+  horses.forEach(name => {
+    area.appendChild(
+      createElement("span", "horse", name)
+    );
+  });
+
+  return area;
+}
+
+function createProfileRow(label, value) {
+  const row = createElement("div", "profile-row");
+
+  row.append(
+    createElement("span", "", label),
+    createElement("strong", "", value)
+  );
+
+  return row;
+}
+
+/* =========================
+   週間ピックアップ
+========================= */
+
+function renderWeekly() {
+
+  const data = jockeyData.weekly;
+
+  const card = createElement("section", "weekly");
+
+  card.append(
+    createElement("div", "label", "WEEKLY PICK UP"),
+    createElement("p", "reading", data.period),
+    createElement("h2", "", data.name),
+    createElement("div", "reading", data.reading),
+    createElement("div", "english", data.english),
+    createElement("div", "catchcopy", data.title)
+  );
+
+  const profile = createElement("div", "profile");
+
+  profile.append(
+    createProfileRow("生年月日", data.birthday),
+    createProfileRow("出身地", data.birthplace),
+    createProfileRow("デビュー", data.debut)
+  );
+
+  card.append(
+    profile,
+    createElement("p", "", data.introduction),
+    createElement("h3", "", "🏇 代表的な騎乗馬"),
+    createHorses(data.horses),
+    createElement("h3", "", "歴史に刻んだ偉業"),
+    createElement("p", "highlight", data.story),
+    createElement("p", "", data.message)
+  );
+
+  document.getElementById("weeklyArea")
+    .replaceChildren(card);
+}
+
+/* =========================
+   歴戦の名騎手
+========================= */
+
+function renderLegends() {
+
+  const area =
+    document.getElementById("legendsArea");
+
+  area.replaceChildren();
+
+  jockeyData.legends.forEach(data => {
+
+    const card = createElement("details", "legend");
+
+    const summary = createElement("summary");
+
+    summary.append(
+      createElement("div", "legend-label", "LEGEND JOCKEY"),
+      createElement("h3", "", data.name),
+      createElement("p", "", data.title),
+      createElement("span", "open-label", "プロフィールを読む ▼")
+    );
+
+    const content =
+      createElement("div", "legend-content");
+
+    content.append(
+      createElement("p", "", "デビュー：" + data.debut),
+      createElement("p", "", "騎手引退：" + data.retirement),
+      createElement("h4", "", "代表的な騎乗馬"),
+      createHorses(data.horses),
+      createElement("p", "", data.story)
+    );
+
+    card.append(summary, content);
+    area.appendChild(card);
+  });
+}
+
+/* =========================
+   騎手と名馬の物語
+========================= */
+
+function renderStories() {
+
+  const area =
+    document.getElementById("storiesArea");
+
+  area.replaceChildren();
+
+  jockeyData.stories.forEach(data => {
+
+    const card = createElement("article", "story");
+
+    card.append(
+      createElement("div", "story-label", "JOCKEY & HORSE STORY"),
+      createElement("h3", "", data.jockey + " × " + data.horse),
+      createElement("div", "race", data.race),
+      createElement("h4", "", data.title),
+      createElement("p", "", data.text)
+    );
+
+    area.appendChild(card);
+  });
+}
+
+/* 記事ごとに読み込み確認 */
+
+function safeRender(render, areaId) {
+  try {
+    render();
+  } catch (error) {
+    document.getElementById(areaId)
+      .replaceChildren(
+        createElement(
+          "p",
+          "error",
+          "記事データを読み込めませんでした。"
+        )
+      );
+
+    console.error(error);
+  }
+}
+
+safeRender(renderWeekly, "weeklyArea");
+safeRender(renderLegends, "legendsArea");
+safeRender(renderStories, "storiesArea");
+
+/* =========================
+   現役ジョッキー名鑑
+========================= */
+
+(function () {
+
+  const total =
+    document.getElementById("directoryTotal");
 
   if (
     typeof jockeyDirectory === "undefined" ||
     !Array.isArray(jockeyDirectory)
   ) {
-    count.textContent =
+    total.textContent =
       "名鑑データを読み込めませんでした。";
+
+    document.getElementById("mihoButton")
+      .disabled = true;
+
+    document.getElementById("rittoButton")
+      .disabled = true;
+
     return;
   }
+
+  total.textContent =
+    "登録騎手 " + jockeyDirectory.length + "名";
 
   function normalize(value) {
     return String(value || "")
@@ -876,192 +868,244 @@ try {
       );
   }
 
-  function make(tag, className, text) {
-    const element = document.createElement(tag);
+  const groups = [
+    {
+      area: "美浦",
+      prefix: "miho"
+    },
+    {
+      area: "栗東",
+      prefix: "ritto"
+    }
+  ].map(group => {
 
-    if (className) {
-      element.className = className;
+    const prefix = group.prefix;
+
+    return {
+      area: group.area,
+      button: document.getElementById(prefix + "Button"),
+      panel: document.getElementById(prefix + "Panel"),
+      search: document.getElementById(prefix + "Search"),
+      count: document.getElementById(prefix + "Count"),
+      result: document.getElementById(prefix + "Result"),
+      list: document.getElementById(prefix + "List"),
+      jockeys: jockeyDirectory
+        .filter(jockey => jockey.area === group.area)
+        .sort((a, b) =>
+          String(a.reading || "").localeCompare(
+            String(b.reading || ""), "ja"
+          )
+        )
+    };
+  });
+
+  function createJockeyCard(jockey) {
+
+    const card =
+      createElement("details", "directory-card");
+
+    const summary = createElement("summary");
+
+    const photo =
+      createElement("div", "directory-photo", "🏇");
+
+    if (jockey.photo) {
+
+      const img = document.createElement("img");
+
+      img.alt = jockey.name;
+      img.loading = "lazy";
+
+      img.onerror = function () {
+        photo.textContent = "🏇";
+      };
+
+      photo.replaceChildren(img);
+      img.src = jockey.photo;
     }
 
-    if (text !== undefined) {
-      element.textContent = text;
+    const info =
+      createElement("div", "directory-info");
+
+    info.append(
+      createElement("div", "directory-name", jockey.name),
+      createElement("div", "directory-reading", jockey.reading),
+      createElement("div", "directory-area", jockey.area)
+    );
+
+    summary.append(
+      photo,
+      info,
+      createElement("span", "", "▼")
+    );
+
+    const detail =
+      createElement("div", "directory-detail");
+
+    if (jockey.english) {
+      detail.appendChild(
+        createElement("strong", "", jockey.english)
+      );
     }
 
-    return element;
+    detail.appendChild(
+      createElement("p", "", "所属：" + jockey.area)
+    );
+
+    if (jockey.debut) {
+      detail.appendChild(
+        createElement(
+          "p", "",
+          "JRA初免許年：" + jockey.debut + "年"
+        )
+      );
+    }
+
+    if (jockey.birthday) {
+      detail.appendChild(
+        createElement(
+          "p", "",
+          "生年月日：" + jockey.birthday
+        )
+      );
+    }
+
+    if (jockey.birthplace) {
+      detail.appendChild(
+        createElement(
+          "p", "",
+          "出身地：" + jockey.birthplace
+        )
+      );
+    }
+
+    if (
+      Array.isArray(jockey.horses) &&
+      jockey.horses.length > 0
+    ) {
+      detail.appendChild(
+        createElement(
+          "p", "",
+          "代表騎乗馬：" + jockey.horses.join("、")
+        )
+      );
+    }
+
+    if (jockey.introduction) {
+      detail.appendChild(
+        createElement("p", "", jockey.introduction)
+      );
+    }
+
+    card.append(summary, detail);
+
+    return card;
   }
 
-  function renderDirectory() {
+  function renderGroup(group) {
 
-    const keyword = normalize(search.value);
+    const keyword = normalize(group.search.value);
 
-    const filtered = jockeyDirectory
-      .filter(jockey => {
+    const filtered = group.jockeys.filter(jockey => {
 
-        const areaMatch =
-          selectedArea === "all" ||
-          jockey.area === selectedArea;
-
-        const searchMatch = [
-          jockey.name,
-          jockey.reading,
-          jockey.english
-        ].some(value =>
-          normalize(value).includes(keyword)
-        );
-
-        return areaMatch && searchMatch;
-      })
-      .sort((a, b) =>
-        a.reading.localeCompare(b.reading, "ja")
+      return [
+        jockey.name,
+        jockey.reading,
+        jockey.english
+      ].some(value =>
+        normalize(value).includes(keyword)
       );
+    });
 
-    list.replaceChildren();
+    group.list.replaceChildren();
 
-    count.textContent =
-      "登録騎手 " + jockeyDirectory.length +
-      "名 ／ " + filtered.length + "名表示";
+    group.result.textContent =
+      group.jockeys.length + "名中 " +
+      filtered.length + "名表示";
 
     if (filtered.length === 0) {
-      list.appendChild(
-        make("p", "", "該当する騎手がいません。")
+
+      group.list.appendChild(
+        createElement(
+          "p", "",
+          "該当する騎手がいません。"
+        )
       );
+
       return;
     }
 
+    const fragment =
+      document.createDocumentFragment();
+
     filtered.forEach(jockey => {
-
-      const card =
-        make("details", "directory-card");
-
-      const summary = make("summary");
-
-      const photo =
-        make("div", "directory-photo", "🏇");
-
-      if (jockey.photo) {
-
-        const img = document.createElement("img");
-
-        img.alt = jockey.name;
-        img.loading = "lazy";
-
-        img.onerror = function () {
-          photo.textContent = "🏇";
-        };
-
-        photo.replaceChildren(img);
-        img.src = jockey.photo;
-      }
-
-      const info =
-        make("div", "directory-info");
-
-      info.append(
-        make(
-          "div",
-          "directory-name",
-          jockey.name
-        ),
-        make(
-          "div",
-          "directory-reading",
-          jockey.reading
-        ),
-        make(
-          "div",
-          "directory-area",
-          jockey.area
-        )
+      fragment.appendChild(
+        createJockeyCard(jockey)
       );
-
-      summary.append(
-        photo,
-        info,
-        make("span", "", "▼")
-      );
-
-      const detail =
-        make("div", "directory-detail");
-
-      detail.append(
-        make("strong", "", jockey.english),
-        make("p", "", "所属：" + jockey.area),
-        make(
-          "p",
-          "",
-          "JRAデビュー：" + jockey.debut + "年"
-        )
-      );
-
-      if (jockey.birthday) {
-        detail.appendChild(
-          make(
-            "p",
-            "",
-            "生年月日：" + jockey.birthday
-          )
-        );
-      }
-
-      if (jockey.birthplace) {
-        detail.appendChild(
-          make(
-            "p",
-            "",
-            "出身地：" + jockey.birthplace
-          )
-        );
-      }
-
-      if (jockey.horses &&
-          Array.isArray(jockey.horses)) {
-
-        detail.appendChild(
-          make(
-            "p",
-            "",
-            "代表騎乗馬：" +
-            jockey.horses.join("、")
-          )
-        );
-      }
-
-      if (jockey.introduction) {
-        detail.appendChild(
-          make("p", "", jockey.introduction)
-        );
-      }
-
-      card.append(summary, detail);
-      list.appendChild(card);
     });
+
+    group.list.appendChild(fragment);
   }
 
-  search.addEventListener(
-    "input",
-    renderDirectory
-  );
+  function closeGroup(group) {
 
-  buttons.forEach(button => {
+    group.panel.hidden = true;
 
-    button.addEventListener("click", () => {
+    group.button.classList.remove("active");
 
-      selectedArea = button.dataset.area;
+    group.button.setAttribute(
+      "aria-expanded", "false"
+    );
 
-      buttons.forEach(item => {
-        item.classList.toggle(
-          "active",
-          item === button
-        );
-      });
+    group.button.querySelector(".area-arrow")
+      .textContent = "▼";
 
-      renderDirectory();
+    group.search.value = "";
+
+    group.list.replaceChildren();
+  }
+
+  function openGroup(group) {
+
+    group.panel.hidden = false;
+
+    group.button.classList.add("active");
+
+    group.button.setAttribute(
+      "aria-expanded", "true"
+    );
+
+    group.button.querySelector(".area-arrow")
+      .textContent = "▲";
+
+    renderGroup(group);
+  }
+
+  groups.forEach(group => {
+
+    group.count.textContent =
+      "所属騎手 " + group.jockeys.length + "名";
+
+    group.button.addEventListener("click", () => {
+
+      const wasOpen = !group.panel.hidden;
+
+      groups.forEach(closeGroup);
+
+      if (!wasOpen) {
+        openGroup(group);
+      }
     });
+
+    group.search.addEventListener("input", () => {
+      renderGroup(group);
+    });
+
   });
 
-  renderDirectory();
-
 })();
+
 </script>
+
 </body>
 </html>
