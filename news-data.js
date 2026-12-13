@@ -1,5 +1,33 @@
 const news = [
   
+
+  {
+    id: "20261213-hanshin-jf",
+    date: "2026-12-13",
+    category: "race",
+    title: "ジーティーマイカが阪神JFを制覇！",
+    summary: "12月13日の阪神ジュベナイルフィリーズは、松山弘平騎手が騎乗した1番人気のジーティーマイカが優勝。勝ちタイムは1分33秒3で、2歳牝馬のGⅠタイトルを獲得した。",
+    source: "JRA",
+    url: "https://www.jra.go.jp/datafile/seiseki/g1/hjf/result/hjf2026.html"
+  },
+  {
+    id: "20261213-matsuyama-1500",
+    date: "2026-12-13",
+    category: "jockey",
+    title: "松山弘平騎手がJRA通算1,500勝達成！",
+    summary: "松山弘平騎手が阪神ジュベナイルフィリーズでジーティーマイカに騎乗して勝利。史上22人目、現役8人目となるJRA通算1,500勝を達成した。",
+    source: "JRA",
+    url: "https://www.jra.go.jp/news/202612/121307.html"
+  },
+  {
+    id: "20261213-hongkong-international",
+    date: "2026-12-13",
+    category: "race",
+    title: "香港国際競走、カーインライジングらが優勝",
+    summary: "香港のシャティン競馬場で国際GⅠ競走が開催された。香港スプリントはカーインライジング、香港マイルはリトルパラダイス、香港カップはマッシヴソヴリンが制した。",
+    source: "JRA",
+    url: "https://www.jra.go.jp/news/202612/121308.html"
+  },
   {
     id: "20261212-take-4700",
     date: "2026-12-12",
