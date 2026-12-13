@@ -91,3 +91,76 @@ const jockeyDirectory = [
     photo: ""
   }
 ];
+
+jockeyDirectory.push(
+  {
+    id: "tayama-osuke",
+    name: "田山 旺佑",
+    reading: "たやま おうすけ",
+    english: "OSUKE TAYAMA",
+    area: "栗東",
+    debut: 2025,
+    birthday: "2006年7月20日",
+    photo: ""
+  },
+  {
+    id: "morita-seiya",
+    name: "森田 誠也",
+    reading: "もりた せいや",
+    english: "SEIYA MORITA",
+    area: "栗東",
+    debut: 2025,
+    birthday: "2007年1月5日",
+    photo: ""
+  },
+  {
+    id: "wada-haruki",
+    name: "和田 陽希",
+    reading: "わだ はるき",
+    english: "HARUKI WADA",
+    area: "栗東",
+    debut: 2025,
+    birthday: "2007年3月15日",
+    photo: ""
+  },
+  {
+    id: "uesato-naota",
+    name: "上里 直汰",
+    reading: "うえさと なおた",
+    english: "NAOTA UESATO",
+    area: "美浦",
+    debut: 2025,
+    birthday: "2007年3月1日",
+    photo: ""
+  },
+  {
+    id: "endo-tatsuki",
+    name: "遠藤 汰月",
+    reading: "えんどう たつき",
+    english: "TATSUKI ENDO",
+    area: "美浦",
+    debut: 2025,
+    birthday: "2006年2月14日",
+    photo: ""
+  },
+  {
+    id: "tanihara-yuzuki",
+    name: "谷原 柚希",
+    reading: "たにはら ゆずき",
+    english: "YUZUKI TANIHARA",
+    area: "美浦",
+    debut: 2025,
+    birthday: "2007年2月20日",
+    photo: ""
+  },
+  {
+    id: "funayama-ruisen",
+    name: "舟山 瑠泉",
+    reading: "ふなやま るいせん",
+    english: "RUISEN FUNAYAMA",
+    area: "美浦",
+    debut: 2025,
+    birthday: "2006年7月28日",
+    photo: ""
+  }
+);
