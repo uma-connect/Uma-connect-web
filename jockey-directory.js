@@ -38,9 +38,9 @@ ishikawa-yukito|石川 裕紀人|いしかわ ゆきと|YUKITO ISHIKAWA|2014|199
 ishigami-fukamichi|石神 深道|いしがみ ふかみち|FUKAMICHI ISHIGAMI|2024|2005年10月22日|茨城県
 ishida-takuro|石田 拓郎|いしだ たくろう|TAKURO ISHIDA|2023|2005年1月20日|茨城県
 ishibashi-shu|石橋 脩|いしばし しゅう|SHU ISHIBASHI|2003|1984年4月3日|東京都
-ito-takumi|伊藤 工真|いとう たくみ|TAKUMI ITO|2008|1990年2月26日|福島県
+ito-takumi|伊藤 工真|いとう たくま|TAKUMA ITO|2008|1990年2月26日|福島県
 iwabe-junji|岩部 純二|いわべ じゅんじ|JUNJI IWABE|1994|1976年3月25日|北海道
-uesato-naota|上里 直汰|うえさと なおた|NAOTA UESATO|2025|2007年3月1日|沖縄県
+uesato-naota|上里 直汰|うえざと なおた|NAOTA UEZATO|2025|2007年3月1日|沖縄県
 ueno-sho|上野 翔|うえの しょう|SHO UENO|2004|1985年12月23日|熊本県
 uchida-hiroyuki|内田 博幸|うちだ ひろゆき|HIROYUKI UCHIDA|2008|1970年7月26日|福岡県
 eda-teruo|江田 照男|えだ てるお|TERUO EDA|1990|1972年2月8日|福島県
@@ -77,7 +77,7 @@ nonaka-yutaro|野中 悠太郎|のなか ゆうたろう|YUTARO NONAKA|2015|1996
 hara-yusuke|原 優介|はら ゆうすけ|YUSUKE HARA|2020|2000年6月10日|東京都
 harada-kazuma|原田 和真|はらだ かずま|KAZUMA HARADA|2012|1994年1月15日|大阪府
 ban-keita|伴 啓太|ばん けいた|KEITA BAN|2013|1993年6月4日|静岡県
-funayama-ruisen|舟山 瑠泉|ふなやま るいせん|RUISEN FUNAYAMA|2025|2006年7月28日|千葉県
+funayama-ruisen|舟山 瑠泉|ふなやま るい|RUI FUNAYAMA|2025|2006年7月28日|千葉県
 matsuoka-masami|松岡 正海|まつおか まさみ|MASAMI MATSUOKA|2003|1984年7月18日|神奈川県
 matoba-hayato|的場 勇人|まとば はやと|HAYATO MATOBA|2006|1987年11月28日|茨城県
 mayuzumi-hiroto|黛 弘人|まゆずみ ひろと|HIROTO MAYUZUMI|2006|1985年11月12日|茨城県
@@ -112,7 +112,7 @@ ogino-takuma|荻野 琢真|おぎの たくま|TAKUMA OGINO|2007|1988年7月28�
 ozawa-daito|小沢 大仁|おざわ だいと|DAITO OZAWA|2021|2003年1月4日|愛知県
 onodera-yuta|小野寺 祐太|おのでら ゆうた|YUTA ONODERA|2009|1990年3月12日|宮城県
 kato-shota|加藤 祥太|かとう しょうた|SHOTA KATO|2015|1997年3月8日|大阪府
-kameda-haruto|亀田 温心|かめだ はると|HARUTO KAMEDA|2019|2001年2月4日|京都府
+kameda-haruto|亀田 温心|かめだ はーと|HATO KAMEDA|2019|2001年2月4日|京都府
 kawasu-eishun|川須 栄彦|かわす えいしゅん|EISHUN KAWASU|2010|1991年11月9日|福岡県
 kawada-yuga|川田 将雅|かわだ ゆうが|YUGA KAWADA|2004|1985年10月15日|佐賀県
 kawarada-nana|河原田 菜々|かわはらだ なな|NANA KAWARADA|2023|2004年11月13日|大阪府
@@ -153,7 +153,7 @@ nishizuka-koji|西塚 洸二|にしづか こうじ|KOJI NISHIZUKA|2022|2004年3
 nishimura-atsuy a|西村 淳也|にしむら あつや|ATSUYA NISHIMURA|2018|1999年7月30日|兵庫県
 hamanaka-suguru|浜中 俊|はまなか すぐる|SUGURU HAMANAKA|2007|1988年12月25日|福岡県
 hishida-yuji|菱田 裕二|ひしだ ゆうじ|YUJI HISHIDA|2012|1992年9月26日|京都府
-fujikake-takahiro|藤懸 貴志|ふじかけ たかひろ|TAKAHIRO FUJIKAKE|2011|1993年2月25日|長野県
+fujikake-takahiro|藤懸 貴志|ふじかけ たかし|TAKASHI FUJIKAKE|2011|1993年2月25日|長野県
 furukawa-naho|古川 奈穂|ふるかわ なほ|NAHO FURUKAWA|2021|2000年9月13日|東京都
 furukawa-yoshihiro|古川 吉洋|ふるかわ よしひろ|YOSHIHIRO FURUKAWA|1996|1977年9月26日|岡山県
 matsumoto-hiroki|松本 大輝|まつもと ひろき|HIROKI MATSUMOTO|2021|2002年10月11日|滋賀県
