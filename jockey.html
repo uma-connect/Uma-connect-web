@@ -659,5 +659,409 @@ try {
 
 </script>
 
+
+<style>
+.directory {
+  background: white;
+  border: 1px solid #dfc17c;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 30px 0;
+}
+
+.directory h2 {
+  margin-top: 0;
+}
+
+.directory-subtitle {
+  color: #a17c30;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.directory-search {
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.directory-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.directory-filters button {
+  flex: 1;
+  padding: 12px 5px;
+  background: #f4eddb;
+  color: #164734;
+  border: 1px solid #dfc17c;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.directory-filters button.active {
+  background: #164734;
+  color: #dfc17c;
+}
+
+.directory-count {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.directory-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.directory-card summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.directory-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.directory-photo {
+  width: 55px;
+  height: 65px;
+  flex-shrink: 0;
+  background: #edf1ed;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  overflow: hidden;
+}
+
+.directory-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.directory-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.directory-name {
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.directory-reading {
+  font-size: 12px;
+  color: #777;
+  margin: 5px 0;
+}
+
+.directory-area {
+  font-size: 12px;
+  color: #a17c30;
+  font-weight: bold;
+}
+
+.directory-detail {
+  padding: 18px;
+  background: #f8f8f5;
+  border-top: 1px solid #ddd;
+  font-size: 14px;
+  line-height: 1.9;
+}
+</style>
+
+<script src="jockey-directory.js?v=1.0"></script>
+
+<script>
+(function () {
+
+  const directory = document.createElement("section");
+  directory.className = "directory";
+
+  directory.innerHTML = `
+    <div class="directory-subtitle">
+      JOCKEY DIRECTORY
+    </div>
+
+    <h2>🏇 現役ジョッキー名鑑</h2>
+
+    <p>あなたの推し騎手を見つけよう。</p>
+
+    <input
+      type="search"
+      id="jockeySearch"
+      class="directory-search"
+      placeholder="🔍 騎手名・ふりがなで検索"
+      aria-label="騎手名・ふりがなで検索"
+    >
+
+    <div class="directory-filters">
+      <button class="active" data-area="all">
+        すべて
+      </button>
+      <button data-area="美浦">
+        美浦
+      </button>
+      <button data-area="栗東">
+        栗東
+      </button>
+    </div>
+
+    <div id="jockeyCount"
+         class="directory-count"
+         aria-live="polite"></div>
+
+    <div id="jockeyList"></div>
+
+    <p class="notice">
+      現在はβ版です。
+      騎手情報は確認のうえ順次追加します。
+    </p>
+  `;
+
+  const weeklyArea =
+    document.getElementById("weeklyArea");
+
+  if (!weeklyArea) return;
+
+  weeklyArea.after(directory);
+
+  const list =
+    document.getElementById("jockeyList");
+
+  const count =
+    document.getElementById("jockeyCount");
+
+  const search =
+    document.getElementById("jockeySearch");
+
+  const buttons =
+    directory.querySelectorAll("[data-area]");
+
+  let selectedArea = "all";
+
+  if (
+    typeof jockeyDirectory === "undefined" ||
+    !Array.isArray(jockeyDirectory)
+  ) {
+    count.textContent =
+      "名鑑データを読み込めませんでした。";
+    return;
+  }
+
+  function normalize(value) {
+    return String(value || "")
+      .normalize("NFKC")
+      .replace(/\s/g, "")
+      .toLowerCase()
+      .replace(/[ァ-ヶ]/g, c =>
+        String.fromCharCode(c.charCodeAt(0) - 96)
+      );
+  }
+
+  function make(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) {
+      element.className = className;
+    }
+
+    if (text !== undefined) {
+      element.textContent = text;
+    }
+
+    return element;
+  }
+
+  function renderDirectory() {
+
+    const keyword = normalize(search.value);
+
+    const filtered = jockeyDirectory
+      .filter(jockey => {
+
+        const areaMatch =
+          selectedArea === "all" ||
+          jockey.area === selectedArea;
+
+        const searchMatch = [
+          jockey.name,
+          jockey.reading,
+          jockey.english
+        ].some(value =>
+          normalize(value).includes(keyword)
+        );
+
+        return areaMatch && searchMatch;
+      })
+      .sort((a, b) =>
+        a.reading.localeCompare(b.reading, "ja")
+      );
+
+    list.replaceChildren();
+
+    count.textContent =
+      "登録騎手 " + jockeyDirectory.length +
+      "名 ／ " + filtered.length + "名表示";
+
+    if (filtered.length === 0) {
+      list.appendChild(
+        make("p", "", "該当する騎手がいません。")
+      );
+      return;
+    }
+
+    filtered.forEach(jockey => {
+
+      const card =
+        make("details", "directory-card");
+
+      const summary = make("summary");
+
+      const photo =
+        make("div", "directory-photo", "🏇");
+
+      if (jockey.photo) {
+
+        const img = document.createElement("img");
+
+        img.alt = jockey.name;
+        img.loading = "lazy";
+
+        img.onerror = function () {
+          photo.textContent = "🏇";
+        };
+
+        photo.replaceChildren(img);
+        img.src = jockey.photo;
+      }
+
+      const info =
+        make("div", "directory-info");
+
+      info.append(
+        make(
+          "div",
+          "directory-name",
+          jockey.name
+        ),
+        make(
+          "div",
+          "directory-reading",
+          jockey.reading
+        ),
+        make(
+          "div",
+          "directory-area",
+          jockey.area
+        )
+      );
+
+      summary.append(
+        photo,
+        info,
+        make("span", "", "▼")
+      );
+
+      const detail =
+        make("div", "directory-detail");
+
+      detail.append(
+        make("strong", "", jockey.english),
+        make("p", "", "所属：" + jockey.area),
+        make(
+          "p",
+          "",
+          "JRAデビュー：" + jockey.debut + "年"
+        )
+      );
+
+      if (jockey.birthday) {
+        detail.appendChild(
+          make(
+            "p",
+            "",
+            "生年月日：" + jockey.birthday
+          )
+        );
+      }
+
+      if (jockey.birthplace) {
+        detail.appendChild(
+          make(
+            "p",
+            "",
+            "出身地：" + jockey.birthplace
+          )
+        );
+      }
+
+      if (jockey.horses &&
+          Array.isArray(jockey.horses)) {
+
+        detail.appendChild(
+          make(
+            "p",
+            "",
+            "代表騎乗馬：" +
+            jockey.horses.join("、")
+          )
+        );
+      }
+
+      if (jockey.introduction) {
+        detail.appendChild(
+          make("p", "", jockey.introduction)
+        );
+      }
+
+      card.append(summary, detail);
+      list.appendChild(card);
+    });
+  }
+
+  search.addEventListener(
+    "input",
+    renderDirectory
+  );
+
+  buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      selectedArea = button.dataset.area;
+
+      buttons.forEach(item => {
+        item.classList.toggle(
+          "active",
+          item === button
+        );
+      });
+
+      renderDirectory();
+    });
+  });
+
+  renderDirectory();
+
+})();
+</script>
 </body>
 </html>
