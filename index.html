@@ -6,16 +6,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UMA CONNECT</title>
 
-/* ハンバーガーメニュー */
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #ffffff;
+  color: #164734;
+}
+
 header {
   position: relative;
   padding: 22px 48px;
-  font-size: clamp(17px, 5vw, 26px);
+  text-align: center;
+  border-bottom: 3px solid #b99a50;
+  font-size: clamp(17px, 4.5vw, 26px);
+  font-weight: bold;
+  letter-spacing: 1px;
 }
+
+/* ハンバーガーメニュー */
 
 .menu-toggle {
   position: absolute;
-  right: 12px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
   background: transparent;
@@ -23,7 +38,9 @@ header {
   color: #164734;
   font-size: 28px;
   cursor: pointer;
-  padding: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
 }
 
 .site-menu {
@@ -51,24 +68,6 @@ header {
 
 .site-menu a:hover {
   color: #dfc17c;
-}
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: sans-serif;
-  background: #ffffff;
-  color: #164734;
-}
-
-header {
-  padding: 22px;
-  text-align: center;
-  border-bottom: 3px solid #b99a50;
-  font-size: 26px;
-  font-weight: bold;
-  letter-spacing: 2px;
 }
 
 main {
@@ -156,7 +155,6 @@ footer {
 
 <body>
 
-
 <header>
   🏇 UMA CONNECT
   <button
@@ -170,7 +168,9 @@ footer {
   </button>
 </header>
 
-<nav class="site-menu" id="siteMenu" aria-label="メインメニュー" hidden>
+<nav class="site-menu" id="siteMenu"
+     aria-label="メインメニュー" hidden>
+
   <a href="index.html">🏠 ホーム</a>
   <a href="mypage.html">👤 マイページ</a>
   <a href="login.html">🔑 ログイン・新規登録</a>
@@ -181,8 +181,8 @@ footer {
   <a href="keibao.html">👑 競馬王</a>
   <a href="jockey.html">🏇 JOCKEY'S ROOM</a>
   <a href="memory.html">📷 フォトルーム</a>
-</nav>
 
+</nav>
 
 <main>
 
@@ -237,7 +237,6 @@ footer {
   </div>
 </details>
 
-
 <details>
   <summary>📚 学ぶ</summary>
   <div class="content">
@@ -245,7 +244,6 @@ footer {
     <a href="keibao.html">👑 競馬王</a>
   </div>
 </details>
-
 
 <details>
   <summary>💬 語る</summary>
@@ -261,7 +259,6 @@ footer {
   <summary>📷 残す</summary>
   <div class="content">
     <a href="memory.html">📷 フォトルーム</a><br>
-    推し馬ルーム<br>
     観戦記録・競馬日記
   </div>
 </details>
@@ -280,7 +277,6 @@ footer {
   © 2026 UMA CONNECT
 </footer>
 
-
 <script>
 const menuToggle = document.getElementById("menuToggle");
 const siteMenu = document.getElementById("siteMenu");
@@ -288,7 +284,12 @@ const siteMenu = document.getElementById("siteMenu");
 function setMenu(open) {
   siteMenu.hidden = !open;
   menuToggle.textContent = open ? "✕" : "☰";
-  menuToggle.setAttribute("aria-expanded", String(open));
+
+  menuToggle.setAttribute(
+    "aria-expanded",
+    String(open)
+  );
+
   menuToggle.setAttribute(
     "aria-label",
     open ? "メニューを閉じる" : "メニューを開く"
@@ -306,5 +307,6 @@ document.addEventListener("keydown", function (event) {
   }
 });
 </script>
+
 </body>
 </html>
