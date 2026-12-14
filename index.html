@@ -5,6 +5,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UMA CONNECT</title>
+
+/* ハンバーガーメニュー */
+header {
+  position: relative;
+  padding: 22px 48px;
+  font-size: clamp(17px, 5vw, 26px);
+}
+
+.menu-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #164734;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.site-menu {
+  background: #164734;
+  padding: 12px 20px;
+  border-bottom: 3px solid #b99a50;
+}
+
+.site-menu[hidden] {
+  display: none;
+}
+
+.site-menu a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 15px 10px;
+  border-bottom: 1px solid #456958;
+  font-size: 16px;
+}
+
+.site-menu a:last-child {
+  border-bottom: none;
+}
+
+.site-menu a:hover {
+  color: #dfc17c;
+}
 <style>
 * { box-sizing: border-box; }
 
@@ -109,9 +156,33 @@ footer {
 
 <body>
 
+
 <header>
   🏇 UMA CONNECT
+  <button
+    type="button"
+    class="menu-toggle"
+    id="menuToggle"
+    aria-label="メニューを開く"
+    aria-controls="siteMenu"
+    aria-expanded="false">
+    ☰
+  </button>
 </header>
+
+<nav class="site-menu" id="siteMenu" aria-label="メインメニュー" hidden>
+  <a href="index.html">🏠 ホーム</a>
+  <a href="mypage.html">👤 マイページ</a>
+  <a href="login.html">🔑 ログイン・新規登録</a>
+  <a href="news.html">📰 競馬NEWS</a>
+  <a href="community.html">🤝 みんなの広場</a>
+  <a href="race.html">🏇 レース広場</a>
+  <a href="keibano.html">📚 競馬脳</a>
+  <a href="keibao.html">👑 競馬王</a>
+  <a href="jockey.html">🏇 JOCKEY'S ROOM</a>
+  <a href="memory.html">📷 フォトルーム</a>
+</nav>
+
 
 <main>
 
@@ -209,5 +280,31 @@ footer {
   © 2026 UMA CONNECT
 </footer>
 
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const siteMenu = document.getElementById("siteMenu");
+
+function setMenu(open) {
+  siteMenu.hidden = !open;
+  menuToggle.textContent = open ? "✕" : "☰";
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute(
+    "aria-label",
+    open ? "メニューを閉じる" : "メニューを開く"
+  );
+}
+
+menuToggle.addEventListener("click", function () {
+  setMenu(siteMenu.hidden);
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && !siteMenu.hidden) {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+</script>
 </body>
 </html>
