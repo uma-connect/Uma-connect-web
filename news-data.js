@@ -1,7 +1,33 @@
 const news = [
   
 
+   {
+    id: "20261216-lord-del-rey",
+    date: "2026-12-16",
+    category: "horse",
+    title: "ロードデルレイがJRA登録抹消、今後の進路は未定",
+    summary: "2025年の日経新春杯を制したロードデルレイが12月16日付で登録抹消。JRAでの成績は12戦6勝で、今後の行き先は決まっていない。",
+    source: "JRA",
+    url: "https://www.jra.go.jp/news/202612/121604.html"
+  },
   {
+    id: "20261216-sunrise-amour",
+    date: "2026-12-16",
+    category: "horse",
+    title: "サンライズアムール、大井競馬へ移籍予定",
+    summary: "2025年のクラスターカップ優勝馬サンライズアムールがJRAの登録を抹消。今後は地方競馬の大井競馬場へ移籍する予定となっている。",
+    source: "JRA",
+    url: "https://www.jra.go.jp/news/202612/121603.html"
+  },
+  {
+    id: "20261216-hohelied",
+    date: "2026-12-16",
+    category: "horse",
+    title: "ホーエリートが現役を退き、繁殖馬へ",
+    summary: "2025年のステイヤーズステークスを制したホーエリートが登録抹消。今後は北海道安平町の追分ファームで繁殖生活を送る予定。",
+    source: "JRA",
+    url: "https://www.jra.go.jp/news/202612/121606.html"
+  }, {
     id: "20261213-hanshin-jf",
     date: "2026-12-13",
     category: "race",
