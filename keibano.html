@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -6,115 +7,188 @@
 <title>競馬脳 | UMA CONNECT</title>
 
 <style>
+:root {
+  --green: #164734;
+  --gold: #dfc17c;
+  --background: #f8f8f5;
+  --border: #d8c69b;
+}
+
 * {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
-  background: #f8f8f5;
-  color: #164734;
+  background: var(--background);
+  color: var(--green);
   font-family: sans-serif;
 }
 
+button, input, select {
+  font: inherit;
+}
+
+button, summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #b58d35;
+  outline-offset: 3px;
+}
+
 header {
-  background: #164734;
-  color: #dfc17c;
-  padding: 28px 15px;
+  background: var(--green);
+  color: var(--gold);
+  padding: 22px 15px;
   text-align: center;
+}
+
+header small {
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
 header h1 {
   margin: 8px 0;
-  font-size: 36px;
+  font-size: 30px;
 }
 
 header p {
-  margin: 8px 0;
+  margin: 6px 0;
   color: white;
+  font-size: 13px;
 }
 
 nav {
   background: white;
-  padding: 15px;
+  padding: 12px;
   text-align: center;
-  border-bottom: 2px solid #dfc17c;
+  border-bottom: 2px solid var(--gold);
 }
 
 nav a {
-  color: #164734;
+  color: var(--green);
   text-decoration: none;
   font-weight: bold;
+  font-size: 13px;
 }
 
 main {
   max-width: 850px;
   margin: auto;
-  padding: 20px 15px;
-}
-
-.intro {
-  background: white;
-  border: 1px solid #dfc17c;
-  border-radius: 15px;
-  padding: 22px;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.intro h2 {
-  margin-top: 0;
-}
-
-.intro p {
-  line-height: 1.8;
+  padding: 15px 12px;
 }
 
 .progress-card {
   background: white;
-  border: 1px solid #dfc17c;
-  border-radius: 15px;
-  padding: 20px;
-  margin-bottom: 25px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
 }
 
-.progress-card h3 {
-  margin-top: 0;
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.progress-header h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.progress-text {
+  font-size: 15px;
+  font-weight: bold;
 }
 
 .progress-track {
   background: #e8ece9;
-  height: 12px;
+  height: 9px;
   border-radius: 20px;
   overflow: hidden;
 }
 
 .progress-fill {
-  background: #164734;
+  background: var(--green);
   width: 0%;
   height: 100%;
   border-radius: 20px;
-  transition: width 0.4s ease;
-}
-
-.progress-text {
-  font-size: 23px;
-  font-weight: bold;
-  margin: 12px 0;
+  transition: width .3s ease;
 }
 
 .progress-message {
-  font-size: 13px;
+  font-size: 12px;
   color: #666;
   line-height: 1.7;
+  margin: 9px 0 0;
 }
+
+/* 4タブ */
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 18px;
+}
+
+.tab-button {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--green);
+  border-radius: 8px;
+  padding: 12px 2px;
+  font-size: 11px;
+  font-weight: bold;
+  min-height: 46px;
+}
+
+.tab-button.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.section-title {
+  font-size: 18px;
+  margin: 16px 0 8px;
+}
+
+.section-description {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.8;
+  margin: 0 0 15px;
+}
+
+/* 基礎講座 */
 
 .chapter {
   background: white;
-  border-radius: 12px;
-  margin-bottom: 14px;
-  border-left: 5px solid #c6a354;
-  box-shadow: 0 2px 8px #0000000d;
+  border-radius: 10px;
+  margin-bottom: 9px;
+  border-left: 4px solid #c6a354;
+  box-shadow: 0 2px 6px #0000000b;
   overflow: hidden;
 }
 
@@ -123,8 +197,7 @@ main {
 }
 
 .chapter summary {
-  padding: 20px;
-  cursor: pointer;
+  padding: 14px 12px;
   list-style: none;
 }
 
@@ -132,31 +205,40 @@ main {
   display: none;
 }
 
-.chapter h3 {
-  margin: 8px 0;
-  font-size: 19px;
-}
-
-.chapter p {
-  color: #666;
-  font-size: 14px;
-  line-height: 1.8;
+.chapter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
 
 .number {
-  color: #a17c30;
-  font-size: 12px;
+  color: #96752d;
+  font-size: 11px;
   font-weight: bold;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
+}
+
+.chapter h3 {
+  margin: 6px 0;
+  font-size: 16px;
+}
+
+.chapter-description {
+  color: #666;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 4px 0;
 }
 
 .status {
   display: inline-block;
   background: #f4eddb;
   color: #806328;
-  padding: 6px 12px;
+  padding: 4px 8px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: 10px;
+  white-space: nowrap;
 }
 
 .completed .status {
@@ -164,51 +246,51 @@ main {
   color: #17633c;
 }
 
-.open-label {
-  float: right;
+.chapter-arrow {
   font-size: 12px;
-  color: #164734;
-  font-weight: bold;
+  color: #96752d;
 }
 
-.chapter[open] .open-label {
-  display: none;
+.chapter-arrow::after {
+  content: "＋";
+}
+
+.chapter[open] .chapter-arrow::after {
+  content: "－";
 }
 
 .lesson-area {
-  padding: 0 20px 20px;
+  padding: 0 15px 15px;
   border-top: 1px solid #eee;
 }
 
 .lesson {
-  padding: 15px 0;
+  padding: 14px 0;
   border-bottom: 1px solid #eee;
 }
 
 .lesson h4 {
-  margin: 0 0 8px;
-  color: #164734;
+  margin: 0 0 7px;
+  font-size: 15px;
 }
 
 .lesson p {
   margin: 0;
   color: #444;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.9;
 }
 
 .complete-button {
-  display: block;
   width: 100%;
   border: none;
-  border-radius: 10px;
-  background: #164734;
+  border-radius: 8px;
+  background: var(--green);
   color: white;
-  padding: 15px;
-  margin-top: 20px;
-  font-size: 15px;
+  padding: 13px;
+  margin-top: 15px;
+  font-size: 13px;
   font-weight: bold;
-  cursor: pointer;
 }
 
 .completed .complete-button {
@@ -216,54 +298,403 @@ main {
   color: #17633c;
 }
 
-.quiz {
-  background: #164734;
+/* 競馬用語辞典 */
+
+.dictionary-controls {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  margin-bottom: 12px;
+}
+
+.search-input,
+.category-select {
+  width: 100%;
+  border: 1px solid #ccc;
+  background: white;
+  color: var(--green);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.category-select {
+  margin-top: 9px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+.kana-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.kana-button {
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.kana-button.active {
+  background: var(--green);
   color: white;
-  padding: 25px;
-  border-radius: 15px;
+}
+
+.dictionary-count {
+  font-size: 12px;
+  color: #666;
+  margin: 12px 0;
+}
+
+.dictionary-card {
+  background: white;
+  border: 1px solid #e5dfd0;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 9px;
+}
+
+.dictionary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dictionary-word {
+  font-size: 17px;
+  margin: 0;
+}
+
+.dictionary-reading {
+  color: #777;
+  font-size: 11px;
+  margin: 4px 0 0;
+}
+
+.dictionary-category {
+  background: #f4eddb;
+  color: #806328;
+  font-size: 10px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.dictionary-meaning {
+  color: #444;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 10px 0 0;
+}
+
+.empty {
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
   text-align: center;
-  margin-top: 30px;
+  color: #666;
+  font-size: 13px;
+}
+
+.more-button {
+  width: 100%;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  padding: 12px;
+  background: white;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* 馬券体験学習 */
+
+.sim-race {
+  background: var(--green);
+  color: white;
+  border-radius: 12px;
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.sim-race small {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.sim-race h3 {
+  color: var(--gold);
+  margin: 8px 0;
+  font-size: 21px;
+}
+
+.sim-race p {
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.sim-heading {
+  font-size: 15px;
+  margin: 18px 0 10px;
+}
+
+.sim-types {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sim-type {
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 3px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.sim-type.active {
+  background: var(--green);
+  color: white;
+}
+
+.sim-description {
+  background: #f4eddb;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sim-horses {
+  display: grid;
+  gap: 6px;
+}
+
+.sim-horse {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  background: white;
+  color: var(--green);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: left;
+}
+
+.sim-horse.active {
+  background: #e0f2e7;
+  border-color: var(--green);
+}
+
+.sim-number {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.sim-name {
+  font-size: 13px;
+  flex: 1;
+}
+
+.sim-selected {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.sim-action {
+  width: 100%;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.sim-result {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 18px;
+  scroll-margin-top: 15px;
+}
+
+.sim-result h3 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.sim-rank {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 5px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.sim-rank strong {
+  min-width: 32px;
+}
+
+.sim-rank.top-three {
+  background: #faf5e8;
+  color: var(--green);
+}
+
+.sim-answer {
+  background: #eef3ef;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 8px;
+}
+
+.sim-answer h3 {
+  font-size: 16px;
+}
+
+.sim-answer p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.sim-notice {
+  color: #777;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* PREMIUM */
+
+.premium {
+  background: var(--green);
+  color: white;
+  border: 2px solid #c9a84c;
+  border-radius: 14px;
+  padding: 22px 16px;
+  text-align: center;
+}
+
+.premium small {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.premium h2 {
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.premium p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.premium-lessons {
+  background: #ffffff12;
+  border-radius: 10px;
+  padding: 10px 13px;
+  text-align: left;
+  margin: 20px 0;
+}
+
+.premium-lesson {
+  padding: 12px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.premium-lesson:last-child {
+  border-bottom: none;
+}
+
+.coming-soon {
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* 共通 */
+
+.quiz {
+  background: var(--green);
+  color: white;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+  margin-top: 25px;
 }
 
 .quiz h2 {
-  color: #dfc17c;
-  margin-top: 0;
+  color: var(--gold);
+  font-size: 19px;
+  margin: 0 0 8px;
 }
 
 .quiz p {
+  font-size: 12px;
   line-height: 1.8;
 }
 
 .quiz a {
   display: block;
-  background: #dfc17c;
-  color: #164734;
+  background: var(--gold);
+  color: var(--green);
   text-decoration: none;
   font-weight: bold;
-  padding: 15px;
-  border-radius: 10px;
-  margin-top: 15px;
+  font-size: 13px;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 12px;
 }
 
 .notice {
-  font-size: 12px;
+  font-size: 11px;
   color: #777;
   line-height: 1.8;
-  margin-top: 25px;
+  margin-top: 18px;
 }
 
 .error {
   background: #fff0f0;
   color: #a33;
   padding: 15px;
-  border-radius: 10px;
+  border-radius: 8px;
+  font-size: 13px;
 }
 
 footer {
   text-align: center;
-  padding: 30px 15px;
+  padding: 25px 15px;
   color: #777;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.8;
 }
 </style>
@@ -273,7 +704,7 @@ footer {
 
 <header>
   <small>UMA CONNECT ACADEMY</small>
-  <h1>🏇 競馬脳</h1>
+  <h1>📚 競馬脳</h1>
   <p>知れば知るほど、競馬は面白い。</p>
 </header>
 
@@ -283,25 +714,17 @@ footer {
 
 <main>
 
-<section class="intro">
-  <h2>競馬をもっと深く知ろう！</h2>
-  <p>
-    初心者から競馬マニアまで。<br>
-    基礎知識から専門知識まで、<br>
-    全10章で競馬を学ぼう。
-  </p>
-</section>
-
 <section class="progress-card">
-  <h3>📖 あなたの学習進捗</h3>
-
-  <div class="progress-text" id="progressText">
-    0 / 10章 修了
+  <div class="progress-header">
+    <h3>📖 あなたの学習進捗</h3>
+    <div class="progress-text" id="progressText">
+      読み込み中
+    </div>
   </div>
 
   <div class="progress-track"
        role="progressbar"
-       aria-label="学習進捗"
+       aria-label="基礎講座の学習進捗"
        aria-valuemin="0"
        aria-valuemax="100"
        aria-valuenow="0"
@@ -310,16 +733,201 @@ footer {
   </div>
 
   <p class="progress-message" id="progressMessage">
-    まずは第1章から始めよう！
+    自分のペースで競馬を学ぼう！
   </p>
 </section>
 
-<h2>📚 学習カリキュラム</h2>
+<div class="tabs"
+     role="tablist"
+     aria-label="競馬脳メニュー">
 
-<div id="chapterList"></div>
+  <button type="button"
+          class="tab-button active"
+          id="tab-basic"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-basic"
+          data-tab="basic">
+    📖 基礎講座
+  </button>
+
+  <button type="button"
+          class="tab-button"
+          id="tab-dictionary"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-dictionary"
+          data-tab="dictionary"
+          tabindex="-1">
+    🔍 用語辞典
+  </button>
+
+  <button type="button"
+          class="tab-button"
+          id="tab-simulator"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-simulator"
+          data-tab="simulator"
+          tabindex="-1">
+    🏇 体験学習
+  </button>
+
+  <button type="button"
+          class="tab-button"
+          id="tab-premium"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-premium"
+          data-tab="premium"
+          tabindex="-1">
+    👑 PREMIUM
+  </button>
+
+</div>
+
+<!-- 基礎講座 -->
+
+<section id="panel-basic"
+         role="tabpanel"
+         aria-labelledby="tab-basic">
+
+  <h2 class="section-title">📖 基礎カリキュラム</h2>
+
+  <p class="section-description">
+    初心者から競馬マニアまで。
+    基礎から順番に競馬を学ぼう！
+  </p>
+
+  <div id="chapterList"></div>
+
+</section>
+
+<!-- 競馬用語辞典 -->
+
+<section id="panel-dictionary"
+         role="tabpanel"
+         aria-labelledby="tab-dictionary"
+         hidden>
+
+  <h2 class="section-title">🔍 競馬用語辞典</h2>
+
+  <p class="section-description">
+    気になる競馬用語を調べてみよう！
+  </p>
+
+  <div class="dictionary-controls">
+
+    <label class="field-label" for="dictionarySearch">
+      キーワード検索
+    </label>
+
+    <input type="search"
+           id="dictionarySearch"
+           class="search-input"
+           placeholder="用語・読み仮名・意味">
+
+    <label class="field-label" for="dictionaryCategory">
+      カテゴリー
+    </label>
+
+    <select id="dictionaryCategory"
+            class="category-select">
+      <option value="">すべてのカテゴリー</option>
+    </select>
+
+    <div class="kana-filter"
+         id="kanaFilter"
+         aria-label="五十音検索">
+    </div>
+
+  </div>
+
+  <p class="dictionary-count"
+     id="dictionaryCount"
+     aria-live="polite">
+  </p>
+
+  <div id="dictionaryList"></div>
+
+  <button type="button"
+          id="dictionaryMore"
+          class="more-button"
+          hidden>
+    もっと見る
+  </button>
+
+</section>
+
+<!-- 体験学習 -->
+
+<section id="panel-simulator"
+         role="tabpanel"
+         aria-labelledby="tab-simulator"
+         hidden>
+
+  <h2 class="section-title">🏇 馬券体験学習</h2>
+
+  <p class="section-description">
+    架空のレースを使って、
+    馬券の種類と的中条件を学ぼう。
+    実際のお金は使用しません。
+  </p>
+
+  <div id="simulatorContainer"></div>
+
+</section>
+
+<!-- PREMIUM -->
+
+<section id="panel-premium"
+         role="tabpanel"
+         aria-labelledby="tab-premium"
+         hidden>
+
+  <div class="premium">
+
+    <small>UMA CONNECT PREMIUM</small>
+
+    <h2>👑 競馬脳 PREMIUM</h2>
+
+    <p>
+      競馬を、もっと深く。<br>
+      知識を磨き、分析力を高めよう。
+    </p>
+
+    <div class="premium-lessons">
+      <div class="premium-lesson">
+        🔒 第1章 オッズと期待値
+      </div>
+      <div class="premium-lesson">
+        🔒 第2章 回収率と的中率
+      </div>
+      <div class="premium-lesson">
+        🔒 第3章 馬券の資金管理
+      </div>
+      <div class="premium-lesson">
+        🔒 第4章 レース分析の方法
+      </div>
+      <div class="premium-lesson">
+        🔒 第5章 馬券成績の分析
+      </div>
+    </div>
+
+    <p class="coming-soon">COMING SOON</p>
+
+    <p>
+      プレミアムコンテンツ準備中<br>
+      現在、登録・課金は行っておりません。
+    </p>
+
+  </div>
+
+</section>
 
 <section class="quiz">
   <h2>👑 競馬王に挑戦！</h2>
+
   <p>
     学んだ知識を試してみよう！<br>
     初級からマニア級まで挑戦できます。
@@ -331,7 +939,8 @@ footer {
 </section>
 
 <p class="notice">
-  学習履歴は現在使用しているブラウザに保存されます。
+  基礎講座の学習履歴は現在使用している
+  ブラウザに保存されます。
   端末やブラウザを変更すると引き継がれません。
 </p>
 
@@ -343,20 +952,126 @@ footer {
 </main>
 
 <footer>
-  競馬が好き。だから、つながる。<br><br>
-  Ver.1.1 β版<br>
-  © 2026 UMA CONNECT
+  <strong>UMA CONNECT</strong><br>
+  競馬が好き。だから、つながる。<br>
+  © 2026 UMA CONNECT<br>
+  Ver.2.0 β版
 </footer>
 
 <script src="keibano-data.js?v=1.1"></script>
+<script src="keibano-dictionary.js?v=1.0"></script>
+<script src="keibano-simulator.js?v=1.0"></script>
 
 <script>
-const STORAGE_KEY = "uma_connect_keibano_progress";
+
+/* 共通関数 */
+
+function createElement(tag, className, text) {
+  const node = document.createElement(tag);
+
+  if (className) {
+    node.className = className;
+  }
+
+  if (text !== undefined) {
+    node.textContent = text;
+  }
+
+  return node;
+}
+
+function showError(container, message) {
+  container.textContent = "";
+
+  container.appendChild(
+    createElement("p", "error", message)
+  );
+}
+
+/* タブ切り替え */
+
+const tabButtons = Array.from(
+  document.querySelectorAll(".tab-button")
+);
+
+const tabNames = [
+  "basic",
+  "dictionary",
+  "simulator",
+  "premium"
+];
+
+function openTab(name) {
+
+  if (!tabNames.includes(name)) {
+    name = "basic";
+  }
+
+  tabButtons.forEach(button => {
+
+    const active = button.dataset.tab === name;
+
+    button.classList.toggle("active", active);
+
+    button.setAttribute(
+      "aria-selected",
+      String(active)
+    );
+
+    button.tabIndex = active ? 0 : -1;
+  });
+
+  tabNames.forEach(tab => {
+
+    document.getElementById(
+      "panel-" + tab
+    ).hidden = tab !== name;
+
+  });
+}
+
+tabButtons.forEach((button, index) => {
+
+  button.addEventListener("click", () => {
+    openTab(button.dataset.tab);
+  });
+
+  button.addEventListener("keydown", event => {
+
+    let next = index;
+
+    if (event.key === "ArrowRight") {
+      next = (index + 1) % tabButtons.length;
+    } else if (event.key === "ArrowLeft") {
+      next =
+        (index - 1 + tabButtons.length) %
+        tabButtons.length;
+    } else if (event.key === "Home") {
+      next = 0;
+    } else if (event.key === "End") {
+      next = tabButtons.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+
+    openTab(tabButtons[next].dataset.tab);
+    tabButtons[next].focus();
+
+  });
+});
+
+/* 学習履歴 */
+
+const STORAGE_KEY =
+  "uma_connect_keibano_progress";
 
 let completedChapters = [];
 let storageAvailable = true;
 
 try {
+
   const saved = JSON.parse(
     localStorage.getItem(STORAGE_KEY) || "[]"
   );
@@ -364,23 +1079,32 @@ try {
   if (Array.isArray(saved)) {
     completedChapters = saved;
   }
+
 } catch (error) {
+
   completedChapters = [];
   storageAvailable = false;
+
 }
 
 function saveProgress() {
+
   try {
+
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify(completedChapters)
     );
+
   } catch (error) {
+
     storageAvailable = false;
+
   }
 }
 
 function updateProgress() {
+
   const total = keibanoData.length;
 
   const count = keibanoData.filter(
@@ -391,11 +1115,12 @@ function updateProgress() {
     ? Math.round(count / total * 100)
     : 0;
 
-  document.getElementById("progressText").textContent =
+  document.getElementById("progressText")
+    .textContent =
     count + " / " + total + "章 修了";
 
-  document.getElementById("progressFill").style.width =
-    percent + "%";
+  document.getElementById("progressFill")
+    .style.width = percent + "%";
 
   document.getElementById("progressTrack")
     .setAttribute("aria-valuenow", percent);
@@ -403,25 +1128,42 @@ function updateProgress() {
   let message = "";
 
   if (count === 0) {
-    message = "まずは気になる講座から始めよう！";
+
+    message =
+      "まずは気になる講座から始めよう！";
+
   } else if (count === total) {
-    message = "🎉 全章修了おめでとう！競馬王にも挑戦しよう！";
+
+    message =
+      "🎉 全章修了おめでとう！競馬王にも挑戦しよう！";
+
   } else {
-    message = "いい調子！少しずつ競馬知識を深めよう！";
+
+    message =
+      "いい調子！少しずつ競馬知識を深めよう！";
+
   }
 
   if (!storageAvailable) {
-    message += " ※学習履歴を端末に保存できない状態です。";
+
+    message +=
+      " ※学習履歴を保存できない状態です。";
+
   }
 
-  document.getElementById("progressMessage").textContent =
-    message;
+  document.getElementById("progressMessage")
+    .textContent = message;
 }
 
 function updateChapter(card, button, status, id) {
-  const completed = completedChapters.includes(id);
 
-  card.classList.toggle("completed", completed);
+  const completed =
+    completedChapters.includes(id);
+
+  card.classList.toggle(
+    "completed",
+    completed
+  );
 
   status.textContent = completed
     ? "✓ 学習済み"
@@ -431,74 +1173,96 @@ function updateChapter(card, button, status, id) {
     ? "✓ 学習済み（修了を取り消す）"
     : "この章の学習を完了する";
 
-  button.setAttribute("aria-pressed", completed);
+  button.setAttribute(
+    "aria-pressed",
+    String(completed)
+  );
 }
 
 function renderChapters() {
-  const container = document.getElementById("chapterList");
+
+  const container =
+    document.getElementById("chapterList");
 
   container.textContent = "";
 
   keibanoData.forEach(chapter => {
-    const card = document.createElement("details");
-    card.className = "chapter";
 
-    const summary = document.createElement("summary");
+    const card =
+      createElement("details", "chapter");
 
-    const number = document.createElement("span");
-    number.className = "number";
-    number.textContent =
-      "CHAPTER " + String(chapter.id).padStart(2, "0");
+    const summary =
+      document.createElement("summary");
 
-    const title = document.createElement("h3");
-    title.textContent = chapter.title;
+    const top =
+      createElement("div", "chapter-top");
 
-    const description = document.createElement("p");
-    description.textContent = chapter.description;
-
-    const status = document.createElement("span");
-    status.className = "status";
-
-    const openLabel = document.createElement("span");
-    openLabel.className = "open-label";
-    openLabel.textContent = "講座を開く ▼";
-
-    summary.append(
-      number,
-      title,
-      description,
-      status,
-      openLabel
+    const number = createElement(
+      "span",
+      "number",
+      "CHAPTER " +
+      String(chapter.id).padStart(2, "0")
     );
 
-    const lessonArea = document.createElement("div");
-    lessonArea.className = "lesson-area";
+    const status =
+      createElement("span", "status");
+
+    const arrow =
+      createElement("span", "chapter-arrow");
+
+    arrow.setAttribute("aria-hidden", "true");
+
+    top.append(number, status, arrow);
+
+    const title = createElement(
+      "h3",
+      "",
+      chapter.title
+    );
+
+    const description = createElement(
+      "p",
+      "chapter-description",
+      chapter.description
+    );
+
+    summary.append(top, title, description);
+
+    const lessonArea =
+      createElement("div", "lesson-area");
 
     chapter.lessons.forEach(lesson => {
-      const item = document.createElement("div");
-      item.className = "lesson";
 
-      const lessonTitle = document.createElement("h4");
-      lessonTitle.textContent = lesson.title;
+      const item =
+        createElement("div", "lesson");
 
-      const lessonText = document.createElement("p");
-      lessonText.textContent = lesson.text;
+      item.append(
+        createElement("h4", "", lesson.title),
+        createElement("p", "", lesson.text)
+      );
 
-      item.append(lessonTitle, lessonText);
       lessonArea.appendChild(item);
+
     });
 
-    const button = document.createElement("button");
-    button.className = "complete-button";
+    const button =
+      createElement("button", "complete-button");
+
     button.type = "button";
 
     button.addEventListener("click", () => {
+
       if (completedChapters.includes(chapter.id)) {
-        completedChapters = completedChapters.filter(
-          id => id !== chapter.id
-        );
+
+        completedChapters =
+          completedChapters.filter(
+            id => id !== chapter.id
+          );
+
       } else {
+
         completedChapters.push(chapter.id);
+
       }
 
       saveProgress();
@@ -511,6 +1275,7 @@ function renderChapters() {
       );
 
       updateProgress();
+
     });
 
     updateChapter(
@@ -521,82 +1286,378 @@ function renderChapters() {
     );
 
     lessonArea.appendChild(button);
+
     card.append(summary, lessonArea);
+
     container.appendChild(card);
+
   });
 
   updateProgress();
 }
 
-if (
-  typeof keibanoData !== "undefined" &&
-  Array.isArray(keibanoData)
-) {
-  renderChapters();
-} else {
-  const error = document.createElement("p");
-  error.className = "error";
-  error.textContent =
-    "教材データを読み込めませんでした。ページを再読み込みしてください。";
+/* 競馬用語辞典 */
 
-  document.getElementById("chapterList")
-    .appendChild(error);
+const searchInput =
+  document.getElementById("dictionarySearch");
+
+const categorySelect =
+  document.getElementById("dictionaryCategory");
+
+const dictionaryList =
+  document.getElementById("dictionaryList");
+
+const dictionaryCount =
+  document.getElementById("dictionaryCount");
+
+const dictionaryMore =
+  document.getElementById("dictionaryMore");
+
+const kanaFilter =
+  document.getElementById("kanaFilter");
+
+let currentKana = "";
+let displayLimit = 20;
+
+const kanaGroups = [
+  ["すべて", ""],
+  ["あ", "あいうえおぁぃぅぇぉ"],
+  ["か", "かきくけこがぎぐげご"],
+  ["さ", "さしすせそざじずぜぞ"],
+  ["た", "たちつてとだぢづでどっ"],
+  ["な", "なにぬねの"],
+  ["は", "はひふへほばびぶべぼぱぴぷぺぽ"],
+  ["ま", "まみむめも"],
+  ["や", "やゆよゃゅょ"],
+  ["ら", "らりるれろ"],
+  ["わ", "わをん"]
+];
+
+function normalizeText(value) {
+
+  return String(value)
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u30a1-\u30f6]/g, char =>
+      String.fromCharCode(
+        char.charCodeAt(0) - 0x60
+      )
+    )
+    .replace(/\s+/g, "");
+
 }
+
+function setupDictionary() {
+
+  const categories = [
+    ...new Set(
+      keibanoDictionary.map(
+        item => item.category
+      )
+    )
+  ];
+
+  categories.forEach(category => {
+
+    const option = createElement(
+      "option",
+      "",
+      category
+    );
+
+    option.value = category;
+
+    categorySelect.appendChild(option);
+
+  });
+
+  kanaGroups.forEach(([label, chars]) => {
+
+    const button = createElement(
+      "button",
+      "kana-button",
+      label
+    );
+
+    button.type = "button";
+
+    button.classList.toggle(
+      "active",
+      chars === ""
+    );
+
+    button.setAttribute(
+      "aria-pressed",
+      String(chars === "")
+    );
+
+    button.addEventListener("click", () => {
+
+      currentKana = chars;
+      displayLimit = 20;
+
+      kanaFilter
+        .querySelectorAll("button")
+        .forEach(item => {
+
+          const active = item === button;
+
+          item.classList.toggle(
+            "active",
+            active
+          );
+
+          item.setAttribute(
+            "aria-pressed",
+            String(active)
+          );
+
+        });
+
+      renderDictionary();
+
+    });
+
+    kanaFilter.appendChild(button);
+
+  });
+
+  searchInput.addEventListener("input", () => {
+
+    displayLimit = 20;
+    renderDictionary();
+
+  });
+
+  categorySelect.addEventListener("change", () => {
+
+    displayLimit = 20;
+    renderDictionary();
+
+  });
+
+  dictionaryMore.addEventListener("click", () => {
+
+    displayLimit += 20;
+    renderDictionary();
+
+  });
+
+  renderDictionary();
+}
+
+function renderDictionary() {
+
+  const query =
+    normalizeText(searchInput.value);
+
+  const category =
+    categorySelect.value;
+
+  const filtered = keibanoDictionary
+
+    .filter(item => {
+
+      const searchText = normalizeText(
+        item.word + " " +
+        item.reading + " " +
+        item.meaning
+      );
+
+      const matchesQuery =
+        searchText.includes(query);
+
+      const matchesCategory =
+        !category ||
+        item.category === category;
+
+      const matchesKana =
+        !currentKana ||
+        currentKana.includes(
+          normalizeText(item.reading).charAt(0)
+        );
+
+      return (
+        matchesQuery &&
+        matchesCategory &&
+        matchesKana
+      );
+
+    })
+
+    .sort((a, b) =>
+      a.reading.localeCompare(
+        b.reading,
+        "ja"
+      )
+    );
+
+  dictionaryList.textContent = "";
+
+  dictionaryCount.textContent =
+    filtered.length + "件 / 全" +
+    keibanoDictionary.length + "用語";
+
+  if (filtered.length === 0) {
+
+    dictionaryList.appendChild(
+      createElement(
+        "p",
+        "empty",
+        "該当する競馬用語がありません。"
+      )
+    );
+
+  }
+
+  filtered
+    .slice(0, displayLimit)
+    .forEach(item => {
+
+      const card = createElement(
+        "article",
+        "dictionary-card"
+      );
+
+      const top = createElement(
+        "div",
+        "dictionary-top"
+      );
+
+      const heading =
+        document.createElement("div");
+
+      heading.append(
+        createElement(
+          "h3",
+          "dictionary-word",
+          item.word
+        ),
+        createElement(
+          "p",
+          "dictionary-reading",
+          item.reading
+        )
+      );
+
+      top.append(
+        heading,
+        createElement(
+          "span",
+          "dictionary-category",
+          item.category
+        )
+      );
+
+      card.append(
+        top,
+        createElement(
+          "p",
+          "dictionary-meaning",
+          item.meaning
+        )
+      );
+
+      dictionaryList.appendChild(card);
+
+    });
+
+  dictionaryMore.hidden =
+    filtered.length <= displayLimit;
+
+}
+
+/* 初期化 */
+
+try {
+
+  if (
+    typeof keibanoData === "undefined" ||
+    !Array.isArray(keibanoData)
+  ) {
+
+    throw new Error("教材データ未取得");
+
+  }
+
+  renderChapters();
+
+} catch (error) {
+
+  console.error(error);
+
+  showError(
+    document.getElementById("chapterList"),
+    "教材データを読み込めませんでした。"
+  );
+
+  document.getElementById("progressText")
+    .textContent = "読み込みエラー";
+
+  document.getElementById("progressMessage")
+    .textContent =
+    "ページを再読み込みしてください。";
+
+}
+
+try {
+
+  if (
+    typeof keibanoDictionary === "undefined" ||
+    !Array.isArray(keibanoDictionary)
+  ) {
+
+    throw new Error("用語辞典未取得");
+
+  }
+
+  setupDictionary();
+
+} catch (error) {
+
+  console.error(error);
+
+  showError(
+    dictionaryList,
+    "用語辞典を読み込めませんでした。"
+  );
+
+}
+
+try {
+
+  if (
+    typeof keibanoSimulator === "undefined" ||
+    typeof keibanoSimulator.render !== "function"
+  ) {
+
+    throw new Error("体験学習未取得");
+
+  }
+
+  keibanoSimulator.render(
+    document.getElementById("simulatorContainer")
+  );
+
+} catch (error) {
+
+  console.error(error);
+
+  showError(
+    document.getElementById("simulatorContainer"),
+    "体験学習を読み込めませんでした。"
+  );
+
+}
+
+const initialTab =
+  new URLSearchParams(
+    window.location.search
+  ).get("tab");
+
+openTab(initialTab || "basic");
+
 </script>
-<!-- 競馬脳 PREMIUM -->
-<section style="
-  max-width:800px;
-  margin:30px auto;
-  padding:24px;
-  background:#164734;
-  color:#ffffff;
-  border:2px solid #c9a84c;
-  border-radius:16px;
-  text-align:center;
-  box-sizing:border-box;
-">
-  <div style="
-    color:#e6c76b;
-    font-size:12px;
-    letter-spacing:3px;
-  ">
-    UMA CONNECT PREMIUM
-  </div>
 
-  <h2 style="color:#e6c76b;">
-    👑 競馬脳 PREMIUM
-  </h2>
-
-  <p>
-    競馬を、もっと深く。<br>
-    知識を磨き、分析力を高めよう。
-  </p>
-
-  <div style="
-    text-align:left;
-    padding:18px;
-    background:rgba(255,255,255,0.08);
-    border-radius:10px;
-    line-height:2.2;
-  ">
-    🔒 第1章 オッズと期待値<br>
-    🔒 第2章 回収率と的中率<br>
-    🔒 第3章 馬券の資金管理<br>
-    🔒 第4章 レース分析の方法<br>
-    🔒 第5章 馬券成績の分析
-  </div>
-
-  <p style="
-    color:#e6c76b;
-    font-weight:bold;
-    letter-spacing:2px;
-  ">
-    COMING SOON
-  </p>
-
-  <small>
-    プレミアムコンテンツ準備中
-  </small>
-</section>
 </body>
 </html>
