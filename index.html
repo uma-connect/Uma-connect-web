@@ -7,12 +7,14 @@
 <title>UMA CONNECT</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  font-family: sans-serif;
-  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f4f5f0;
   color: #164734;
 }
 
@@ -20,13 +22,12 @@ header {
   position: relative;
   padding: 22px 48px;
   text-align: center;
+  background: #ffffff;
   border-bottom: 3px solid #b99a50;
   font-size: clamp(17px, 4.5vw, 26px);
   font-weight: bold;
   letter-spacing: 1px;
 }
-
-/* ハンバーガーメニュー */
 
 .menu-toggle {
   position: absolute;
@@ -73,82 +74,319 @@ header {
 main {
   max-width: 900px;
   margin: auto;
-  padding: 20px;
+  padding: 16px;
 }
 
+/* メインビジュアル */
+
 .hero {
+  background: #164734;
+  color: white;
+  border-radius: 18px;
   text-align: center;
-  padding: 45px 10px;
+  padding: 45px 16px;
+  margin-bottom: 20px;
+  border-bottom: 4px solid #b99a50;
 }
 
 .hero small {
-  color: #96752d;
+  color: #dfc17c;
   letter-spacing: 3px;
+  font-size: 11px;
 }
 
 .hero h1 {
   font-size: clamp(28px, 5vw, 42px);
   line-height: 1.6;
+  margin: 20px 0;
 }
 
 .hero p {
-  color: #666;
-  font-size: 14px;
+  color: #e0e8e2;
+  font-size: 13px;
 }
 
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.hero-actions a {
+  padding: 12px 20px;
+  border: 1px solid #dfc17c;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.hero-actions .register {
+  background: #dfc17c;
+  color: #164734;
+}
+
+/* お知らせ */
+
 .notice {
-  background: #f7f3e8;
+  background: #ffffff;
   border: 1px solid #d8c69b;
   border-radius: 12px;
-  padding: 18px;
-  text-align: center;
-  margin-bottom: 28px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.notice strong {
+  color: #164734;
+}
+
+.notice p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 10px 0 0;
+}
+
+/* ニュース */
+
+.news {
+  background: #ffffff;
+  border: 1px solid #d8c69b;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.news a {
+  display: block;
+  color: #164734;
+  text-decoration: none;
+}
+
+.news h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.news p {
+  color: #666;
+  font-size: 13px;
+  margin: 0;
 }
 
 .section-title {
   text-align: center;
   margin: 30px 0 20px;
+  font-size: 21px;
 }
 
+/* ４大カテゴリー */
+
 details {
-  background: white;
+  background: #ffffff;
   border: 1px solid #d8c69b;
   border-radius: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   overflow: hidden;
+  scroll-margin-top: 16px;
 }
 
 summary {
-  padding: 22px;
-  font-size: 21px;
-  font-weight: bold;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 23px 40px 23px 18px;
+  background: #164734;
+  color: white;
   cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "＋";
+  position: absolute;
+  right: 17px;
+  color: #dfc17c;
+  font-size: 22px;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+.category-icon {
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
+.category-en {
+  display: block;
+  color: #dfc17c;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.category-name {
+  display: block;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.category-description {
+  display: block;
+  font-size: 12px;
+  color: #e0e8e2;
+  margin-top: 6px;
 }
 
 .content {
-  padding: 0 22px 22px;
-  color: #555;
-  line-height: 2;
+  padding: 5px 16px;
 }
+
+.room {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 2px;
+  border-bottom: 1px solid #e5e8e3;
+  color: #164734;
+  text-decoration: none;
+}
+
+.room:last-child {
+  border-bottom: none;
+}
+
+.room-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: #eef2ed;
+  border-radius: 9px;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.room-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.room-name {
+  display: block;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.room-description {
+  display: block;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+
+.arrow {
+  color: #96752d;
+  font-size: 18px;
+}
+
+.soon {
+  color: #666;
+  background: #f0f0ed;
+  border-radius: 5px;
+  padding: 4px 6px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* 安心・安全への取り組み */
+
+.safety {
+  background: #ffffff;
+  border: 1px solid #d8c69b;
+  border-left: 4px solid #164734;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 28px;
+}
+
+.safety h2 {
+  font-size: 17px;
+  margin: 0 0 15px;
+}
+
+.safety p {
+  color: #555;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.safety strong {
+  color: #164734;
+}
+
+.safety-message {
+  text-align: center;
+  font-weight: bold;
+  color: #164734 !important;
+  border-top: 1px solid #e5e8e3;
+  padding-top: 15px;
+  margin-bottom: 0;
+}
+
+/* プレミアム */
 
 .premium {
   background: #164734;
   color: white;
+  border: 2px solid #b99a50;
   border-radius: 16px;
-  padding: 30px 20px;
+  padding: 30px 15px;
   text-align: center;
-  margin-top: 35px;
+  margin-top: 25px;
 }
 
 .premium h2 {
   color: #dfc17c;
+  font-size: clamp(17px, 4vw, 23px);
+}
+
+.premium h3 {
+  color: #dfc17c;
+  font-size: 24px;
+}
+
+.premium small {
+  font-size: 11px;
+  color: #e0e8e2;
 }
 
 footer {
+  background: #164734;
   padding: 30px 15px;
+  margin-top: 25px;
   text-align: center;
-  color: #777;
+  color: #dfc17c;
   font-size: 12px;
+  line-height: 2;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #b99a50;
+  outline-offset: -3px;
 }
 </style>
 </head>
@@ -175,12 +413,10 @@ footer {
   <a href="mypage.html">👤 マイページ</a>
   <a href="login.html">🔑 ログイン・新規登録</a>
   <a href="news.html">📰 競馬NEWS</a>
-  <a href="community.html">🤝 みんなの広場</a>
-  <a href="race.html">🏇 レース広場</a>
-  <a href="keibano.html">📚 競馬脳</a>
-  <a href="keibao.html">👑 競馬王</a>
-  <a href="jockey.html">🏇 JOCKEY'S ROOM</a>
-  <a href="memory.html">📷 フォトルーム</a>
+  <a href="#uma-love">❤️ 馬 LOVE</a>
+  <a href="#academy">📚 競馬脳</a>
+  <a href="#jockey-room">🏇 JOCKEY ROOM</a>
+  <a href="#memory">📷 競馬メモリー</a>
 
 </nav>
 
@@ -188,93 +424,331 @@ footer {
 
 <section class="hero">
   <small>HORSE RACING COMMUNITY</small>
+
   <h1>競馬が好き。<br>だから、つながる。</h1>
+
   <p>競馬好きのための総合プラットフォーム</p>
+
+  <div class="hero-actions">
+    <a href="login.html">ログイン</a>
+    <a href="login.html" class="register">
+      新規会員登録
+    </a>
+  </div>
 </section>
 
 <section class="notice">
-  <strong>COMING SOON</strong>
-  <p>有馬記念 プレリリース予定</p>
-  <p>2027年 金杯 正式リリース予定</p>
+  <strong>📢 運営からのお知らせ</strong>
+  <p>
+    有馬記念 プレリリース予定<br>
+    2027年 金杯 正式リリース予定
+  </p>
 </section>
 
-<section style="background:#164734;color:white;border-radius:16px;padding:25px 20px;text-align:center;margin:25px 0;">
-
-  <small style="color:#dfc17c;letter-spacing:2px;">
-    UMA CONNECT NEWS
-  </small>
-
-  <h2 style="color:#dfc17c;font-size:28px;">
-    📰 競馬NEWS
-  </h2>
-
-  <p>競馬の今を、毎日お届け。</p>
-
-  <a href="news.html"
-     style="display:block;background:white;color:#164734;padding:16px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:20px;">
-    最新ニュースを見る →
+<section class="news">
+  <a href="news.html">
+    <h2>📰 競馬NEWS →</h2>
+    <p>競馬の今を、毎日お届け。</p>
   </a>
+</section>
+
+<h2 class="section-title">4つの楽しみ方</h2>
+
+<!-- 馬 LOVE -->
+
+<details id="uma-love">
+  <summary>
+    <span class="category-icon">❤️</span>
+    <span>
+      <span class="category-en">COMMUNITY</span>
+      <span class="category-name">馬 LOVE</span>
+      <span class="category-description">
+        つながる・楽しむ
+      </span>
+    </span>
+  </summary>
+
+  <div class="content">
+
+    <a class="room" href="community.html">
+      <span class="room-icon">💬</span>
+      <span class="room-text">
+        <span class="room-name">みんなの広場</span>
+        <span class="room-description">
+          自由投稿・雑談・競馬ネタも大歓迎！
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <div class="room">
+      <span class="room-icon">🤝</span>
+      <span class="room-text">
+        <span class="room-name">競馬仲間募集</span>
+        <span class="room-description">
+          競馬好きの仲間を見つけよう
+        </span>
+      </span>
+      <span class="soon">準備中</span>
+    </div>
+
+    <a class="room" href="race.html">
+      <span class="room-icon">🏆</span>
+      <span class="room-text">
+        <span class="room-name">重賞レースルーム</span>
+        <span class="room-description">
+          今週の重賞で盛り上がろう
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <div class="room">
+      <span class="room-icon">💕</span>
+      <span class="room-text">
+        <span class="room-name">推し活ルーム</span>
+        <span class="room-description">
+          大好きな馬・騎手を応援しよう
+        </span>
+      </span>
+      <span class="soon">準備中</span>
+    </div>
+
+    <div class="room">
+      <span class="room-icon">🔰</span>
+      <span class="room-text">
+        <span class="room-name">初心者ルーム</span>
+        <span class="room-description">
+          気軽に質問して競馬を楽しもう
+        </span>
+      </span>
+      <span class="soon">準備中</span>
+    </div>
+
+    <a class="room" href="keibao.html">
+      <span class="room-icon">👑</span>
+      <span class="room-text">
+        <span class="room-name">競馬王</span>
+        <span class="room-description">
+          競馬クイズに挑戦！
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+  </div>
+</details>
+
+<!-- 競馬脳 -->
+
+<details id="academy">
+  <summary>
+    <span class="category-icon">📚</span>
+    <span>
+      <span class="category-en">ACADEMY</span>
+      <span class="category-name">競馬脳</span>
+      <span class="category-description">
+        競馬を学ぶ・知識を深める
+      </span>
+    </span>
+  </summary>
+
+  <div class="content">
+
+    <a class="room" href="keibano.html">
+      <span class="room-icon">📖</span>
+      <span class="room-text">
+        <span class="room-name">競馬脳 基礎講座</span>
+        <span class="room-description">
+          基礎から楽しく学ぶ競馬講座
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="room" href="keibano.html">
+      <span class="room-icon">👑</span>
+      <span class="room-text">
+        <span class="room-name">競馬脳 PREMIUM</span>
+        <span class="room-description">
+          競馬をもっと深く学ぶ応用講座
+        </span>
+      </span>
+      <span class="soon">準備中</span>
+    </a>
+
+  </div>
+</details>
+
+<!-- JOCKEY ROOM -->
+
+<details id="jockey-room">
+  <summary>
+    <span class="category-icon">🏇</span>
+    <span>
+      <span class="category-en">JOCKEY</span>
+      <span class="category-name">JOCKEY ROOM</span>
+      <span class="category-description">
+        騎手の魅力をもっと知る
+      </span>
+    </span>
+  </summary>
+
+  <div class="content">
+
+    <a class="room" href="jockey.html">
+      <span class="room-icon">🌟</span>
+      <span class="room-text">
+        <span class="room-name">
+          ピックアップジョッキー
+        </span>
+        <span class="room-description">
+          注目の騎手を紹介
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="room" href="jockey.html">
+      <span class="room-icon">📖</span>
+      <span class="room-text">
+        <span class="room-name">現役騎手名鑑</span>
+        <span class="room-description">
+          美浦・栗東のジョッキーを知ろう
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="room" href="jockey.html">
+      <span class="room-icon">🏆</span>
+      <span class="room-text">
+        <span class="room-name">歴戦の騎手</span>
+        <span class="room-description">
+          競馬の歴史を彩ったジョッキー
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="room" href="jockey.html">
+      <span class="room-icon">🔥</span>
+      <span class="room-text">
+        <span class="room-name">JOCKEY CHALLENGE</span>
+        <span class="room-description">
+          注目騎手の成績を追いかけよう
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+  </div>
+</details>
+
+<!-- 競馬メモリー -->
+
+<details id="memory">
+  <summary>
+    <span class="category-icon">📷</span>
+    <span>
+      <span class="category-en">MEMORY</span>
+      <span class="category-name">競馬メモリー</span>
+      <span class="category-description">
+        競馬の思い出を残す
+      </span>
+    </span>
+  </summary>
+
+  <div class="content">
+
+    <a class="room" href="memory.html">
+      <span class="room-icon">📸</span>
+      <span class="room-text">
+        <span class="room-name">フォトルーム</span>
+        <span class="room-description">
+          大切な競馬写真を共有しよう
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+
+    <div class="room">
+      <span class="room-icon">📔</span>
+      <span class="room-text">
+        <span class="room-name">競馬日記</span>
+        <span class="room-description">
+          観戦記録や競馬の思い出を残そう
+        </span>
+      </span>
+      <span class="soon">準備中</span>
+    </div>
+
+  </div>
+</details>
+
+<!-- 安心・安全への取り組み -->
+
+<section class="safety">
+
+  <h2>🛡️ UMA CONNECTからのお願い</h2>
+
+  <p>
+    UMA CONNECTは、すべての競馬ファンが
+    安心して楽しめる場所を目指しています。
+  </p>
+
+  <p>
+    <strong>
+      誹謗中傷・暴言・差別・嫌がらせ・
+      迷惑行為は一切禁止です。
+    </strong>
+  </p>
+
+  <p>
+    利用者同士はもちろん、騎手・調教師・
+    競馬関係者への敬意を忘れず、
+    楽しく交流しましょう。
+  </p>
+
+  <p>
+    悪質な行為や規約違反については、
+    投稿削除・利用停止・アカウント停止等の
+    措置を行う場合があります。
+  </p>
+
+  <p class="safety-message">
+    競馬愛は歓迎。誹謗中傷はお断り。
+  </p>
 
 </section>
 
-<h2 class="section-title">5つの楽しみ方</h2>
-
-<details>
-  <summary>🤝 つながる</summary>
-  <div class="content">
-    <a href="community.html">みんなの広場</a><br>
-    コミュニティルーム<br>
-    競馬仲間募集
-  </div>
-</details>
-
-<details>
-  <summary>🏇 楽しむ</summary>
-  <div class="content">
-    <a href="race.html">レース広場</a><br>
-    馬 LOVE<br>
-    予想大会
-  </div>
-</details>
-
-<details>
-  <summary>📚 学ぶ</summary>
-  <div class="content">
-    <a href="keibano.html">📚 競馬脳</a><br>
-    <a href="keibao.html">👑 競馬王</a>
-  </div>
-</details>
-
-<details>
-  <summary>💬 語る</summary>
-  <div class="content">
-    <a href="jockey.html">🏇 JOCKEY'S ROOM</a><br>
-    ・今週のピックアップジョッキー<br>
-    ・歴戦の名騎手<br>
-    ・騎手と名馬の物語
-  </div>
-</details>
-
-<details>
-  <summary>📷 残す</summary>
-  <div class="content">
-    <a href="memory.html">📷 フォトルーム</a><br>
-    観戦記録・競馬日記
-  </div>
-</details>
+<!-- プレミアム会員 -->
 
 <section class="premium">
+
+  <small>UMA CONNECT MEMBERSHIP</small>
+
   <h2>👑 UMA CONNECT PREMIUM</h2>
+
   <p>もっと深く、もっと楽しく。</p>
+
   <h3>月額300円（予定）</h3>
+
   <p>有料会員サービス準備中</p>
-  <small>現在、登録・課金は行っておりません。</small>
+
+  <small>
+    現在、有料会員の登録・課金は行っておりません。
+  </small>
+
 </section>
 
 </main>
 
 <footer>
-  © 2026 UMA CONNECT
+  <strong>UMA CONNECT</strong><br>
+  競馬が好き。だから、つながる。<br>
+  © 2026 UMA CONNECT<br>
+  Ver.2.0
 </footer>
 
 <script>
@@ -305,6 +779,29 @@ document.addEventListener("keydown", function (event) {
     setMenu(false);
     menuToggle.focus();
   }
+});
+
+siteMenu.querySelectorAll('a[href^="#"]').forEach(function (link) {
+  link.addEventListener("click", function (event) {
+    const target = document.getElementById(
+      link.getAttribute("href").slice(1)
+    );
+
+    if (target) {
+      event.preventDefault();
+      target.open = true;
+      setMenu(false);
+
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      target.querySelector("summary").focus({
+        preventScroll: true
+      });
+    }
+  });
 });
 </script>
 
