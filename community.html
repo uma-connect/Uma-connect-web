@@ -23,147 +23,109 @@ body {
 header {
   background: #164734;
   color: #dfc17c;
-  padding: 22px;
+  padding: 16px;
   text-align: center;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: bold;
 }
 
 main {
   max-width: 800px;
   margin: auto;
-  padding: 16px;
+  padding: 14px;
 }
 
 .hero {
   text-align: center;
-  padding: 25px 0;
+  padding: 12px 0 18px;
 }
 
 .hero small {
   color: #96752d;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
+  font-size: 10px;
 }
 
 .hero h1 {
-  font-size: 34px;
-  margin: 15px 0;
+  font-size: 28px;
+  margin: 8px 0;
 }
 
 .hero p {
   color: #666;
-  line-height: 1.8;
+  font-size: 13px;
+  margin: 6px 0;
+  line-height: 1.5;
 }
 
 .room-menu {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
 }
 
-.room-link {
+.room-menu-top {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px;
-  background: white;
-  border: 1px solid #d8c69b;
-  border-radius: 12px;
-  color: #164734;
-  text-decoration: none;
+  justify-content: space-between;
+  margin-bottom: 7px;
 }
 
-.room-link.active {
-  background: #164734;
-  color: white;
-  border-color: #b99a50;
+.room-menu label {
+  font-size: 13px;
+  font-weight: bold;
 }
 
-.room-icon {
-  font-size: 25px;
-}
-
-.room-text {
-  flex: 1;
-}
-
-.room-text strong {
-  display: block;
-  font-size: 17px;
-}
-
-.room-text small {
-  display: block;
-  margin-top: 5px;
+#memberStatus {
   font-size: 12px;
-  color: #777;
+  color: #164734;
+  margin: 0;
 }
 
-.room-link.active small {
-  color: #dfc17c;
-}
-
-.room-arrow {
-  color: #b99a50;
-  font-size: 22px;
+.room-menu select {
+  background: white;
+  color: #164734;
+  border: 1px solid #b99a50;
+  font-weight: bold;
+  padding: 12px;
 }
 
 .room-heading {
   background: #164734;
   color: white;
-  padding: 22px;
-  border-radius: 14px;
-  margin-bottom: 20px;
+  padding: 15px;
+  border: 1px solid #b99a50;
+  border-radius: 12px;
+  margin-bottom: 12px;
   text-align: center;
 }
 
 .room-heading h2 {
-  margin: 0 0 10px;
+  font-size: 20px;
+  margin: 0 0 6px;
 }
 
 .room-heading p {
   color: #dfc17c;
   margin: 0;
-  font-size: 14px;
-}
-
-.rules {
-  background: #fff9ee;
-  border: 1px solid #d8c69b;
-  border-left: 4px solid #b99a50;
-  border-radius: 10px;
-  padding: 18px;
-  margin-bottom: 20px;
-  color: #555;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.rules strong {
-  color: #164734;
-  font-size: 15px;
-}
-
-.rules .warning {
-  color: #a33;
-  font-weight: bold;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .card {
   background: white;
   border: 1px solid #d8c69b;
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 20px;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
 }
 
 .card h2 {
-  font-size: 20px;
+  font-size: 18px;
+  margin: 0 0 12px;
 }
 
 textarea, select {
   width: 100%;
-  padding: 14px;
+  padding: 12px;
   border: 1px solid #ddd;
   border-radius: 10px;
   font-size: 16px;
@@ -172,20 +134,20 @@ textarea, select {
 }
 
 textarea {
-  height: 110px;
+  height: 90px;
   resize: vertical;
 }
 
 button {
   width: 100%;
-  padding: 14px;
+  padding: 12px;
   background: #b99a50;
   color: white;
   border: none;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
-  margin-top: 12px;
+  margin-top: 10px;
   cursor: pointer;
 }
 
@@ -194,29 +156,88 @@ button:disabled {
   cursor: default;
 }
 
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid #96752d;
+  outline-offset: 3px;
+}
+
+.form-footer {
+  font-size: 11px;
+  color: #777;
+  text-align: center;
+  margin: 10px 0 0;
+}
+
+#message {
+  font-size: 13px;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+#message:empty {
+  display: none;
+}
+
+#counter {
+  display: block;
+  text-align: right;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+#loginGuide {
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+#loginGuide a {
+  display: block;
+  background: #164734;
+  color: white;
+  border-radius: 10px;
+  padding: 12px;
+  text-decoration: none;
+}
+
+#posts {
+  font-size: 14px;
+}
+
 .post {
   border-top: 1px solid #eee;
-  padding: 18px 0;
-  line-height: 1.8;
+  padding: 14px 0;
+  line-height: 1.7;
   overflow-wrap: anywhere;
+}
+
+.post:last-child {
+  padding-bottom: 0;
 }
 
 .post p {
   white-space: pre-wrap;
+  margin: 12px 0;
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
-.like, .comment-button, .report-button, .delete {
+.like, .comment-button,
+.report-button, .delete {
   width: auto;
   border-radius: 20px;
-  font-size: 13px;
-  padding: 8px 14px;
+  font-size: 12px;
+  padding: 8px 12px;
+  margin-top: 4px;
 }
 
 .like {
@@ -252,12 +273,12 @@ button:disabled {
   background: #f8f8f5;
   border: 1px solid #e1e5dc;
   border-radius: 12px;
-  padding: 14px;
-  margin-top: 16px;
+  padding: 12px;
+  margin-top: 12px;
 }
 
 .comment-area h3, .report-area h3 {
-  font-size: 16px;
+  font-size: 15px;
   margin-top: 0;
 }
 
@@ -305,6 +326,63 @@ button:disabled {
   font-size: 14px;
 }
 
+.notice {
+  background: white;
+  border: 1px solid #d8c69b;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.notice summary {
+  display: block;
+  cursor: pointer;
+  list-style: none;
+}
+
+.notice summary::-webkit-details-marker {
+  display: none;
+}
+
+.notice-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: bold;
+  color: #164734;
+}
+
+.notice-arrow {
+  color: #b99a50;
+  font-size: 15px;
+  transition: transform 0.2s;
+}
+
+.notice[open] .notice-arrow {
+  transform: rotate(180deg);
+}
+
+.notice-preview {
+  display: block;
+  font-size: 11px;
+  color: #777;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.notice-body {
+  border-top: 1px solid #eee;
+  margin-top: 12px;
+  padding-top: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.notice-body p {
+  margin: 8px 0;
+}
+
 small {
   color: #777;
 }
@@ -313,21 +391,27 @@ a {
   color: #164734;
 }
 
+.bottom-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
 .home {
   display: block;
   text-align: center;
   background: #164734;
   color: white;
-  padding: 16px;
-  border-radius: 12px;
+  padding: 12px 8px;
+  border-radius: 10px;
   text-decoration: none;
-  margin-top: 14px;
+  font-size: 13px;
 }
 
 footer {
   text-align: center;
-  padding: 25px;
-  font-size: 12px;
+  padding: 20px;
+  font-size: 11px;
   color: #777;
 }
 
@@ -346,14 +430,19 @@ footer {
 <section class="hero">
   <small>HORSE RACING COMMUNITY</small>
   <h1>❤️ 馬LOVE</h1>
-  <p>
-    競馬が好き。だから、つながる。<br>
-    競馬仲間ともっと楽しい毎日を。
-  </p>
+  <p>競馬が好き。だから、つながる。</p>
 </section>
 
-<nav class="room-menu" id="roomMenu"
+<nav class="room-menu"
      aria-label="コミュニティルーム">
+
+  <div class="room-menu-top">
+    <label for="roomMenu">ルーム選択</label>
+    <p id="memberStatus">確認中...</p>
+  </div>
+
+  <select id="roomMenu"></select>
+
 </nav>
 
 <section class="room-heading">
@@ -361,36 +450,7 @@ footer {
   <p id="roomDescription"></p>
 </section>
 
-<section class="rules">
-  <strong>⚠️ UMA CONNECTからのお願い</strong>
-
-  <p class="warning">
-    誹謗中傷・暴言・迷惑行為は一切禁止です。
-  </p>
-
-  <p>
-    競走馬・騎手・関係者・他の会員への
-    敬意を忘れず、楽しく交流しましょう。
-  </p>
-
-  <p>
-    個人情報の公開、無断転載、
-    悪質な勧誘や宣伝は禁止します。
-    違反する投稿については、削除や
-    利用制限等の措置を行う場合があります。
-  </p>
-
-  <p>
-    予想は情報交換を目的とし、
-    馬券購入を強制する行為は禁止します。
-  </p>
-</section>
-
 <section class="card">
-
-  <h2>✏️ 投稿する</h2>
-
-  <p id="memberStatus">確認中...</p>
 
   <div id="loginGuide" hidden>
     <p>投稿・閲覧にはログインが必要です。</p>
@@ -411,10 +471,8 @@ footer {
       投稿する
     </button>
 
-    <p>
-      <small>
-        みんなが楽しめる場所にしましょう。
-      </small>
+    <p class="form-footer">
+      お互いを尊重して楽しく交流しましょう。
     </p>
 
   </div>
@@ -428,14 +486,24 @@ footer {
   <div id="posts">読み込み中...</div>
 </section>
 
-<section class="card">
+<details class="notice">
 
-  <h2>📢 運営からのお知らせ</h2>
+  <summary>
 
-  <div class="post">
+    <span class="notice-title">
+      <span>📢 運営からのお知らせ</span>
+      <span class="notice-arrow"
+            aria-hidden="true">▼</span>
+    </span>
 
-    <strong>UMA CONNECT 運営事務局</strong>
-    <br>
+    <span class="notice-preview">
+      有馬記念プレリリース・2027年金杯正式リリース予定
+    </span>
+
+  </summary>
+
+  <div class="notice-body">
+
     <small>2026年12月6日</small>
 
     <p>UMA CONNECTへようこそ！</p>
@@ -452,17 +520,26 @@ footer {
       2027年金杯正式リリースを予定しています。
     </p>
 
+    <p>
+      <strong>UMA CONNECT 運営事務局</strong>
+    </p>
+
   </div>
 
-</section>
+</details>
 
-<a class="home" href="mypage.html">
-  👤 マイページ
-</a>
+<nav class="bottom-nav"
+     aria-label="ページ移動">
 
-<a class="home" href="index.html">
-  ← トップページに戻る
-</a>
+  <a class="home" href="mypage.html">
+    👤 マイページ
+  </a>
+
+  <a class="home" href="index.html">
+    ← トップページ
+  </a>
+
+</nav>
 
 </main>
 
@@ -559,37 +636,45 @@ function setupRooms() {
 
   const menu = document.getElementById("roomMenu");
 
+  menu.replaceChildren();
+
   for (const [key, room] of Object.entries(rooms)) {
 
-    const link = element("a", "room-link");
-
-    link.href =
-      "community.html?room=" +
-      encodeURIComponent(key);
-
-    if (key === currentRoom) {
-      link.classList.add("active");
-      link.setAttribute("aria-current", "page");
-    }
-
-    const icon =
-      element("span", "room-icon", room.icon);
-
-    const text =
-      element("div", "room-text");
-
-    text.append(
-      element("strong", "", room.name),
-      element("small", "", room.description)
+    const option = element(
+      "option",
+      "",
+      room.icon + " " + room.name
     );
 
-    const arrow =
-      element("span", "room-arrow", "›");
+    option.value = key;
 
-    link.append(icon, text, arrow);
-
-    menu.appendChild(link);
+    menu.appendChild(option);
   }
+
+  menu.value = currentRoom;
+
+  menu.addEventListener("change", () => {
+
+    if (menu.value === currentRoom) return;
+
+    if (content.value.trim()) {
+
+      const proceed = confirm(
+        "入力中の投稿が消えます。ルームを移動しますか？"
+      );
+
+      if (!proceed) {
+
+        menu.value = currentRoom;
+
+        return;
+      }
+    }
+
+    window.location.href =
+      "community.html?room=" +
+      encodeURIComponent(menu.value);
+  });
 
   const room = rooms[currentRoom];
 
@@ -648,7 +733,7 @@ async function initialize() {
     currentUser = data.user;
 
     document.getElementById("memberStatus")
-      .textContent = "ログイン中";
+      .textContent = "● ログイン中";
 
     document.getElementById("postForm")
       .hidden = false;
