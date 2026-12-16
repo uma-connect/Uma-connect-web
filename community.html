@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>みんなの広場 | UMA CONNECT</title>
+<title>馬LOVE | UMA CONNECT</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -32,7 +32,7 @@ header {
 main {
   max-width: 800px;
   margin: auto;
-  padding: 20px;
+  padding: 16px;
 }
 
 .hero {
@@ -40,8 +40,14 @@ main {
   padding: 25px 0;
 }
 
+.hero small {
+  color: #96752d;
+  letter-spacing: 3px;
+}
+
 .hero h1 {
-  font-size: 30px;
+  font-size: 34px;
+  margin: 15px 0;
 }
 
 .hero p {
@@ -49,12 +55,110 @@ main {
   line-height: 1.8;
 }
 
+.room-menu {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.room-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: white;
+  border: 1px solid #d8c69b;
+  border-radius: 12px;
+  color: #164734;
+  text-decoration: none;
+}
+
+.room-link.active {
+  background: #164734;
+  color: white;
+  border-color: #b99a50;
+}
+
+.room-icon {
+  font-size: 25px;
+}
+
+.room-text {
+  flex: 1;
+}
+
+.room-text strong {
+  display: block;
+  font-size: 17px;
+}
+
+.room-text small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #777;
+}
+
+.room-link.active small {
+  color: #dfc17c;
+}
+
+.room-arrow {
+  color: #b99a50;
+  font-size: 22px;
+}
+
+.room-heading {
+  background: #164734;
+  color: white;
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.room-heading h2 {
+  margin: 0 0 10px;
+}
+
+.room-heading p {
+  color: #dfc17c;
+  margin: 0;
+  font-size: 14px;
+}
+
+.rules {
+  background: #fff9ee;
+  border: 1px solid #d8c69b;
+  border-left: 4px solid #b99a50;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 20px;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.rules strong {
+  color: #164734;
+  font-size: 15px;
+}
+
+.rules .warning {
+  color: #a33;
+  font-weight: bold;
+}
+
 .card {
   background: white;
   border: 1px solid #d8c69b;
   border-radius: 16px;
-  padding: 22px;
+  padding: 20px;
   margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 20px;
 }
 
 textarea, select {
@@ -69,6 +173,7 @@ textarea, select {
 
 textarea {
   height: 110px;
+  resize: vertical;
 }
 
 button {
@@ -91,7 +196,7 @@ button:disabled {
 
 .post {
   border-top: 1px solid #eee;
-  padding: 15px 0;
+  padding: 18px 0;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
@@ -103,18 +208,21 @@ button:disabled {
 .actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
-.like {
+.like, .comment-button, .report-button, .delete {
   width: auto;
+  border-radius: 20px;
+  font-size: 13px;
+  padding: 8px 14px;
+}
+
+.like {
   background: #f5f5f5;
   color: #666;
   border: 1px solid #ddd;
-  border-radius: 20px;
-  font-size: 14px;
-  padding: 8px 16px;
 }
 
 .like.active {
@@ -124,13 +232,20 @@ button:disabled {
 }
 
 .comment-button {
-  width: auto;
   background: #edf5ef;
   color: #164734;
   border: 1px solid #b9d1c0;
-  border-radius: 20px;
-  font-size: 14px;
-  padding: 8px 16px;
+}
+
+.report-button {
+  background: #f5f5f5;
+  color: #777;
+  border: 1px solid #ddd;
+}
+
+.delete {
+  background: #eee;
+  color: #a33;
 }
 
 .comment-area, .report-area {
@@ -155,7 +270,6 @@ button:disabled {
 .comment-item {
   border-bottom: 1px solid #ddd;
   padding: 12px 0;
-  margin-bottom: 10px;
   font-size: 14px;
 }
 
@@ -165,7 +279,7 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-.comment-send {
+.comment-send, .report-send {
   background: #164734;
   font-size: 14px;
 }
@@ -173,24 +287,6 @@ button:disabled {
 .comment-status, .report-status {
   font-size: 13px;
   color: #666;
-}
-
-.delete {
-  width: auto;
-  background: #eeeeee;
-  color: #a33;
-  font-size: 12px;
-  padding: 8px 16px;
-}
-
-.report-button {
-  width: auto;
-  background: #f5f5f5;
-  color: #777;
-  border: 1px solid #ddd;
-  border-radius: 20px;
-  font-size: 12px;
-  padding: 8px 16px;
 }
 
 .report-area {
@@ -201,11 +297,6 @@ button:disabled {
 .report-area select {
   background: white;
   margin-bottom: 12px;
-}
-
-.report-send {
-  background: #164734;
-  font-size: 14px;
 }
 
 .report-cancel {
@@ -230,7 +321,7 @@ a {
   padding: 16px;
   border-radius: 12px;
   text-decoration: none;
-  margin-top: 25px;
+  margin-top: 14px;
 }
 
 footer {
@@ -253,37 +344,76 @@ footer {
 <main>
 
 <section class="hero">
-  <h1>🤝 みんなの広場</h1>
+  <small>HORSE RACING COMMUNITY</small>
+  <h1>❤️ 馬LOVE</h1>
   <p>
-    競馬好きが気軽に集まれる場所。<br>
-    あなたの競馬愛を語ろう！
+    競馬が好き。だから、つながる。<br>
+    競馬仲間ともっと楽しい毎日を。
+  </p>
+</section>
+
+<nav class="room-menu" id="roomMenu"
+     aria-label="コミュニティルーム">
+</nav>
+
+<section class="room-heading">
+  <h2 id="roomTitle"></h2>
+  <p id="roomDescription"></p>
+</section>
+
+<section class="rules">
+  <strong>⚠️ UMA CONNECTからのお願い</strong>
+
+  <p class="warning">
+    誹謗中傷・暴言・迷惑行為は一切禁止です。
+  </p>
+
+  <p>
+    競走馬・騎手・関係者・他の会員への
+    敬意を忘れず、楽しく交流しましょう。
+  </p>
+
+  <p>
+    個人情報の公開、無断転載、
+    悪質な勧誘や宣伝は禁止します。
+    違反する投稿については、削除や
+    利用制限等の措置を行う場合があります。
+  </p>
+
+  <p>
+    予想は情報交換を目的とし、
+    馬券購入を強制する行為は禁止します。
   </p>
 </section>
 
 <section class="card">
+
   <h2>✏️ 投稿する</h2>
 
   <p id="memberStatus">確認中...</p>
 
   <div id="loginGuide" hidden>
     <p>投稿・閲覧にはログインが必要です。</p>
-    <a href="login.html">ログイン・新規会員登録</a>
+    <a href="login.html">
+      ログイン・新規会員登録
+    </a>
   </div>
 
   <div id="postForm" hidden>
 
-    <textarea id="content" maxlength="1000"
-      placeholder="今日の競馬について語ろう！"></textarea>
+    <textarea id="content"
+      maxlength="1000"
+      aria-label="投稿内容"></textarea>
 
     <small id="counter">0 / 1000文字</small>
 
-    <button id="postButton" onclick="createPost()">
+    <button id="postButton">
       投稿する
     </button>
 
     <p>
       <small>
-        みんなが楽しめる広場にしましょう。
+        みんなが楽しめる場所にしましょう。
       </small>
     </p>
 
@@ -294,14 +424,16 @@ footer {
 </section>
 
 <section class="card">
-  <h2>💬 みんなの投稿</h2>
+  <h2 id="postsTitle">💬 みんなの投稿</h2>
   <div id="posts">読み込み中...</div>
 </section>
 
 <section class="card">
+
   <h2>📢 運営からのお知らせ</h2>
 
   <div class="post">
+
     <strong>UMA CONNECT 運営事務局</strong>
     <br>
     <small>2026年12月6日</small>
@@ -319,7 +451,9 @@ footer {
       有馬記念プレリリース、
       2027年金杯正式リリースを予定しています。
     </p>
+
   </div>
+
 </section>
 
 <a class="home" href="mypage.html">
@@ -349,45 +483,175 @@ const client = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+const rooms = {
+  general: {
+    icon: "💬",
+    name: "みんなの広場",
+    description: "自由投稿・雑談・競馬ネタも大歓迎！",
+    placeholder: "今日の競馬について語ろう！"
+  },
+
+  friends: {
+    icon: "🤝",
+    name: "競馬仲間募集",
+    description: "競馬好きの仲間を見つけよう",
+    placeholder: "好きな馬や競馬歴など、自己紹介してみよう！"
+  },
+
+  race: {
+    icon: "🏆",
+    name: "重賞レースルーム",
+    description: "今週の重賞で盛り上がろう",
+    placeholder: "注目馬やレースの見解を語ろう！"
+  },
+
+  favorite: {
+    icon: "💕",
+    name: "推し活ルーム",
+    description: "大好きな馬・騎手を応援しよう",
+    placeholder: "あなたの推し馬・推し騎手は？"
+  },
+
+  beginner: {
+    icon: "🔰",
+    name: "初心者ルーム",
+    description: "気軽に質問して競馬を楽しもう",
+    placeholder: "競馬について気になることを質問しよう！"
+  }
+};
+
+const params = new URLSearchParams(
+  window.location.search
+);
+
+const requestedRoom = params.get("room");
+
+const currentRoom =
+  Object.prototype.hasOwnProperty.call(
+    rooms,
+    requestedRoom
+  )
+    ? requestedRoom
+    : "general";
+
 let currentUser = null;
 
-const content = document.getElementById("content");
-const postButton = document.getElementById("postButton");
+const content =
+  document.getElementById("content");
+
+const postButton =
+  document.getElementById("postButton");
+
+function element(tag, className, text) {
+
+  const node = document.createElement(tag);
+
+  if (className) node.className = className;
+
+  if (text !== undefined) {
+    node.textContent = text;
+  }
+
+  return node;
+}
+
+function setupRooms() {
+
+  const menu = document.getElementById("roomMenu");
+
+  for (const [key, room] of Object.entries(rooms)) {
+
+    const link = element("a", "room-link");
+
+    link.href =
+      "community.html?room=" +
+      encodeURIComponent(key);
+
+    if (key === currentRoom) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+    }
+
+    const icon =
+      element("span", "room-icon", room.icon);
+
+    const text =
+      element("div", "room-text");
+
+    text.append(
+      element("strong", "", room.name),
+      element("small", "", room.description)
+    );
+
+    const arrow =
+      element("span", "room-arrow", "›");
+
+    link.append(icon, text, arrow);
+
+    menu.appendChild(link);
+  }
+
+  const room = rooms[currentRoom];
+
+  document.title =
+    room.name + " | UMA CONNECT";
+
+  document.getElementById("roomTitle")
+    .textContent = room.icon + " " + room.name;
+
+  document.getElementById("roomDescription")
+    .textContent = room.description;
+
+  document.getElementById("postsTitle")
+    .textContent = room.icon + " " + room.name + "の投稿";
+
+  content.placeholder = room.placeholder;
+}
 
 function showMessage(text) {
-  document.getElementById("message").textContent = text;
+
+  document.getElementById("message")
+    .textContent = text;
 }
 
 content.addEventListener("input", () => {
-  document.getElementById("counter").textContent =
-    content.value.length + " / 1000文字";
+
+  document.getElementById("counter")
+    .textContent =
+      content.value.length + " / 1000文字";
 });
+
+postButton.addEventListener("click", createPost);
 
 async function initialize() {
 
   try {
 
-    const { data, error } = await client.auth.getUser();
+    const { data, error } =
+      await client.auth.getUser();
 
     if (error || !data.user) {
 
-      document.getElementById("memberStatus").textContent =
-        "ゲスト";
+      document.getElementById("memberStatus")
+        .textContent = "ゲスト";
 
-      document.getElementById("loginGuide").hidden = false;
+      document.getElementById("loginGuide")
+        .hidden = false;
 
-      document.getElementById("posts").textContent =
-        "ログインすると投稿を閲覧できます。";
+      document.getElementById("posts")
+        .textContent =
+          "ログインすると投稿を閲覧できます。";
 
       return;
     }
 
     currentUser = data.user;
 
-    document.getElementById("memberStatus").textContent =
-      "ログイン中";
+    document.getElementById("memberStatus")
+      .textContent = "ログイン中";
 
-    document.getElementById("postForm").hidden = false;
+    document.getElementById("postForm")
+      .hidden = false;
 
     await loadPosts();
 
@@ -395,6 +659,8 @@ async function initialize() {
 
     showMessage("通信エラーが発生しました。");
 
+    document.getElementById("posts")
+      .textContent = "読み込みに失敗しました。";
   }
 }
 
@@ -405,7 +671,9 @@ async function createPost() {
   const text = content.value.trim();
 
   if (!text || text.length > 1000) {
+
     showMessage("1〜1000文字で入力してください。");
+
     return;
   }
 
@@ -417,31 +685,31 @@ async function createPost() {
       .from("posts")
       .insert({
         user_id: currentUser.id,
-        content: text
+        content: text,
+        category: currentRoom
       });
 
-    if (error) {
-      showMessage("投稿できませんでした：" + error.message);
-      return;
-    }
+    if (error) throw error;
 
     content.value = "";
 
-    document.getElementById("counter").textContent =
-      "0 / 1000文字";
+    document.getElementById("counter")
+      .textContent = "0 / 1000文字";
 
     showMessage("投稿しました！");
 
     await loadPosts();
 
-  } catch {
+  } catch (error) {
 
-    showMessage("通信エラーが発生しました。");
+    showMessage(
+      "投稿できませんでした：" +
+      (error.message || "通信エラー")
+    );
 
   } finally {
 
     postButton.disabled = false;
-
   }
 }
 
@@ -449,13 +717,13 @@ async function getNames(userIds) {
 
   if (!userIds.length) return new Map();
 
-  const profiles = await client
+  const { data } = await client
     .from("public_profiles")
     .select("id,username")
     .in("id", [...new Set(userIds)]);
 
   return new Map(
-    (profiles.data || []).map(profile =>
+    (data || []).map(profile =>
       [profile.id, profile.username]
     )
   );
@@ -513,10 +781,9 @@ async function updateLikeButton(button, postId) {
     button.onclick = () =>
       toggleLike(postId, state.liked, button);
 
-  } catch (error) {
+  } catch {
 
     button.textContent = "いいね取得失敗";
-    button.title = error.message || "";
 
     button.onclick = () =>
       updateLikeButton(button, postId);
@@ -524,7 +791,6 @@ async function updateLikeButton(button, postId) {
   } finally {
 
     button.disabled = false;
-
   }
 }
 
@@ -554,11 +820,11 @@ async function toggleLike(postId, liked, button) {
           post_id: postId,
           user_id: currentUser.id
         });
-
     }
 
     if (result.error &&
         result.error.code !== "23505") {
+
       throw result.error;
     }
 
@@ -572,7 +838,6 @@ async function toggleLike(postId, liked, button) {
   } finally {
 
     await updateLikeButton(button, postId);
-
   }
 }
 
@@ -596,40 +861,41 @@ async function updateCommentCount(button, postId) {
   } catch {
 
     button.textContent = "💬 コメント";
-
   }
 }
 
 function createCommentArea(postId, commentButton) {
 
-  const area = document.createElement("div");
-  area.className = "comment-area";
+  const area = element("div", "comment-area");
+
   area.hidden = true;
 
-  const heading = document.createElement("h3");
-  heading.textContent = "💬 コメント一覧";
+  const heading =
+    element("h3", "", "💬 コメント一覧");
 
-  const list = document.createElement("div");
+  const list = element("div");
 
-  const input = document.createElement("textarea");
+  const input = element("textarea");
+
   input.maxLength = 500;
   input.placeholder = "コメントを書こう！";
   input.setAttribute("aria-label", "コメント");
 
-  const counter = document.createElement("small");
-  counter.textContent = "0 / 500文字";
+  const counter =
+    element("small", "", "0 / 500文字");
 
   input.addEventListener("input", () => {
+
     counter.textContent =
       input.value.length + " / 500文字";
   });
 
-  const send = document.createElement("button");
-  send.className = "comment-send";
-  send.textContent = "コメントする";
+  const send =
+    element("button", "comment-send", "コメントする");
 
-  const status = document.createElement("p");
-  status.className = "comment-status";
+  const status =
+    element("p", "comment-status");
+
   status.setAttribute("role", "status");
 
   async function refreshComments() {
@@ -640,7 +906,6 @@ function createCommentArea(postId, commentButton) {
       commentButton,
       status
     );
-
   }
 
   send.onclick = async () => {
@@ -650,8 +915,10 @@ function createCommentArea(postId, commentButton) {
     const text = input.value.trim();
 
     if (!text || text.length > 500) {
+
       status.textContent =
         "1〜500文字で入力してください。";
+
       return;
     }
 
@@ -670,10 +937,10 @@ function createCommentArea(postId, commentButton) {
       if (error) throw error;
 
       input.value = "";
+
       counter.textContent = "0 / 500文字";
 
-      status.textContent =
-        "コメントしました！";
+      status.textContent = "コメントしました！";
 
       await refreshComments();
 
@@ -686,7 +953,6 @@ function createCommentArea(postId, commentButton) {
     } finally {
 
       send.disabled = false;
-
     }
   };
 
@@ -709,7 +975,6 @@ function createCommentArea(postId, commentButton) {
       list.textContent = "読み込み中...";
 
       await refreshComments();
-
     }
   };
 
@@ -747,12 +1012,9 @@ async function loadComments(
 
     if (!data.length) {
 
-      const empty = document.createElement("p");
-
-      empty.textContent =
-        "まだコメントがありません。";
-
-      list.appendChild(empty);
+      list.appendChild(
+        element("p", "", "まだコメントがありません。")
+      );
 
     } else {
 
@@ -762,37 +1024,39 @@ async function loadComments(
 
       for (const comment of data) {
 
-        const item = document.createElement("div");
-        item.className = "comment-item";
+        const item =
+          element("div", "comment-item");
 
-        const name = document.createElement("strong");
+        const name = element(
+          "strong",
+          "",
+          names.get(comment.user_id) || "競馬ファン"
+        );
 
-        name.textContent =
-          names.get(comment.user_id) || "競馬ファン";
-
-        const date = document.createElement("small");
-
-        date.textContent =
+        const date = element(
+          "small",
+          "",
           new Date(comment.created_at)
-            .toLocaleString("ja-JP");
+            .toLocaleString("ja-JP")
+        );
 
-        const body = document.createElement("p");
-
-        body.textContent = comment.content;
+        const body =
+          element("p", "", comment.content);
 
         item.append(
           name,
-          document.createElement("br"),
+          element("br"),
           date,
           body
         );
 
         if (comment.user_id === currentUser.id) {
 
-          const remove = document.createElement("button");
-
-          remove.className = "delete";
-          remove.textContent = "コメント削除";
+          const remove = element(
+            "button",
+            "delete",
+            "コメント削除"
+          );
 
           remove.onclick = async () => {
 
@@ -814,7 +1078,10 @@ async function loadComments(
               if (error) throw error;
 
               if (!data || !data.length) {
-                throw new Error("削除できませんでした。");
+
+                throw new Error(
+                  "削除できませんでした。"
+                );
               }
 
               status.textContent =
@@ -836,16 +1103,13 @@ async function loadComments(
             } finally {
 
               remove.disabled = false;
-
             }
           };
 
           item.appendChild(remove);
-
         }
 
         list.appendChild(item);
-
       }
     }
 
@@ -859,29 +1123,32 @@ async function loadComments(
     list.textContent =
       "コメント読み込みエラー：" +
       (error.message || "通信エラー");
-
   }
 }
 
 function createReportArea(post, reportButton) {
 
-  const area = document.createElement("div");
-  area.className = "report-area";
+  const area = element("div", "report-area");
+
   area.hidden = true;
 
-  const heading = document.createElement("h3");
-  heading.textContent = "🚩 投稿を通報する";
+  const heading =
+    element("h3", "", "🚩 投稿を通報する");
 
-  const guide = document.createElement("p");
-  guide.textContent =
-    "通報理由を選択してください。通報内容は運営確認用です。";
+  const guide = element(
+    "p",
+    "",
+    "通報理由を選択してください。通報内容は運営確認用です。"
+  );
 
-  const reason = document.createElement("select");
+  const reason = element("select");
+
   reason.setAttribute("aria-label", "通報理由");
 
-  const placeholder = document.createElement("option");
+  const placeholder =
+    element("option", "", "通報理由を選択");
+
   placeholder.value = "";
-  placeholder.textContent = "通報理由を選択";
   placeholder.disabled = true;
   placeholder.selected = true;
 
@@ -897,46 +1164,46 @@ function createReportArea(post, reportButton) {
 
   for (const value of reasons) {
 
-    const option = document.createElement("option");
+    const option =
+      element("option", "", value);
 
     option.value = value;
-    option.textContent = value;
 
     reason.appendChild(option);
-
   }
 
-  const details = document.createElement("textarea");
+  const details = element("textarea");
 
   details.maxLength = 1000;
   details.placeholder = "詳細を入力（任意）";
   details.setAttribute("aria-label", "通報の詳細");
 
-  const counter = document.createElement("small");
-  counter.textContent = "0 / 1000文字";
+  const counter =
+    element("small", "", "0 / 1000文字");
 
   details.addEventListener("input", () => {
 
     counter.textContent =
       details.value.length + " / 1000文字";
-
   });
 
-  const send = document.createElement("button");
-  send.className = "report-send";
-  send.textContent = "通報する";
+  const send =
+    element("button", "report-send", "通報する");
 
-  const cancel = document.createElement("button");
-  cancel.className = "report-cancel";
-  cancel.textContent = "キャンセル";
+  const cancel =
+    element("button", "report-cancel", "キャンセル");
 
-  const status = document.createElement("p");
-  status.className = "report-status";
+  const status =
+    element("p", "report-status");
+
   status.setAttribute("role", "status");
 
   let submitted = false;
 
-  reportButton.setAttribute("aria-expanded", "false");
+  reportButton.setAttribute(
+    "aria-expanded",
+    "false"
+  );
 
   reportButton.onclick = () => {
 
@@ -946,7 +1213,6 @@ function createReportArea(post, reportButton) {
       "aria-expanded",
       String(!area.hidden)
     );
-
   };
 
   cancel.onclick = () => {
@@ -957,7 +1223,6 @@ function createReportArea(post, reportButton) {
       "aria-expanded",
       "false"
     );
-
   };
 
   function finishReport(message) {
@@ -975,7 +1240,6 @@ function createReportArea(post, reportButton) {
     guide.hidden = true;
 
     cancel.textContent = "閉じる";
-
   }
 
   send.onclick = async () => {
@@ -1035,7 +1299,6 @@ function createReportArea(post, reportButton) {
         }
 
         throw error;
-
       }
 
       details.value = "";
@@ -1054,7 +1317,6 @@ function createReportArea(post, reportButton) {
     } finally {
 
       send.disabled = false;
-
     }
   };
 
@@ -1076,27 +1338,27 @@ async function loadPosts() {
 
   if (!currentUser) return;
 
-  const container = document.getElementById("posts");
+  const container =
+    document.getElementById("posts");
 
   try {
 
     const { data, error } = await client
       .from("posts")
-      .select("id,user_id,content,created_at")
+      .select("id,user_id,content,created_at,category")
+      .eq("category", currentRoom)
       .order("created_at", { ascending: false })
       .limit(50);
 
-    if (error) {
-      container.textContent =
-        "読み込みエラー：" + error.message;
-      return;
-    }
+    if (error) throw error;
 
     container.replaceChildren();
 
     if (!data.length) {
+
       container.textContent =
         "まだ投稿がありません。最初の投稿をしてみよう！";
+
       return;
     }
 
@@ -1106,45 +1368,49 @@ async function loadPosts() {
 
     for (const post of data) {
 
-      const item = document.createElement("div");
-      item.className = "post";
+      const item = element("div", "post");
 
-      const name = document.createElement("strong");
+      const name = element(
+        "strong",
+        "",
+        names.get(post.user_id) || "競馬ファン"
+      );
 
-      name.textContent =
-        names.get(post.user_id) || "競馬ファン";
+      const date = element(
+        "small",
+        "",
+        new Date(post.created_at)
+          .toLocaleString("ja-JP")
+      );
 
-      const date = document.createElement("small");
-
-      date.textContent =
-        new Date(post.created_at).toLocaleString("ja-JP");
-
-      const body = document.createElement("p");
-      body.textContent = post.content;
+      const body =
+        element("p", "", post.content);
 
       item.append(
         name,
-        document.createElement("br"),
+        element("br"),
         date,
         body
       );
 
-      const actions = document.createElement("div");
-      actions.className = "actions";
+      const actions =
+        element("div", "actions");
 
-      const likeButton = document.createElement("button");
+      const likeButton = element(
+        "button",
+        "like",
+        "🤍 読み込み中"
+      );
 
-      likeButton.className = "like";
-      likeButton.textContent = "🤍 読み込み中";
       likeButton.disabled = true;
 
       actions.appendChild(likeButton);
 
-      const commentButton =
-        document.createElement("button");
-
-      commentButton.className = "comment-button";
-      commentButton.textContent = "💬 コメント";
+      const commentButton = element(
+        "button",
+        "comment-button",
+        "💬 コメント"
+      );
 
       actions.appendChild(commentButton);
 
@@ -1152,10 +1418,8 @@ async function loadPosts() {
 
       if (post.user_id === currentUser.id) {
 
-        const button = document.createElement("button");
-
-        button.className = "delete";
-        button.textContent = "削除";
+        const button =
+          element("button", "delete", "削除");
 
         button.onclick = () => deletePost(post.id);
 
@@ -1163,11 +1427,11 @@ async function loadPosts() {
 
       } else {
 
-        const reportButton =
-          document.createElement("button");
-
-        reportButton.className = "report-button";
-        reportButton.textContent = "🚩 通報";
+        const reportButton = element(
+          "button",
+          "report-button",
+          "🚩 通報"
+        );
 
         actions.appendChild(reportButton);
 
@@ -1175,7 +1439,6 @@ async function loadPosts() {
           post,
           reportButton
         );
-
       }
 
       item.appendChild(actions);
@@ -1188,6 +1451,7 @@ async function loadPosts() {
       item.appendChild(commentArea);
 
       if (reportArea) {
+
         item.appendChild(reportArea);
       }
 
@@ -1196,13 +1460,13 @@ async function loadPosts() {
       updateLikeButton(likeButton, post.id);
 
       updateCommentCount(commentButton, post.id);
-
     }
 
-  } catch {
+  } catch (error) {
 
-    container.textContent = "読み込みに失敗しました。";
-
+    container.textContent =
+      "読み込みに失敗しました：" +
+      (error.message || "通信エラー");
   }
 }
 
@@ -1210,7 +1474,9 @@ async function deletePost(id) {
 
   if (!currentUser) return;
 
-  if (!confirm("この投稿を削除しますか？")) return;
+  if (!confirm(
+    "この投稿を削除しますか？"
+  )) return;
 
   try {
 
@@ -1238,10 +1504,10 @@ async function deletePost(id) {
   } catch {
 
     showMessage("通信エラーが発生しました。");
-
   }
 }
 
+setupRooms();
 initialize();
 
 </script>
