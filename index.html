@@ -134,19 +134,21 @@ main {
 .notice {
   background: #ffffff;
   border: 1px solid #d8c69b;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 16px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
 }
 
 .notice strong {
   color: #164734;
+  font-size: 13px;
 }
 
 .notice p {
-  font-size: 14px;
-  line-height: 1.8;
-  margin: 10px 0 0;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 5px 0 0;
 }
 
 /* ニュース */
@@ -313,36 +315,76 @@ details[open] summary::after {
 /* 安心・安全への取り組み */
 
 .safety {
-  background: #ffffff;
+  background: #fffaf0;
   border: 1px solid #d8c69b;
-  border-left: 4px solid #164734;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 28px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 20px;
 }
 
 .safety h2 {
-  font-size: 17px;
-  margin: 0 0 15px;
+  font-size: 13px;
+  margin: 0 0 6px;
 }
 
 .safety p {
   color: #555;
-  font-size: 13px;
-  line-height: 1.9;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 5px 0;
 }
 
 .safety strong {
   color: #164734;
 }
 
+.safety details {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  margin: 8px 0 0;
+  overflow: visible;
+}
+
+.safety summary {
+  display: block;
+  background: transparent;
+  color: #164734;
+  padding: 6px 24px 6px 0;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.safety summary::after {
+  content: "＋";
+  color: #96752d;
+  font-size: 14px;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.safety details[open] summary::after {
+  content: "−";
+}
+
+.safety-body {
+  border-top: 1px solid #e5dcc5;
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.safety-body ul {
+  margin: 8px 0;
+  padding-left: 20px;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
 .safety-message {
-  text-align: center;
   font-weight: bold;
   color: #164734 !important;
-  border-top: 1px solid #e5e8e3;
-  padding-top: 15px;
-  margin-bottom: 0;
 }
 
 /* プレミアム */
@@ -440,8 +482,8 @@ summary:focus-visible {
 <section class="notice">
   <strong>📢 運営からのお知らせ</strong>
   <p>
-    有馬記念 プレリリース予定<br>
-    2027年 金杯 正式リリース予定
+    有馬記念プレリリース・
+    2027年金杯正式リリース予定
   </p>
 </section>
 
@@ -482,15 +524,15 @@ summary:focus-visible {
     </a>
 
     <a class="room" href="community.html?room=friends">
-  <span class="room-icon">🤝</span>
-  <span class="room-text">
-    <span class="room-name">競馬仲間募集</span>
-    <span class="room-description">
-      競馬好きの仲間を見つけよう
-    </span>
-  </span>
-  <span class="arrow">›</span>
-</a>
+      <span class="room-icon">🤝</span>
+      <span class="room-text">
+        <span class="room-name">競馬仲間募集</span>
+        <span class="room-description">
+          競馬好きの仲間を見つけよう
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
 
     <a class="room" href="community.html?room=race">
       <span class="room-icon">🏆</span>
@@ -504,26 +546,26 @@ summary:focus-visible {
     </a>
 
     <a class="room" href="community.html?room=favorite">
-  <span class="room-icon">💕</span>
-  <span class="room-text">
-    <span class="room-name">推し活ルーム</span>
-    <span class="room-description">
-      大好きな馬・騎手を応援しよう
-    </span>
-  </span>
-  <span class="arrow">›</span>
-</a>
+      <span class="room-icon">💕</span>
+      <span class="room-text">
+        <span class="room-name">推し活ルーム</span>
+        <span class="room-description">
+          大好きな馬・騎手を応援しよう
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
 
-<a class="room" href="community.html?room=beginner">
-  <span class="room-icon">🔰</span>
-  <span class="room-text">
-    <span class="room-name">初心者ルーム</span>
-    <span class="room-description">
-      気軽に質問して競馬を楽しもう
-    </span>
-  </span>
-  <span class="arrow">›</span>
-</a>
+    <a class="room" href="community.html?room=beginner">
+      <span class="room-icon">🔰</span>
+      <span class="room-text">
+        <span class="room-name">初心者ルーム</span>
+        <span class="room-description">
+          気軽に質問して競馬を楽しもう
+        </span>
+      </span>
+      <span class="arrow">›</span>
+    </a>
 
     <a class="room" href="keibao.html">
       <span class="room-icon">👑</span>
@@ -693,32 +735,51 @@ summary:focus-visible {
   <h2>🛡️ UMA CONNECTからのお願い</h2>
 
   <p>
-    UMA CONNECTは、すべての競馬ファンが
-    安心して楽しめる場所を目指しています。
+    誹謗中傷・暴言・迷惑行為は禁止です。
+    お互いを尊重し、楽しく交流しましょう。
   </p>
 
-  <p>
-    <strong>
-      誹謗中傷・暴言・差別・嫌がらせ・
-      迷惑行為は一切禁止です。
-    </strong>
-  </p>
+  <details>
 
-  <p>
-    利用者同士はもちろん、騎手・調教師・
-    競馬関係者への敬意を忘れず、
-    楽しく交流しましょう。
-  </p>
+    <summary>投稿ガイドラインを見る</summary>
 
-  <p>
-    悪質な行為や規約違反については、
-    投稿削除・利用停止・アカウント停止等の
-    措置を行う場合があります。
-  </p>
+    <div class="safety-body">
 
-  <p class="safety-message">
-    競馬愛は歓迎。誹謗中傷はお断り。
-  </p>
+      <p>
+        UMA CONNECTは、すべての競馬ファンが
+        安心して楽しめる場所を目指しています。
+      </p>
+
+      <p><strong>禁止事項</strong></p>
+
+      <ul>
+        <li>誹謗中傷・暴言・差別・嫌がらせ</li>
+        <li>他の利用者への迷惑行為</li>
+        <li>他人の個人情報の無断公開</li>
+        <li>写真・文章などの無断転載</li>
+        <li>悪質な勧誘・宣伝・スパム</li>
+        <li>馬券購入を強制する行為</li>
+      </ul>
+
+      <p>
+        競走馬・騎手・調教師・競馬関係者・
+        他の会員への敬意を忘れず、
+        楽しく交流しましょう。
+      </p>
+
+      <p>
+        悪質な行為や規約違反については、
+        投稿削除・利用制限・アカウント停止等の
+        措置を行う場合があります。
+      </p>
+
+      <p class="safety-message">
+        競馬愛は歓迎。誹謗中傷はお断り。
+      </p>
+
+    </div>
+
+  </details>
 
 </section>
 
@@ -748,7 +809,7 @@ summary:focus-visible {
   <strong>UMA CONNECT</strong><br>
   競馬が好き。だから、つながる。<br>
   © 2026 UMA CONNECT<br>
-  Ver.2.0
+  Ver.2.1
 </footer>
 
 <script>
