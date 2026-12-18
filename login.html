@@ -61,6 +61,7 @@ button {
 
 button:disabled {
   opacity: 0.5;
+  cursor: wait;
 }
 
 .login {
@@ -78,6 +79,16 @@ button:disabled {
   color: #164734;
 }
 
+.forgot {
+  background: transparent;
+  color: #164734;
+  font-size: 14px;
+  font-weight: normal;
+  text-decoration: underline;
+  padding: 10px;
+  margin-top: 16px;
+}
+
 a {
   color: #164734;
 }
@@ -85,6 +96,7 @@ a {
 #message {
   overflow-wrap: anywhere;
   font-size: 14px;
+  line-height: 1.7;
 }
 </style>
 </head>
@@ -102,10 +114,13 @@ a {
 
 <input type="email" id="email"
 placeholder="メールアドレス"
-autocomplete="email">
+autocomplete="email"
+aria-label="メールアドレス">
 
 <input type="password" id="password"
-placeholder="パスワード（8文字以上）">
+placeholder="パスワード（8文字以上）"
+autocomplete="current-password"
+aria-label="パスワード">
 
 <button class="login" onclick="login()">
 ログイン
@@ -115,10 +130,15 @@ placeholder="パスワード（8文字以上）">
 新規会員登録
 </button>
 
+<button class="forgot" onclick="resetPassword()">
+パスワードをお忘れの方
+</button>
+
 </div>
 
 <div id="member" hidden>
 <p>ログイン中</p>
+
 <button class="logout" onclick="logout()">
 ログアウト
 </button>
@@ -141,8 +161,18 @@ const client = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+let processing = false;
+
 function showMessage(text) {
   document.getElementById("message").textContent = text;
+}
+
+function setBusy(busy) {
+  processing = busy;
+
+  document.querySelectorAll(".container button").forEach(button => {
+    button.disabled = busy;
+  });
 }
 
 function updateScreen(session) {
@@ -157,13 +187,23 @@ function credentials() {
   };
 }
 
+function validEmail() {
+  const input = document.getElementById("email");
+  return input.value.trim() !== "" && input.checkValidity();
+}
+
 async function register() {
+  if (processing) return;
+
   const { email, password } = credentials();
 
-  if (!email || password.length < 8) {
-    showMessage("メールアドレスと8文字以上のパスワードを入力してください。");
+  if (!validEmail() || password.length < 8) {
+    showMessage("正しいメールアドレスと8文字以上のパスワードを入力してください。");
     return;
   }
+
+  setBusy(true);
+  showMessage("登録処理中です…");
 
   try {
     const { error } = await client.auth.signUp({
@@ -177,31 +217,116 @@ async function register() {
     showMessage(error
       ? "登録できませんでした：" + error.message
       : "確認メールをご確認ください。");
+
   } catch {
     showMessage("通信エラーが発生しました。");
+  } finally {
+    setBusy(false);
   }
 }
 
 async function login() {
+  if (processing) return;
+
+  const { email, password } = credentials();
+
+  if (!validEmail() || !password) {
+    showMessage("メールアドレスとパスワードを入力してください。");
+    return;
+  }
+
+  setBusy(true);
+  showMessage("ログイン処理中です…");
+
   try {
-    const { error } = await client.auth.signInWithPassword(
-      credentials()
-    );
+    const { error } = await client.auth.signInWithPassword({
+      email,
+      password
+    });
 
     showMessage(error
-      ? "ログインできませんでした：" + error.message
+      ? "ログインできませんでした。メールアドレスとパスワードをご確認ください。"
       : "ログイン成功！");
+
   } catch {
     showMessage("通信エラーが発生しました。");
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function resetPassword() {
+  if (processing) return;
+
+  const email = document.getElementById("email").value.trim();
+
+  if (!validEmail()) {
+    showMessage("登録したメールアドレスを入力してから、もう一度押してください。");
+    document.getElementById("email").focus();
+    return;
+  }
+
+  const confirmed = confirm(
+    "入力したメールアドレスにパスワード再設定メールを送信しますか？"
+  );
+
+  if (!confirmed) return;
+
+  setBusy(true);
+  showMessage("再設定メールを送信しています…");
+
+  try {
+    const { error } = await client.auth.resetPasswordForEmail(
+      email,
+      {
+        redirectTo: new URL(
+          "reset-password.html",
+          location.href
+        ).href
+      }
+    );
+
+    if (error) {
+      if (error.status === 429) {
+        showMessage(
+          "送信回数の制限に達しました。時間をおいて再度お試しください。"
+        );
+      } else {
+        showMessage(
+          "再設定メールを送信できませんでした。時間をおいて再度お試しください。"
+        );
+      }
+      return;
+    }
+
+    showMessage(
+      "登録済みのメールアドレスであれば、パスワード再設定メールが届きます。受信トレイと迷惑メールフォルダをご確認ください。"
+    );
+
+  } catch {
+    showMessage("通信エラーが発生しました。");
+  } finally {
+    setBusy(false);
   }
 }
 
 async function logout() {
-  const { error } = await client.auth.signOut();
+  if (processing) return;
 
-  showMessage(error
-    ? "ログアウトできませんでした。"
-    : "ログアウトしました。");
+  setBusy(true);
+
+  try {
+    const { error } = await client.auth.signOut();
+
+    showMessage(error
+      ? "ログアウトできませんでした。"
+      : "ログアウトしました。");
+
+  } catch {
+    showMessage("通信エラーが発生しました。");
+  } finally {
+    setBusy(false);
+  }
 }
 
 client.auth.onAuthStateChange((event, session) => {
