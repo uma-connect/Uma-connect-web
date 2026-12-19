@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,25 +8,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-.admin-menu {
-  display: block;
-  background: #164734;
-  color: #dfc17c;
-  border: 2px solid #b99a50;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 18px;
-  text-decoration: none;
-  font-weight: bold;
-  text-align: center;
-}
-
-.admin-menu small {
-  display: block;
-  margin-top: 6px;
-  font-size: 10px;
-  letter-spacing: 2px;
-}<style>
+<style>
 * {
   box-sizing: border-box;
 }
@@ -224,6 +207,27 @@ a {
   color: #164734;
 }
 
+.admin-menu {
+  display: block;
+  background: #164734;
+  color: #dfc17c;
+  border: 2px solid #b99a50;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.admin-menu small {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
 footer {
   text-align: center;
   padding: 22px;
@@ -338,7 +342,8 @@ UMA CONNECT MEMBER
 </section>
 
 <section class="card" id="memberMenu" hidden>
-  <a class="admin-menu"
+
+<a class="admin-menu"
    id="adminMenu"
    href="admin.html"
    hidden>
@@ -407,15 +412,47 @@ const passwordButton =
 const logoutButton =
   document.getElementById("logoutButton");
 
+const adminMenu =
+  document.getElementById("adminMenu");
+
 function showMessage(text) {
 
   document.getElementById("message")
     .textContent = text;
 }
 
+async function loadAdminMenu() {
+
+  adminMenu.hidden = true;
+
+  if (!currentUser) return;
+
+  const userId = currentUser.id;
+
+  try {
+
+    const { data, error } =
+      await client.rpc("is_admin");
+
+    if (error) throw error;
+
+    if (currentUser?.id !== userId) return;
+
+    adminMenu.hidden = data !== true;
+
+  } catch (error) {
+
+    console.error("Admin menu error:", error);
+
+    adminMenu.hidden = true;
+  }
+}
+
 async function loadOfficialBadge() {
 
   if (!currentUser) return;
+
+  const userId = currentUser.id;
 
   const badge =
     document.getElementById("officialBadge");
@@ -436,11 +473,13 @@ async function loadOfficialBadge() {
     const { data, error } = await client.rpc(
       "uma_is_official_admin",
       {
-        target_user_id: currentUser.id
+        target_user_id: userId
       }
     );
 
     if (error) throw error;
+
+    if (currentUser?.id !== userId) return;
 
     if (data === true) {
 
@@ -472,6 +511,16 @@ async function loadProfile() {
 
     if (error || !data.user) {
 
+      currentUser = null;
+      profileReady = false;
+      adminMenu.hidden = true;
+
+      document.getElementById("profile")
+        .hidden = true;
+
+      document.getElementById("memberMenu")
+        .hidden = true;
+
       showMessage("ログインしてください。");
 
       document.getElementById("loginGuide")
@@ -481,6 +530,9 @@ async function loadProfile() {
     }
 
     currentUser = data.user;
+
+    document.getElementById("loginGuide")
+      .hidden = true;
 
     document.getElementById("profile")
       .hidden = false;
@@ -528,10 +580,13 @@ async function loadProfile() {
 
     await Promise.all([
       loadOfficialBadge(),
+      loadAdminMenu(),
       loadStats()
     ]);
 
-  } catch {
+  } catch (error) {
+
+    console.error(error);
 
     showMessage(
       "通信エラーが発生しました。"
@@ -542,6 +597,8 @@ async function loadProfile() {
 async function loadStats() {
 
   if (!currentUser) return;
+
+  const userId = currentUser.id;
 
   const statsMessage =
     document.getElementById("statsMessage");
@@ -554,9 +611,11 @@ async function loadStats() {
         count: "exact",
         head: true
       })
-      .eq("user_id", currentUser.id);
+      .eq("user_id", userId);
 
     if (error) throw error;
+
+    if (currentUser?.id !== userId) return;
 
     document.getElementById("postCount")
       .textContent = count || 0;
@@ -571,11 +630,13 @@ async function loadStats() {
       const result = await client
         .from("posts")
         .select("id")
-        .eq("user_id", currentUser.id)
+        .eq("user_id", userId)
         .order("id", { ascending: true })
         .range(offset, offset + pageSize - 1);
 
       if (result.error) throw result.error;
+
+      if (currentUser?.id !== userId) return;
 
       const ids = (result.data || [])
         .map(post => post.id);
@@ -591,6 +652,8 @@ async function loadStats() {
         .in("post_id", ids);
 
       if (likes.error) throw likes.error;
+
+      if (currentUser?.id !== userId) return;
 
       totalLikes += likes.count || 0;
 
@@ -750,6 +813,8 @@ async function logout() {
     if (error) throw error;
 
     currentUser = null;
+    profileReady = false;
+    adminMenu.hidden = true;
 
     window.location.href = "login.html";
 
@@ -759,34 +824,8 @@ async function logout() {
       "ログアウトできませんでした。"
     );
 
-async function loadAdminMenu() {
+  } finally {
 
-  const menu = document.getElementById("adminMenu");
-
-  menu.hidden = true;
-
-  try {
-
-    const { data, error } =
-      await client.rpc("is_admin");
-
-    if (error) throw error;
-
-    menu.hidden = data !== true;
-
-  } catch (error) {
-
-    console.error("Admin menu error:", error);
-
-    menu.hidden = true;
-
-  }
-}  } finally {
-loadProfile().then(() => {
-  if (currentUser) {
-    return loadAdminMenu();
-  }
-});
     logoutButton.disabled = false;
   }
 }
@@ -801,6 +840,26 @@ passwordButton.addEventListener(
 logoutButton.addEventListener(
   "click", logout
 );
+
+client.auth.onAuthStateChange((event, session) => {
+
+  if (event === "SIGNED_OUT" ||
+      (currentUser && session?.user?.id !== currentUser.id)) {
+
+    currentUser = null;
+    profileReady = false;
+    adminMenu.hidden = true;
+
+    document.getElementById("profile")
+      .hidden = true;
+
+    document.getElementById("memberMenu")
+      .hidden = true;
+
+    window.location.replace("login.html");
+  }
+
+});
 
 loadProfile();
 
