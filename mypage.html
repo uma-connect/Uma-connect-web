@@ -4,46 +4,110 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>マイページ | UMA CONNECT</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background: #f4f4f4;
-  color: #214333;
-  font-family: sans-serif;
+  background: #f4f5f0;
+  color: #164734;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 header {
-  background: #214333;
-  color: white;
-  padding: 25px;
+  background: #164734;
+  color: #dfc17c;
+  padding: 22px;
   text-align: center;
-  font-size: 25px;
+  font-size: 24px;
   font-weight: bold;
+  border-bottom: 3px solid #b99a50;
 }
 
 main {
   max-width: 480px;
-  margin: 30px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 20px;
-  box-sizing: border-box;
+  margin: 24px auto;
+  padding: 14px;
 }
 
-h1, .avatar {
+.card {
+  background: white;
+  border: 1px solid #d8c69b;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 14px;
+}
+
+h1 {
   text-align: center;
+  font-size: 24px;
+  margin-top: 0;
 }
 
 .avatar {
-  font-size: 65px;
-  margin: 20px;
+  width: 80px;
+  height: 80px;
+  background: #eef2ed;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  margin: 20px auto 10px;
+}
+
+.member-name {
+  text-align: center;
+  font-size: 21px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.member-label {
+  text-align: center;
+  color: #96752d;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 8px 0 22px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.stat {
+  background: #f4f6f2;
+  border: 1px solid #e1e6dc;
+  border-radius: 12px;
+  padding: 18px 8px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: #666;
+}
+
+.stat-number {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 8px;
 }
 
 label {
   display: block;
   font-weight: bold;
+  font-size: 14px;
   margin-top: 20px;
 }
 
@@ -54,27 +118,86 @@ input, textarea {
   border: 1px solid #ccc;
   border-radius: 10px;
   font-size: 16px;
-  box-sizing: border-box;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
 }
 
 button {
   width: 100%;
-  padding: 16px;
-  margin-top: 25px;
+  padding: 15px;
+  margin-top: 18px;
   background: #ccac47;
-  color: #214333;
+  color: #164734;
   border: none;
   border-radius: 10px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: bold;
+  cursor: pointer;
 }
 
-a {
-  color: #214333;
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: 17px 4px;
+  background: white;
+  border: none;
+  border-bottom: 1px solid #e5e8e3;
+  border-radius: 0;
+  color: #164734;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: left;
+  text-decoration: none;
+  margin: 0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.arrow {
+  float: right;
+  color: #96752d;
 }
 
 .center {
   text-align: center;
+}
+
+#message {
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#statsMessage {
+  font-size: 12px;
+  text-align: center;
+  color: #777;
+}
+
+a {
+  color: #164734;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: #777;
+  font-size: 11px;
+}
+
+[hidden] {
+  display: none !important;
 }
 </style>
 </head>
@@ -84,46 +207,141 @@ a {
 <header>🏇 UMA CONNECT</header>
 
 <main>
+
+<section class="card">
+
 <h1>マイページ</h1>
 
-<div class="avatar">👤</div>
+<p id="message" role="status">
+会員情報を確認しています…
+</p>
 
-<p id="message" role="status"></p>
-
-<div id="profile" hidden>
-
-<label>ニックネーム</label>
-<input id="username" maxlength="30"
-placeholder="ニックネームを入力">
-
-<label>推し馬</label>
-<input id="favorite_horse" maxlength="100"
-placeholder="好きな競走馬を入力">
-
-<label>自己紹介</label>
-<textarea id="bio" rows="5" maxlength="500"
-placeholder="自己紹介を入力"></textarea>
-
-<button onclick="saveProfile()">
-プロフィールを保存
-</button>
-
-</div>
+<div id="loginGuide" hidden>
 
 <p class="center">
-<a href="login.html">ログイン画面</a>
+マイページをご利用いただくには
+ログインが必要です。
 </p>
 
 <p class="center">
-<a href="index.html">トップページに戻る</a>
+<a href="login.html">
+ログイン・新規会員登録
+</a>
+</p>
+
+</div>
+
+<div id="profile" hidden>
+
+<div class="avatar">👤</div>
+
+<div class="member-name" id="displayName">
+競馬ファン
+</div>
+
+<div class="member-label">
+UMA CONNECT MEMBER
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<span class="stat-label">📝 投稿数</span>
+<span class="stat-number" id="postCount">－</span>
+</div>
+
+<div class="stat">
+<span class="stat-label">❤️ 獲得いいね</span>
+<span class="stat-number" id="likeCount">－</span>
+</div>
+
+</div>
+
+<p id="statsMessage" role="status"></p>
+
+<form id="profileForm">
+
+<label for="username">ニックネーム</label>
+
+<input
+  id="username"
+  maxlength="30"
+  placeholder="ニックネームを入力"
+  required
+>
+
+<label for="favorite_horse">推し馬</label>
+
+<input
+  id="favorite_horse"
+  maxlength="100"
+  placeholder="好きな競走馬を入力"
+>
+
+<label for="bio">自己紹介</label>
+
+<textarea
+  id="bio"
+  rows="5"
+  maxlength="500"
+  placeholder="自己紹介を入力"
+></textarea>
+
+<button type="submit" id="saveButton">
+プロフィールを保存
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<section class="card" id="memberMenu" hidden>
+
+<a class="menu-item" href="community.html">
+💬 馬LOVE・みんなの広場
+<span class="arrow">›</span>
+</a>
+
+<a class="menu-item" href="keibao.html">
+👑 競馬王に挑戦
+<span class="arrow">›</span>
+</a>
+
+<button class="menu-item"
+        id="passwordButton">
+🔑 パスワード再設定
+<span class="arrow">›</span>
+</button>
+
+<button class="menu-item"
+        id="logoutButton">
+🚪 ログアウト
+<span class="arrow">›</span>
+</button>
+
+</section>
+
+<p class="center">
+<a href="index.html">
+← トップページに戻る
+</a>
 </p>
 
 </main>
 
+<footer>
+© 2026 UMA CONNECT
+</footer>
+
 <script>
 
-const SUPABASE_URL = "https://bwgejfnzggbbwgpsbnkg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_UiUJen86MkJyin7r75eZug_2mc6GZ1b";
+const SUPABASE_URL =
+  "https://bwgejfnzggbbwgpsbnkg.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_UiUJen86MkJyin7r75eZug_2mc6GZ1b";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
@@ -131,76 +349,332 @@ const client = window.supabase.createClient(
 );
 
 let currentUser = null;
+let profileReady = false;
+
+const saveButton =
+  document.getElementById("saveButton");
+
+const passwordButton =
+  document.getElementById("passwordButton");
+
+const logoutButton =
+  document.getElementById("logoutButton");
 
 function showMessage(text) {
-  document.getElementById("message").textContent = text;
+
+  document.getElementById("message")
+    .textContent = text;
 }
 
 async function loadProfile() {
 
-  const { data, error } = await client.auth.getUser();
+  try {
 
-  if (error || !data.user) {
-    showMessage("ログインしてください。");
-    return;
-  }
+    const { data, error } =
+      await client.auth.getUser();
 
-  currentUser = data.user;
+    if (error || !data.user) {
 
-  document.getElementById("profile").hidden = false;
+      showMessage("ログインしてください。");
 
-  const result = await client
-    .from("profiles")
-    .select("username,favorite_horse,bio")
-    .eq("id", currentUser.id)
-    .maybeSingle();
+      document.getElementById("loginGuide")
+        .hidden = false;
 
-  if (result.error) {
-    showMessage("読み込みエラー：" + result.error.message);
-    return;
-  }
+      return;
+    }
 
-  if (result.data) {
-    document.getElementById("username").value =
-      result.data.username || "";
+    currentUser = data.user;
 
-    document.getElementById("favorite_horse").value =
-      result.data.favorite_horse || "";
+    document.getElementById("profile")
+      .hidden = false;
 
-    document.getElementById("bio").value =
-      result.data.bio || "";
+    document.getElementById("memberMenu")
+      .hidden = false;
+
+    saveButton.disabled = true;
+
+    const result = await client
+      .from("profiles")
+      .select("username,favorite_horse,bio")
+      .eq("id", currentUser.id)
+      .maybeSingle();
+
+    if (result.error) {
+
+      showMessage(
+        "プロフィールを読み込めませんでした。"
+      );
+
+    } else {
+
+      if (result.data) {
+
+        document.getElementById("username")
+          .value = result.data.username || "";
+
+        document.getElementById("favorite_horse")
+          .value = result.data.favorite_horse || "";
+
+        document.getElementById("bio")
+          .value = result.data.bio || "";
+
+        document.getElementById("displayName")
+          .textContent =
+            result.data.username || "競馬ファン";
+      }
+
+      profileReady = true;
+      saveButton.disabled = false;
+
+      showMessage("");
+    }
+
+    await loadStats();
+
+  } catch {
+
+    showMessage(
+      "通信エラーが発生しました。"
+    );
   }
 }
 
-async function saveProfile() {
+async function loadStats() {
 
   if (!currentUser) return;
 
-  const username =
-    document.getElementById("username").value.trim();
+  const statsMessage =
+    document.getElementById("statsMessage");
 
-  if (!username) {
-    showMessage("ニックネームを入力してください。");
+  try {
+
+    const { count, error } = await client
+      .from("posts")
+      .select("id", {
+        count: "exact",
+        head: true
+      })
+      .eq("user_id", currentUser.id);
+
+    if (error) throw error;
+
+    document.getElementById("postCount")
+      .textContent = count || 0;
+
+    let totalLikes = 0;
+    let offset = 0;
+
+    const pageSize = 100;
+
+    while (true) {
+
+      const result = await client
+        .from("posts")
+        .select("id")
+        .eq("user_id", currentUser.id)
+        .order("id", { ascending: true })
+        .range(offset, offset + pageSize - 1);
+
+      if (result.error) throw result.error;
+
+      const ids = (result.data || [])
+        .map(post => post.id);
+
+      if (!ids.length) break;
+
+      const likes = await client
+        .from("post_likes")
+        .select("post_id", {
+          count: "exact",
+          head: true
+        })
+        .in("post_id", ids);
+
+      if (likes.error) throw likes.error;
+
+      totalLikes += likes.count || 0;
+
+      if (ids.length < pageSize) break;
+
+      offset += pageSize;
+    }
+
+    document.getElementById("likeCount")
+      .textContent = totalLikes;
+
+    statsMessage.textContent = "";
+
+  } catch {
+
+    statsMessage.textContent =
+      "集計情報を取得できませんでした。";
+  }
+}
+
+async function saveProfile(event) {
+
+  event.preventDefault();
+
+  if (!currentUser ||
+      !profileReady ||
+      saveButton.disabled) return;
+
+  const username =
+    document.getElementById("username")
+      .value.trim();
+
+  const favoriteHorse =
+    document.getElementById("favorite_horse")
+      .value.trim();
+
+  const bio =
+    document.getElementById("bio")
+      .value.trim();
+
+  if (!username || username.length > 30) {
+
+    showMessage(
+      "ニックネームは1〜30文字で入力してください。"
+    );
+
     return;
   }
 
-  const { error } = await client
-    .from("profiles")
-    .upsert({
-      id: currentUser.id,
-      username: username,
-      favorite_horse:
-        document.getElementById("favorite_horse").value.trim(),
-      bio:
-        document.getElementById("bio").value.trim()
-    });
+  if (favoriteHorse.length > 100 ||
+      bio.length > 500) {
 
-  if (error) {
-    showMessage("保存エラー：" + error.message);
-  } else {
-    showMessage("プロフィールを保存しました！");
+    showMessage(
+      "入力文字数をご確認ください。"
+    );
+
+    return;
+  }
+
+  saveButton.disabled = true;
+
+  showMessage("保存しています…");
+
+  try {
+
+    const { error } = await client
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        username: username,
+        favorite_horse: favoriteHorse,
+        bio: bio
+      });
+
+    if (error) throw error;
+
+    document.getElementById("displayName")
+      .textContent = username;
+
+    showMessage(
+      "プロフィールを保存しました！"
+    );
+
+  } catch {
+
+    showMessage(
+      "保存できませんでした。再度お試しください。"
+    );
+
+  } finally {
+
+    saveButton.disabled = false;
   }
 }
+
+async function resetPassword() {
+
+  if (!currentUser ||
+      !currentUser.email ||
+      passwordButton.disabled) return;
+
+  if (!confirm(
+    "登録メールアドレスにパスワード再設定メールを送信しますか？"
+  )) return;
+
+  passwordButton.disabled = true;
+
+  showMessage("再設定メールを送信しています…");
+
+  try {
+
+    const { error } =
+      await client.auth.resetPasswordForEmail(
+        currentUser.email,
+        {
+          redirectTo: new URL(
+            "reset-password.html",
+            location.href
+          ).href
+        }
+      );
+
+    if (error) throw error;
+
+    showMessage(
+      "再設定メールを送信しました。メールをご確認ください。"
+    );
+
+  } catch {
+
+    showMessage(
+      "メールを送信できませんでした。時間をおいて再度お試しください。"
+    );
+
+  } finally {
+
+    passwordButton.disabled = false;
+  }
+}
+
+async function logout() {
+
+  if (!currentUser ||
+      logoutButton.disabled) return;
+
+  if (!confirm(
+    "ログアウトしますか？"
+  )) return;
+
+  logoutButton.disabled = true;
+
+  try {
+
+    const { error } =
+      await client.auth.signOut();
+
+    if (error) throw error;
+
+    currentUser = null;
+
+    window.location.href = "login.html";
+
+  } catch {
+
+    showMessage(
+      "ログアウトできませんでした。"
+    );
+
+  } finally {
+
+    logoutButton.disabled = false;
+  }
+}
+
+document.getElementById("profileForm")
+  .addEventListener("submit", saveProfile);
+
+passwordButton.addEventListener(
+  "click", resetPassword
+);
+
+logoutButton.addEventListener(
+  "click", logout
+);
 
 loadProfile();
 
