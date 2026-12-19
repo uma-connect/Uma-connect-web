@@ -61,11 +61,28 @@ h1 {
   margin: 20px auto 10px;
 }
 
+.avatar.official {
+  background: #164734;
+  border: 3px solid #b99a50;
+}
+
 .member-name {
   text-align: center;
   font-size: 21px;
   font-weight: bold;
   overflow-wrap: anywhere;
+}
+
+.official-badge {
+  width: fit-content;
+  margin: 12px auto;
+  padding: 7px 16px;
+  background: #164734;
+  color: #dfc17c;
+  border: 1px solid #b99a50;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
 }
 
 .member-label {
@@ -233,13 +250,18 @@ footer {
 
 <div id="profile" hidden>
 
-<div class="avatar">👤</div>
+<div class="avatar" id="avatar">👤</div>
 
 <div class="member-name" id="displayName">
 競馬ファン
 </div>
 
-<div class="member-label">
+<div class="official-badge"
+     id="officialBadge" hidden>
+✓ 公式運営者
+</div>
+
+<div class="member-label" id="memberLabel">
 UMA CONNECT MEMBER
 </div>
 
@@ -366,6 +388,56 @@ function showMessage(text) {
     .textContent = text;
 }
 
+async function loadOfficialBadge() {
+
+  if (!currentUser) return;
+
+  const badge =
+    document.getElementById("officialBadge");
+
+  const avatar =
+    document.getElementById("avatar");
+
+  const label =
+    document.getElementById("memberLabel");
+
+  badge.hidden = true;
+  avatar.classList.remove("official");
+  avatar.textContent = "👤";
+  label.textContent = "UMA CONNECT MEMBER";
+
+  try {
+
+    const { data, error } = await client.rpc(
+      "uma_is_official_admin",
+      {
+        target_user_id: currentUser.id
+      }
+    );
+
+    if (error) throw error;
+
+    if (data === true) {
+
+      badge.hidden = false;
+
+      avatar.classList.add("official");
+
+      avatar.textContent = "🏇";
+
+      label.textContent =
+        "UMA CONNECT OFFICIAL";
+    }
+
+  } catch (error) {
+
+    console.error(
+      "Official badge error:",
+      error
+    );
+  }
+}
+
 async function loadProfile() {
 
   try {
@@ -429,7 +501,10 @@ async function loadProfile() {
       showMessage("");
     }
 
-    await loadStats();
+    await Promise.all([
+      loadOfficialBadge(),
+      loadStats()
+    ]);
 
   } catch {
 
