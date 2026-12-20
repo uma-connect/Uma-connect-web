@@ -68,23 +68,26 @@ main {
 }
 
 .section-title {
-  margin: 30px 0 18px;
-  font-size: 23px;
+  margin: 24px 0 14px;
+  font-size: 21px;
 }
+
+/* カテゴリーフィルター */
 
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: 6px;
+  margin-bottom: 14px;
 }
 
 .filter {
-  padding: 10px 15px;
+  padding: 7px 12px;
   border: 1px solid #d8c69b;
   border-radius: 20px;
   background: white;
   color: #164734;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -93,57 +96,181 @@ main {
   color: white;
 }
 
-.news-card {
+/* コンパクトニュース一覧 */
+
+.news-panel {
   background: white;
-  border-radius: 14px;
-  border-left: 5px solid #b99a50;
-  padding: 22px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 10px #0000000d;
+  border: 1px solid #e0e0da;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px #00000006;
 }
 
-.news-card h3 {
-  font-size: 20px;
-  line-height: 1.6;
-  margin: 14px 0;
+.news-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #164734;
+  color: #dfc17c;
+  padding: 13px 15px;
 }
 
-.news-card p {
-  color: #555;
-  line-height: 1.8;
-  font-size: 15px;
+.news-header strong {
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.news-header-date {
+  font-size: 12px;
+  color: white;
+}
+
+.news-card {
+  border-bottom: 1px solid #e8e8e3;
+}
+
+.news-card:last-child {
+  border-bottom: none;
+}
+
+.news-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: none;
+  background: white;
+  padding: 12px 13px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.news-toggle:hover {
+  background: #fafaf7;
+}
+
+.news-toggle:focus-visible {
+  outline: 2px solid #b99a50;
+  outline-offset: -3px;
+}
+
+.news-color {
+  width: 4px;
+  min-height: 32px;
+  align-self: stretch;
+  border-radius: 5px;
+  flex-shrink: 0;
+  background: #b99a50;
+}
+
+.news-card.race .news-color {
+  background: #c65353;
+}
+
+.news-card.horse .news-color {
+  background: #4d9369;
+}
+
+.news-card.jockey .news-color {
+  background: #397bbd;
+}
+
+.news-card.other .news-color {
+  background: #c29a4d;
+}
+
+.news-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.news-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 4px;
 }
 
 .category {
-  background: #f4efdf;
-  color: #96752d;
-  border-radius: 20px;
-  padding: 6px 12px;
-  font-size: 12px;
+  font-size: 11px;
+  color: #666;
 }
 
 .date {
+  font-size: 11px;
+  color: #777;
+}
+
+.news-title {
+  display: block;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.5;
+  color: #164734;
+  overflow-wrap: anywhere;
+}
+
+.news-arrow {
   color: #888;
-  font-size: 12px;
-  margin-left: 8px;
+  font-size: 23px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.news-card.open .news-arrow {
+  transform: rotate(90deg);
+}
+
+.news-detail {
+  background: #fafaf7;
+  padding: 12px 16px 15px 27px;
+  border-top: 1px dashed #deded5;
+}
+
+.news-detail[hidden] {
+  display: none;
+}
+
+.news-detail p {
+  color: #555;
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
 }
 
 .source {
   display: inline-block;
   color: #164734;
   font-weight: bold;
-  font-size: 14px;
-  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.news-footer {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  color: #164734;
+  padding: 10px;
+  border-top: 1px solid #e8e8e3;
+  background: #fafaf7;
 }
 
 .empty {
-  padding: 30px 20px;
+  padding: 24px 15px;
   text-align: center;
-  background: white;
-  border-radius: 14px;
   color: #777;
+  font-size: 13px;
   line-height: 1.8;
 }
+
+/* 公式情報リンク */
 
 .official {
   background: #164734;
@@ -174,6 +301,32 @@ footer {
   padding: 30px 15px;
   font-size: 12px;
   line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+
+  .news-toggle {
+    padding: 11px 10px;
+    gap: 9px;
+  }
+
+  .news-title {
+    font-size: 14px;
+  }
+
+  .news-header {
+    padding: 12px;
+  }
+
+  .news-detail {
+    padding: 12px 13px 14px 23px;
+  }
+
+  .filter {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
 }
 </style>
 </head>
@@ -208,25 +361,47 @@ footer {
 </h2>
 
 <div class="filters">
+
   <button class="filter active"
+    aria-pressed="true"
     onclick="filterNews('all',this)">すべて</button>
 
   <button class="filter"
+    aria-pressed="false"
     onclick="filterNews('race',this)">重賞・レース</button>
 
   <button class="filter"
+    aria-pressed="false"
     onclick="filterNews('horse',this)">競走馬</button>
 
   <button class="filter"
+    aria-pressed="false"
     onclick="filterNews('jockey',this)">騎手・調教師</button>
 
   <button class="filter"
+    aria-pressed="false"
     onclick="filterNews('other',this)">その他</button>
+
 </div>
 
-<div id="newsList"></div>
+<section class="news-panel">
+
+  <div class="news-header">
+    <strong>🏇 競馬 NEWS</strong>
+    <span class="news-header-date"
+      id="newsHeaderDate">NEWS</span>
+  </div>
+
+  <div id="newsList"></div>
+
+  <div class="news-footer">
+    HORSE RACING COMMUNITY
+  </div>
+
+</section>
 
 <section class="official">
+
   <h2>🔗 公式情報リンク</h2>
 
   <a href="https://jra.jp/news/"
@@ -246,6 +421,7 @@ footer {
      rel="noopener noreferrer">
     JBIS 競走馬情報 ↗
   </a>
+
 </section>
 
 </main>
@@ -258,25 +434,57 @@ footer {
 </footer>
 
 <script>
-
-
-</script>
-<script>
   document.write(
     '<script src="news-data.js?v=' +
     Date.now() +
     '"><\/script>'
   );
 </script>
+
 <script>
 
-
 const categories = {
-  race: "🏆 重賞・レース",
-  horse: "🐎 競走馬",
-  jockey: "🏇 騎手・調教師",
-  other: "📢 その他"
+  race: "重賞・レース",
+  horse: "競走馬",
+  jockey: "騎手・調教師",
+  other: "その他"
 };
+
+const newsItems =
+  typeof news !== "undefined" && Array.isArray(news)
+    ? news
+    : [];
+
+function shortDate(value) {
+
+  const parts = String(value).split("-");
+
+  if (parts.length !== 3) {
+    return String(value);
+  }
+
+  return parts[1] + "/" + parts[2];
+
+}
+
+function headerDate(value) {
+
+  const date = new Date(value + "T00:00:00+09:00");
+
+  if (Number.isNaN(date.getTime())) {
+    return String(value);
+  }
+
+  const parts = String(value).split("-");
+
+  const weekday = new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    timeZone: "Asia/Tokyo"
+  }).format(date).toUpperCase();
+
+  return parts[1] + "." + parts[2] + " " + weekday;
+
+}
 
 function renderNews(category = "all") {
 
@@ -284,7 +492,7 @@ function renderNews(category = "all") {
 
   list.replaceChildren();
 
-  const filtered = news
+  const filtered = newsItems
     .filter(item =>
       category === "all" ||
       item.category === category
@@ -300,41 +508,90 @@ function renderNews(category = "all") {
     empty.className = "empty";
 
     empty.textContent =
-      "現在掲載中のニュースはありません。配信開始までお待ちください。";
+      "現在掲載中のニュースはありません。";
 
     list.appendChild(empty);
 
     return;
+
   }
 
-  filtered.forEach(item => {
+  filtered.forEach((item,index) => {
+
+    const safeCategory =
+      Object.prototype.hasOwnProperty.call(
+        categories, item.category
+      )
+      ? item.category
+      : "other";
 
     const card = document.createElement("article");
 
-    card.className = "news-card";
+    card.className = "news-card " + safeCategory;
+
+    const toggle = document.createElement("button");
+
+    toggle.type = "button";
+    toggle.className = "news-toggle";
+    toggle.setAttribute("aria-expanded","false");
+    toggle.setAttribute(
+      "aria-controls",
+      "news-detail-" + index
+    );
+
+    const color = document.createElement("span");
+
+    color.className = "news-color";
+    color.setAttribute("aria-hidden","true");
+
+    const content = document.createElement("div");
+
+    content.className = "news-content";
+
+    const meta = document.createElement("div");
+
+    meta.className = "news-meta";
+
+    const date = document.createElement("span");
+
+    date.className = "date";
+    date.textContent = shortDate(item.date);
 
     const categoryLabel = document.createElement("span");
 
     categoryLabel.className = "category";
 
     categoryLabel.textContent =
-      categories[item.category] || "その他";
+      categories[safeCategory];
 
-    const date = document.createElement("span");
+    const title = document.createElement("span");
 
-    date.className = "date";
-
-    date.textContent = item.date;
-
-    const title = document.createElement("h3");
-
+    title.className = "news-title";
     title.textContent = item.title;
+
+    const arrow = document.createElement("span");
+
+    arrow.className = "news-arrow";
+    arrow.textContent = "›";
+    arrow.setAttribute("aria-hidden","true");
+
+    meta.append(date,categoryLabel);
+
+    content.append(meta,title);
+
+    toggle.append(color,content,arrow);
+
+    const detail = document.createElement("div");
+
+    detail.className = "news-detail";
+    detail.id = "news-detail-" + index;
+    detail.hidden = true;
 
     const summary = document.createElement("p");
 
     summary.textContent = item.summary;
 
-    card.append(categoryLabel,date,title,summary);
+    detail.appendChild(summary);
 
     try {
 
@@ -352,13 +609,32 @@ function renderNews(category = "all") {
         link.textContent =
           "情報元：" + item.source + " ↗";
 
-        card.appendChild(link);
+        detail.appendChild(link);
 
       }
 
     } catch (error) {
+
       console.warn("情報元URLを確認してください");
+
     }
+
+    toggle.addEventListener("click", () => {
+
+      const isOpen = !detail.hidden;
+
+      detail.hidden = isOpen;
+
+      card.classList.toggle("open", !isOpen);
+
+      toggle.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
+      );
+
+    });
+
+    card.append(toggle,detail);
 
     list.appendChild(card);
 
@@ -369,25 +645,34 @@ function renderNews(category = "all") {
 function filterNews(category,button) {
 
   document.querySelectorAll(".filter")
-    .forEach(item =>
-      item.classList.remove("active")
-    );
+    .forEach(item => {
+
+      item.classList.remove("active");
+
+      item.setAttribute("aria-pressed","false");
+
+    });
 
   button.classList.add("active");
+
+  button.setAttribute("aria-pressed","true");
 
   renderNews(category);
 
 }
 
-if (news.length > 0) {
+if (newsItems.length > 0) {
 
-  const latest = [...news]
+  const latest = [...newsItems]
     .sort((a,b) =>
       b.date.localeCompare(a.date)
     )[0];
 
   document.getElementById("update").textContent =
     "最新掲載日：" + latest.date;
+
+  document.getElementById("newsHeaderDate").textContent =
+    headerDate(latest.date);
 
 }
 
