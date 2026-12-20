@@ -1,7 +1,33 @@
 const news = [
   
 
-   {
+     {
+    id: "20261220-asahi-fs-shehzade",
+    date: "2026-12-20",
+    category: "race",
+    title: "朝日杯FS、シェフザーデが2歳マイル王に！",
+    summary: "阪神競馬場で行われた朝日杯FSは、岩田望来騎手が騎乗した2番人気のシェフザーデが優勝。2着ディープリメンバーに2馬身差をつけた。勝ち時計は1分33秒7。",
+    source: "スポーツ報知（netkeiba掲載）",
+    url: "https://news.netkeiba.com/?no=352775&pid=news_view"
+  },
+  {
+    id: "20261220-takada-jump-1000",
+    date: "2026-12-20",
+    category: "jockey",
+    title: "高田潤騎手、JRA障害通算1,000回騎乗達成",
+    summary: "高田潤騎手が中山4Rでトータルクラリティに騎乗し、JRA障害競走で通算1,000回騎乗を達成。史上24人目、現役騎手では9人目となった。",
+    source: "JRA",
+    url: "https://www.jra.go.jp/news/202612/122004.html"
+  },
+  {
+    id: "20261220-arima-pat-support-hours",
+    date: "2026-12-20",
+    category: "other",
+    title: "有馬記念前日・当日、PATサービスセンターの営業時間を拡大",
+    summary: "JRAは有馬記念に合わせてPATサービスセンターの営業時間を延長する。12月26日は8時30分から17時30分、27日は7時から17時まで対応する。",
+    source: "JRA",
+    url: "https://www.jra.go.jp/news/202612/122001.html"
+  },{
     id: "20261216-lord-del-rey",
     date: "2026-12-16",
     category: "horse",
