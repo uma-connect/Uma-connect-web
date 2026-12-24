@@ -4,7 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UMA CONNECT</title>
+
+<title>UMA CONNECT｜競馬ファンの交流・学習プラットフォーム</title>
+
+<meta name="description"
+content="競馬が好き。だから、つながる。UMA CONNECTは競馬ファンのための交流・学習プラットフォームです。競馬仲間募集、競馬クイズ、競馬講座、騎手名鑑、競馬ニュースなどを楽しめます。">
+
+<meta name="theme-color" content="#164734">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UMA CONNECT">
+<meta property="og:locale" content="ja_JP">
+
+<meta property="og:title"
+content="UMA CONNECT｜競馬が好き。だから、つながる。">
+
+<meta property="og:description"
+content="競馬ファンのための交流・学習プラットフォーム。競馬仲間とつながり、競馬をもっと楽しもう！">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@UMA_CONNECT">
 
 <style>
 * {
@@ -414,14 +433,40 @@ details[open] summary::after {
   color: #e0e8e2;
 }
 
+/* フッター */
+
 footer {
   background: #164734;
   padding: 30px 15px;
   margin-top: 25px;
   text-align: center;
-  color: #dfc17c;
+  color: #ffffff;
   font-size: 12px;
   line-height: 2;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  color: #dfc17c;
+  text-decoration: none;
+}
+
+.footer-brand {
+  font-size: 18px;
+  font-weight: bold;
+  color: #dfc17c;
+  letter-spacing: 2px;
+}
+
+.copyright {
+  opacity: 0.7;
 }
 
 a:focus-visible,
@@ -481,9 +526,14 @@ summary:focus-visible {
 
 <section class="notice">
   <strong>📢 運営からのお知らせ</strong>
+
   <p>
-    有馬記念プレリリース・
-    2027年金杯正式リリース予定
+    2026年12月27日 有馬記念プレリリース予定<br>
+    2027年金杯 正式リリース予定
+  </p>
+
+  <p>
+    基本サービスは無料でお楽しみいただけます。
   </p>
 </section>
 
@@ -805,53 +855,33 @@ summary:focus-visible {
 
 </main>
 
-<footer style="
-  background:#164734;
-  color:#ffffff;
-  text-align:center;
-  padding:30px 15px;
-  font-size:12px;
-  line-height:2;
-">
+<!-- フッター -->
 
-  <div style="
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:12px 18px;
-    margin-bottom:20px;
-  ">
+<footer>
 
-    <a href="terms.html"
-       style="color:#dfc17c;text-decoration:none;">
+  <div class="footer-links">
+
+    <a href="terms.html">
       利用規約
     </a>
 
-    <a href="privacy.html"
-       style="color:#dfc17c;text-decoration:none;">
+    <a href="privacy.html">
       プライバシーポリシー
     </a>
 
-    <a href="mailto:umaconnect.official@gmail.com"
-       style="color:#dfc17c;text-decoration:none;">
+    <a href="mailto:umaconnect.official@gmail.com">
       お問い合わせ
     </a>
 
     <a href="https://x.com/UMA_CONNECT"
        target="_blank"
-       rel="noopener noreferrer"
-       style="color:#dfc17c;text-decoration:none;">
+       rel="noopener noreferrer">
       公式X
     </a>
 
   </div>
 
-  <div style="
-    font-size:18px;
-    font-weight:bold;
-    color:#dfc17c;
-    letter-spacing:2px;
-  ">
+  <div class="footer-brand">
     UMA CONNECT
   </div>
 
@@ -859,7 +889,7 @@ summary:focus-visible {
 
   <p>UMA CONNECT 運営事務局</p>
 
-  <div style="opacity:0.7;">
+  <div class="copyright">
     © 2026 UMA CONNECT
   </div>
 
