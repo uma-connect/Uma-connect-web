@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -39,7 +40,8 @@ h2, p {
   text-align: center;
 }
 
-input {
+input[type="email"],
+input[type="password"] {
   width: 100%;
   padding: 14px;
   margin: 8px 0;
@@ -61,7 +63,7 @@ button {
 
 button:disabled {
   opacity: 0.5;
-  cursor: wait;
+  cursor: not-allowed;
 }
 
 .login {
@@ -98,6 +100,73 @@ a {
   font-size: 14px;
   line-height: 1.7;
 }
+
+.agreement-box {
+  background: #f7f5ed;
+  border: 1px solid #ded5b8;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 22px;
+}
+
+.agreement-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.agreement-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.agreement-row input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 3px 0 0;
+  accent-color: #164734;
+  cursor: pointer;
+}
+
+.agreement-row a {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.agreement-note {
+  color: #666666;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.footer-links {
+  border-top: 1px solid #dddddd;
+  padding-top: 18px;
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 15px;
+  font-size: 11px;
+}
+
+.copyright {
+  color: #888888;
+  font-size: 11px;
+  margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    margin: 24px 15px;
+    padding: 22px;
+  }
+}
 </style>
 </head>
 
@@ -126,12 +195,56 @@ aria-label="パスワード">
 ログイン
 </button>
 
-<button class="register" onclick="register()">
-新規会員登録
-</button>
-
 <button class="forgot" onclick="resetPassword()">
 パスワードをお忘れの方
+</button>
+
+<div class="agreement-box">
+
+<div class="agreement-title">
+新規会員登録をご希望の方
+</div>
+
+<div class="agreement-row">
+
+<input type="checkbox"
+id="agreeTerms"
+aria-labelledby="agreementText">
+
+<div id="agreementText">
+
+<a href="terms.html"
+target="_blank"
+rel="noopener noreferrer">
+利用規約
+</a>
+
+および
+
+<a href="privacy.html"
+target="_blank"
+rel="noopener noreferrer">
+プライバシーポリシー
+</a>
+
+を確認し、同意します。
+
+</div>
+
+</div>
+
+<div class="agreement-note">
+新規会員登録には利用規約および
+プライバシーポリシーへの同意が必要です。
+</div>
+
+</div>
+
+<button class="register"
+id="registerButton"
+onclick="register()"
+disabled>
+新規会員登録
 </button>
 
 </div>
@@ -146,9 +259,37 @@ aria-label="パスワード">
 
 <p id="message" role="status"></p>
 
-<p><a href="index.html">
+<p>
+<a href="index.html">
 トップページに戻る
-</a></p>
+</a>
+</p>
+
+<div class="footer-links">
+
+<a href="terms.html">
+利用規約
+</a>
+
+<a href="privacy.html">
+プライバシーポリシー
+</a>
+
+<a href="mailto:umaconnect.official@gmail.com">
+お問い合わせ
+</a>
+
+<a href="https://x.com/UMA_CONNECT"
+target="_blank"
+rel="noopener noreferrer">
+公式X
+</a>
+
+</div>
+
+<p class="copyright">
+© 2026 UMA CONNECT
+</p>
 
 </div>
 
@@ -161,11 +302,24 @@ const client = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+const TERMS_VERSION = "2026-12-27";
+const PRIVACY_VERSION = "2026-12-27";
+
 let processing = false;
+
+const agreeTerms = document.getElementById("agreeTerms");
+const registerButton = document.getElementById("registerButton");
 
 function showMessage(text) {
   document.getElementById("message").textContent = text;
 }
+
+function updateRegisterButton() {
+  registerButton.disabled =
+    processing || !agreeTerms.checked;
+}
+
+agreeTerms.addEventListener("change", updateRegisterButton);
 
 function setBusy(busy) {
   processing = busy;
@@ -173,11 +327,22 @@ function setBusy(busy) {
   document.querySelectorAll(".container button").forEach(button => {
     button.disabled = busy;
   });
+
+  agreeTerms.disabled = busy;
+
+  updateRegisterButton();
 }
 
 function updateScreen(session) {
   document.getElementById("authForm").hidden = !!session;
   document.getElementById("member").hidden = !session;
+
+  if (session) {
+    agreeTerms.checked = false;
+    document.getElementById("password").value = "";
+  }
+
+  updateRegisterButton();
 }
 
 function credentials() {
@@ -195,10 +360,19 @@ function validEmail() {
 async function register() {
   if (processing) return;
 
+  if (!agreeTerms.checked) {
+    showMessage(
+      "利用規約とプライバシーポリシーへの同意が必要です。"
+    );
+    return;
+  }
+
   const { email, password } = credentials();
 
   if (!validEmail() || password.length < 8) {
-    showMessage("正しいメールアドレスと8文字以上のパスワードを入力してください。");
+    showMessage(
+      "正しいメールアドレスと8文字以上のパスワードを入力してください。"
+    );
     return;
   }
 
@@ -210,13 +384,33 @@ async function register() {
       email,
       password,
       options: {
-        emailRedirectTo: new URL("login.html", location.href).href
+        emailRedirectTo: new URL(
+          "login.html",
+          location.href
+        ).href,
+
+        data: {
+          terms_agreed: true,
+          privacy_agreed: true,
+          terms_version: TERMS_VERSION,
+          privacy_version: PRIVACY_VERSION,
+          agreed_at: new Date().toISOString()
+        }
       }
     });
 
-    showMessage(error
-      ? "登録できませんでした：" + error.message
-      : "確認メールをご確認ください。");
+    if (error) {
+      showMessage(
+        "登録できませんでした：" + error.message
+      );
+    } else {
+      showMessage(
+        "登録手続きが完了しました。確認メールをご確認ください。"
+      );
+
+      agreeTerms.checked = false;
+      document.getElementById("password").value = "";
+    }
 
   } catch {
     showMessage("通信エラーが発生しました。");
@@ -231,7 +425,9 @@ async function login() {
   const { email, password } = credentials();
 
   if (!validEmail() || !password) {
-    showMessage("メールアドレスとパスワードを入力してください。");
+    showMessage(
+      "メールアドレスとパスワードを入力してください。"
+    );
     return;
   }
 
@@ -261,7 +457,10 @@ async function resetPassword() {
   const email = document.getElementById("email").value.trim();
 
   if (!validEmail()) {
-    showMessage("登録したメールアドレスを入力してから、もう一度押してください。");
+    showMessage(
+      "登録したメールアドレスを入力してから、もう一度押してください。"
+    );
+
     document.getElementById("email").focus();
     return;
   }
@@ -332,6 +531,8 @@ async function logout() {
 client.auth.onAuthStateChange((event, session) => {
   updateScreen(session);
 });
+
+updateRegisterButton();
 </script>
 
 </body>
