@@ -1,4 +1,31 @@
 const news = [
+    {
+    id: "20261224-arima-kinen-draw",
+    date: "2026-12-24",
+    category: "race",
+    title: "有馬記念の枠順確定！クロワデュノールは最内1番",
+    summary: "27日に開催される有馬記念の枠順が決定。クロワデュノールは1枠1番、メイショウタバルは4枠8番、レガレイラは6枠11番、バステールは8枠15番に入った。",
+    source: "日刊スポーツ（JRA-VAN掲載）",
+    url: "https://app.jra-van.jp/PCWeb/Article0003.do?arg1=A001&id=202612240001830&service=web"
+  },
+  {
+    id: "20261224-arima-training-weight",
+    date: "2026-12-24",
+    category: "horse",
+    title: "有馬記念、出走馬の調教後馬体重を発表",
+    summary: "JRAが有馬記念出走馬の調教後馬体重を公表。クロワデュノールは522kg（前走比＋12kg）、ダノンデサイルは524kg（同＋8kg）だった。レース当日の馬体重とは異なる。",
+    source: "JRA",
+    url: "https://www.jra.go.jp/news/202612/122403.html"
+  },
+  {
+    id: "20261224-puro-magic-retirement",
+    date: "2026-12-24",
+    category: "horse",
+    title: "GⅠ馬ピューロマジックが引退、繁殖入りへ",
+    summary: "今年のスプリンターズSを制したピューロマジックが12月23日付で競走馬登録を抹消された。今後は北海道安平町のノーザンファームで繁殖生活に入る予定。",
+    source: "JRA",
+    url: "https://jra.jp/news/202612/122406.html"
+  },
   
 
      {
