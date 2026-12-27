@@ -1,15 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>ログイン | UMA CONNECT</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -20,11 +22,12 @@ body {
 
 header {
   background: #164734;
-  color: #ffffff;
+  color: #fff;
   padding: 24px;
   text-align: center;
   font-size: 24px;
   font-weight: bold;
+  border-bottom: 3px solid #b99a50;
 }
 
 .container {
@@ -40,17 +43,33 @@ h2, p {
   text-align: center;
 }
 
-input[type="email"],
-input[type="password"] {
+h2 {
+  font-size: 23px;
+  margin-top: 0;
+}
+
+.field {
   width: 100%;
   padding: 14px;
   margin: 8px 0;
-  border: 1px solid #cccccc;
+  border: 1px solid #ccc;
   border-radius: 10px;
   font-size: 16px;
 }
 
-button {
+.password-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.password-row .field {
+  flex: 1;
+  min-width: 0;
+}
+
+button, .action {
+  display: block;
   width: 100%;
   padding: 15px;
   margin-top: 12px;
@@ -59,6 +78,8 @@ button {
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  text-align: center;
+  text-decoration: none;
 }
 
 button:disabled {
@@ -77,8 +98,18 @@ button:disabled {
 }
 
 .logout {
-  background: #eeeeee;
+  background: #eee;
   color: #164734;
+}
+
+.toggle {
+  width: auto;
+  padding: 12px;
+  margin: 0;
+  background: #eef2ed;
+  color: #164734;
+  font-size: 13px;
+  flex-shrink: 0;
 }
 
 .forgot {
@@ -99,6 +130,24 @@ a {
   overflow-wrap: anywhere;
   font-size: 14px;
   line-height: 1.7;
+}
+
+#message:empty {
+  display: none;
+}
+
+.password-note {
+  background: #f2f5f0;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 5px 0 10px;
+  color: #555;
+}
+
+.password-note strong {
+  color: #164734;
 }
 
 .agreement-box {
@@ -134,18 +183,52 @@ a {
 
 .agreement-row a {
   font-weight: bold;
-  text-decoration: underline;
 }
 
 .agreement-note {
-  color: #666666;
+  color: #666;
   font-size: 11px;
   line-height: 1.6;
   margin-top: 10px;
 }
 
+/* ログイン・登録完了画面 */
+
+.success-box {
+  background: #f4f7f1;
+  border: 1px solid #d8c69b;
+  border-radius: 14px;
+  padding: 24px 15px;
+  text-align: center;
+  margin-top: 18px;
+}
+
+.success-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #164734;
+  color: white;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  font-size: 30px;
+}
+
+.success-box h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.success-box p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
 .footer-links {
-  border-top: 1px solid #dddddd;
+  border-top: 1px solid #ddd;
   padding-top: 18px;
   margin-top: 24px;
   display: flex;
@@ -156,9 +239,13 @@ a {
 }
 
 .copyright {
-  color: #888888;
+  color: #888;
   font-size: 11px;
   margin-top: 20px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 @media (max-width: 480px) {
@@ -174,327 +261,622 @@ a {
 
 <header>🏇 UMA CONNECT</header>
 
-<div class="container">
+<main class="container">
 
-<h2>会員ログイン</h2>
+<h2 id="pageTitle">会員ログイン</h2>
+
 <p>競馬が好き。だから、つながる。</p>
 
-<div id="authForm">
+<form id="authForm" hidden novalidate>
 
-<input type="email" id="email"
-placeholder="メールアドレス"
-autocomplete="email"
-aria-label="メールアドレス">
+  <input
+    class="field"
+    type="email"
+    id="email"
+    placeholder="メールアドレス"
+    autocomplete="email"
+    aria-label="メールアドレス"
+  >
 
-<input type="password" id="password"
-placeholder="パスワード（8文字以上）"
-autocomplete="current-password"
-aria-label="パスワード">
+  <div class="password-row">
 
-<button class="login" onclick="login()">
-ログイン
-</button>
+    <input
+      class="field"
+      type="password"
+      id="password"
+      placeholder="パスワード"
+      autocomplete="current-password"
+      aria-label="パスワード"
+      aria-describedby="passwordRules"
+    >
 
-<button class="forgot" onclick="resetPassword()">
-パスワードをお忘れの方
-</button>
+    <button
+      type="button"
+      class="toggle"
+      id="togglePassword"
+      aria-pressed="false">
+      表示
+    </button>
 
-<div class="agreement-box">
+  </div>
 
-<div class="agreement-title">
-新規会員登録をご希望の方
-</div>
+  <div class="password-note" id="passwordRules">
 
-<div class="agreement-row">
+    <strong>新規登録時のパスワード条件</strong><br>
 
-<input type="checkbox"
-id="agreeTerms"
-aria-labelledby="agreementText">
+    8文字以上・半角英字と半角数字を
+    各1文字以上含めてください。<br>
 
-<div id="agreementText">
+    記号も使用でき、12文字以上を推奨します。
 
-<a href="terms.html"
-target="_blank"
-rel="noopener noreferrer">
-利用規約
-</a>
+  </div>
 
-および
+  <button type="submit" class="login">
+    ログイン
+  </button>
 
-<a href="privacy.html"
-target="_blank"
-rel="noopener noreferrer">
-プライバシーポリシー
-</a>
+  <button
+    type="button"
+    class="forgot"
+    id="forgotButton">
+    パスワードをお忘れの方
+  </button>
 
-を確認し、同意します。
+  <div class="agreement-box">
 
-</div>
+    <div class="agreement-title">
+      新規会員登録をご希望の方
+    </div>
 
-</div>
+    <div class="agreement-row">
 
-<div class="agreement-note">
-新規会員登録には利用規約および
-プライバシーポリシーへの同意が必要です。
-</div>
+      <input
+        type="checkbox"
+        id="agreeTerms"
+        aria-labelledby="agreementText"
+      >
 
-</div>
+      <div id="agreementText">
 
-<button class="register"
-id="registerButton"
-onclick="register()"
-disabled>
-新規会員登録
-</button>
+        <a href="terms.html"
+           target="_blank"
+           rel="noopener noreferrer">
+          利用規約
+        </a>
 
-</div>
+        および
 
-<div id="member" hidden>
-<p>ログイン中</p>
+        <a href="privacy.html"
+           target="_blank"
+           rel="noopener noreferrer">
+          プライバシーポリシー
+        </a>
 
-<button class="logout" onclick="logout()">
-ログアウト
-</button>
-</div>
+        を確認し、同意します。
 
-<p id="message" role="status"></p>
+      </div>
 
-<p>
-<a href="index.html">
-トップページに戻る
-</a>
+    </div>
+
+    <div class="agreement-note">
+      新規会員登録には利用規約および
+      プライバシーポリシーへの同意が必要です。
+    </div>
+
+  </div>
+
+  <button
+    type="button"
+    class="register"
+    id="registerButton"
+    disabled>
+    新規会員登録
+  </button>
+
+</form>
+
+<!-- 会員登録・ログイン完了画面 -->
+
+<section id="member" class="success-box" hidden>
+
+  <div class="success-icon" aria-hidden="true">
+    ✓
+  </div>
+
+  <h2 id="memberTitle">
+    ログインが完了しました！
+  </h2>
+
+  <p id="memberText">
+    引き続きサービスをお楽しみください。
+  </p>
+
+  <a href="index.html" class="action login">
+    トップページへ進む
+  </a>
+
+  <a href="mypage.html" class="action register">
+    マイページへ進む
+  </a>
+
+  <button
+    type="button"
+    class="logout"
+    id="logoutButton">
+    ログアウト
+  </button>
+
+</section>
+
+<p id="message" role="status">
+  ログイン状態を確認しています…
+</p>
+
+<p id="backLink">
+
+  <a href="index.html">
+    トップページに戻る
+  </a>
+
 </p>
 
 <div class="footer-links">
 
-<a href="terms.html">
-利用規約
-</a>
+  <a href="terms.html">利用規約</a>
 
-<a href="privacy.html">
-プライバシーポリシー
-</a>
+  <a href="privacy.html">
+    プライバシーポリシー
+  </a>
 
-<a href="mailto:umaconnect.official@gmail.com">
-お問い合わせ
-</a>
+  <a href="mailto:umaconnect.official@gmail.com">
+    お問い合わせ
+  </a>
 
-<a href="https://x.com/UMA_CONNECT"
-target="_blank"
-rel="noopener noreferrer">
-公式X
-</a>
+  <a href="https://x.com/UMA_CONNECT"
+     target="_blank"
+     rel="noopener noreferrer">
+    公式X
+  </a>
 
 </div>
 
 <p class="copyright">
-© 2026 UMA CONNECT
+  © 2026 UMA CONNECT
 </p>
 
-</div>
+</main>
 
 <script>
-const SUPABASE_URL = "https://bwgejfnzggbbwgpsbnkg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_UiUJen86MkJyin7r75eZug_2mc6GZ1b";
 
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const SUPABASE_URL =
+  "https://bwgejfnzggbbwgpsbnkg.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_UiUJen86MkJyin7r75eZug_2mc6GZ1b";
 
 const TERMS_VERSION = "2026-12-27";
 const PRIVACY_VERSION = "2026-12-27";
 
-let processing = false;
+const $ = id => document.getElementById(id);
 
-const agreeTerms = document.getElementById("agreeTerms");
-const registerButton = document.getElementById("registerButton");
+const agreeTerms = $("agreeTerms");
+const registerButton = $("registerButton");
+const passwordInput = $("password");
+
+let processing = false;
+let ready = false;
+let registrationUserId = null;
+
+/* メール認証の戻り先を確認 */
+
+const initialHash =
+  new URLSearchParams(location.hash.slice(1));
+
+let signupToken =
+  initialHash.get("type") === "signup"
+    ? initialHash.get("access_token")
+    : null;
+
+const linkError =
+  initialHash.has("error") ||
+  new URLSearchParams(location.search).has("error");
+
+initialHash.delete("access_token");
+initialHash.delete("refresh_token");
 
 function showMessage(text) {
-  document.getElementById("message").textContent = text;
+
+  $("message").textContent = text;
+
 }
 
 function updateRegisterButton() {
+
   registerButton.disabled =
-    processing || !agreeTerms.checked;
+    processing || !ready || !agreeTerms.checked;
+
 }
 
-agreeTerms.addEventListener("change", updateRegisterButton);
+function hidePassword() {
+
+  passwordInput.type = "password";
+
+  $("togglePassword").textContent = "表示";
+
+  $("togglePassword").setAttribute(
+    "aria-pressed", "false"
+  );
+
+}
 
 function setBusy(busy) {
+
   processing = busy;
 
-  document.querySelectorAll(".container button").forEach(button => {
-    button.disabled = busy;
-  });
+  document.querySelectorAll(".container button")
+    .forEach(button => {
+      button.disabled = busy;
+    });
+
+  $("email").disabled = busy;
+
+  passwordInput.disabled = busy;
 
   agreeTerms.disabled = busy;
 
   updateRegisterButton();
+
 }
 
 function updateScreen(session) {
-  document.getElementById("authForm").hidden = !!session;
-  document.getElementById("member").hidden = !session;
 
-  if (session) {
+  const signedIn = Boolean(session?.user);
+
+  $("authForm").hidden = !ready || signedIn;
+
+  $("member").hidden = !signedIn;
+
+  $("backLink").hidden = signedIn;
+
+  $("pageTitle").textContent = signedIn
+    ? "会員ページ"
+    : "会員ログイン";
+
+  if (signedIn) {
+
+    if (
+      signupToken &&
+      session.access_token === signupToken
+    ) {
+
+      registrationUserId = session.user.id;
+
+    }
+
+    const registered =
+      registrationUserId === session.user.id;
+
+    $("memberTitle").textContent = registered
+      ? "会員登録が完了しました！"
+      : "ログインが完了しました！";
+
+    $("memberText").textContent = registered
+
+      ? "UMA CONNECTへようこそ。ご登録ありがとうございます。引き続きサービスをお楽しみください。"
+
+      : "おかえりなさい。引き続きサービスをお楽しみください。";
+
     agreeTerms.checked = false;
-    document.getElementById("password").value = "";
+
+    passwordInput.value = "";
+
+    hidePassword();
+
+  } else {
+
+    registrationUserId = null;
+
   }
 
   updateRegisterButton();
+
 }
 
 function credentials() {
+
   return {
-    email: document.getElementById("email").value.trim(),
-    password: document.getElementById("password").value
+
+    email: $("email").value.trim(),
+
+    password: passwordInput.value
+
   };
+
 }
 
 function validEmail() {
-  const input = document.getElementById("email");
-  return input.value.trim() !== "" && input.checkValidity();
+
+  return $("email").value.trim() !== "" &&
+    $("email").checkValidity();
+
 }
 
+function validNewPassword(password) {
+
+  return password.length >= 8 &&
+    /[A-Za-z]/.test(password) &&
+    /[0-9]/.test(password);
+
+}
+
+/* パスワード表示・非表示 */
+
+$("togglePassword").addEventListener("click", () => {
+
+  const visible =
+    passwordInput.type === "password";
+
+  passwordInput.type = visible
+    ? "text"
+    : "password";
+
+  $("togglePassword").textContent = visible
+    ? "非表示"
+    : "表示";
+
+  $("togglePassword").setAttribute(
+    "aria-pressed",
+    String(visible)
+  );
+
+});
+
+agreeTerms.addEventListener(
+  "change",
+  updateRegisterButton
+);
+
+let client;
+
+/* 新規会員登録 */
+
 async function register() {
-  if (processing) return;
+
+  if (!ready || processing) return;
 
   if (!agreeTerms.checked) {
+
     showMessage(
       "利用規約とプライバシーポリシーへの同意が必要です。"
     );
+
     return;
   }
 
   const { email, password } = credentials();
 
-  if (!validEmail() || password.length < 8) {
+  if (!validEmail()) {
+
     showMessage(
-      "正しいメールアドレスと8文字以上のパスワードを入力してください。"
+      "正しいメールアドレスを入力してください。"
     );
+
+    return;
+  }
+
+  if (!validNewPassword(password)) {
+
+    showMessage(
+      "新規登録には半角英字と半角数字を含む8文字以上のパスワードが必要です。"
+    );
+
     return;
   }
 
   setBusy(true);
+
   showMessage("登録処理中です…");
 
   try {
-    const { error } = await client.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: new URL(
-          "login.html",
-          location.href
-        ).href,
 
-        data: {
-          terms_agreed: true,
-          privacy_agreed: true,
-          terms_version: TERMS_VERSION,
-          privacy_version: PRIVACY_VERSION,
-          agreed_at: new Date().toISOString()
+    const { data, error } =
+
+      await client.auth.signUp({
+
+        email,
+
+        password,
+
+        options: {
+
+          emailRedirectTo: new URL(
+            "login.html",
+            location.href
+          ).href,
+
+          data: {
+
+            terms_agreed: true,
+
+            privacy_agreed: true,
+
+            terms_version: TERMS_VERSION,
+
+            privacy_version: PRIVACY_VERSION,
+
+            agreed_at: new Date().toISOString()
+
+          }
+
         }
-      }
-    });
+
+      });
 
     if (error) {
-      showMessage(
-        "登録できませんでした：" + error.message
-      );
-    } else {
-      showMessage(
-        "登録手続きが完了しました。確認メールをご確認ください。"
+
+      showMessage(error.status === 429
+
+        ? "送信回数の制限に達しました。時間をおいて再度お試しください。"
+
+        : "登録できませんでした。入力内容やパスワードの条件をご確認ください。"
       );
 
-      agreeTerms.checked = false;
-      document.getElementById("password").value = "";
+      return;
+    }
+
+    agreeTerms.checked = false;
+
+    passwordInput.value = "";
+
+    hidePassword();
+
+    if (data.session?.user) {
+
+      registrationUserId = data.session.user.id;
+
+      updateScreen(data.session);
+
+      showMessage("");
+
+    } else {
+
+      showMessage(
+        "登録確認メールをご確認ください。メール内のリンクから登録を完了してください。メールが届かない場合は迷惑メールフォルダもご確認ください。"
+      );
+
     }
 
   } catch {
+
     showMessage("通信エラーが発生しました。");
+
   } finally {
+
     setBusy(false);
+
   }
+
 }
 
+/* ログイン */
+
 async function login() {
-  if (processing) return;
+
+  if (!ready || processing) return;
 
   const { email, password } = credentials();
 
+  // 既存会員には新規登録の文字条件を適用しない。
+
   if (!validEmail() || !password) {
+
     showMessage(
       "メールアドレスとパスワードを入力してください。"
     );
+
     return;
   }
 
   setBusy(true);
+
   showMessage("ログイン処理中です…");
 
   try {
-    const { error } = await client.auth.signInWithPassword({
-      email,
-      password
-    });
 
-    showMessage(error
-      ? "ログインできませんでした。メールアドレスとパスワードをご確認ください。"
-      : "ログイン成功！");
+    const { data, error } =
+
+      await client.auth.signInWithPassword({
+
+        email,
+
+        password
+
+      });
+
+    if (error || !data.session) {
+
+      showMessage(
+        "ログインできませんでした。メールアドレスとパスワードをご確認ください。"
+      );
+
+      return;
+    }
+
+    registrationUserId = null;
+
+    signupToken = null;
+
+    updateScreen(data.session);
+
+    showMessage("");
 
   } catch {
+
     showMessage("通信エラーが発生しました。");
+
   } finally {
+
     setBusy(false);
+
   }
+
 }
 
-async function resetPassword() {
-  if (processing) return;
+/* パスワード再設定 */
 
-  const email = document.getElementById("email").value.trim();
+async function resetPassword() {
+
+  if (!ready || processing) return;
+
+  const email = $("email").value.trim();
 
   if (!validEmail()) {
+
     showMessage(
       "登録したメールアドレスを入力してから、もう一度押してください。"
     );
 
-    document.getElementById("email").focus();
+    $("email").focus();
+
     return;
   }
 
-  const confirmed = confirm(
+  if (!confirm(
     "入力したメールアドレスにパスワード再設定メールを送信しますか？"
-  );
-
-  if (!confirmed) return;
+  )) return;
 
   setBusy(true);
+
   showMessage("再設定メールを送信しています…");
 
   try {
-    const { error } = await client.auth.resetPasswordForEmail(
-      email,
-      {
-        redirectTo: new URL(
-          "reset-password.html",
-          location.href
-        ).href
-      }
-    );
+
+    const { error } =
+
+      await client.auth.resetPasswordForEmail(
+
+        email,
+
+        {
+
+          redirectTo: new URL(
+            "reset-password.html",
+            location.href
+          ).href
+
+        }
+
+      );
 
     if (error) {
-      if (error.status === 429) {
-        showMessage(
-          "送信回数の制限に達しました。時間をおいて再度お試しください。"
-        );
-      } else {
-        showMessage(
-          "再設定メールを送信できませんでした。時間をおいて再度お試しください。"
-        );
-      }
+
+      showMessage(error.status === 429
+
+        ? "送信回数の制限に達しました。時間をおいて再度お試しください。"
+
+        : "再設定メールを送信できませんでした。時間をおいて再度お試しください。"
+      );
+
       return;
     }
 
@@ -503,36 +885,136 @@ async function resetPassword() {
     );
 
   } catch {
+
     showMessage("通信エラーが発生しました。");
+
   } finally {
+
     setBusy(false);
+
   }
+
 }
 
+/* ログアウト */
+
 async function logout() {
-  if (processing) return;
+
+  if (!ready || processing) return;
 
   setBusy(true);
 
   try {
-    const { error } = await client.auth.signOut();
 
-    showMessage(error
-      ? "ログアウトできませんでした。"
-      : "ログアウトしました。");
+    const { error } =
+
+      await client.auth.signOut();
+
+    if (error) {
+
+      showMessage(
+        "ログアウトできませんでした。"
+      );
+
+      return;
+    }
+
+    signupToken = null;
+
+    updateScreen(null);
+
+    showMessage("ログアウトしました。");
 
   } catch {
+
     showMessage("通信エラーが発生しました。");
+
   } finally {
+
     setBusy(false);
+
   }
+
 }
 
-client.auth.onAuthStateChange((event, session) => {
-  updateScreen(session);
+/* イベント設定 */
+
+$("authForm").addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  login();
+
 });
 
-updateRegisterButton();
+registerButton.addEventListener(
+  "click", register
+);
+
+$("forgotButton").addEventListener(
+  "click", resetPassword
+);
+
+$("logoutButton").addEventListener(
+  "click", logout
+);
+
+/* Supabase認証 */
+
+try {
+
+  client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  client.auth.onAuthStateChange((event, session) => {
+
+    const wasReady = ready;
+
+    ready = true;
+
+    updateScreen(session);
+
+    if (event === "INITIAL_SESSION") {
+
+      signupToken = null;
+
+    }
+
+    if (!processing && !wasReady) {
+
+      showMessage(linkError && !session
+
+        ? "認証リンクを確認できませんでした。ログイン画面から再度お試しください。"
+
+        : ""
+      );
+
+    }
+
+  });
+
+  setTimeout(() => {
+
+    if (!ready) {
+
+      showMessage(
+        "認証の確認に時間がかかっています。通信状況をご確認のうえ再読み込みしてください。"
+      );
+
+    }
+
+  }, 10000);
+
+} catch {
+
+  showMessage(
+    "認証サービスを読み込めませんでした。再読み込みしてください。"
+  );
+
+}
+
 </script>
 
 </body>
