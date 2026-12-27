@@ -1,28 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <link rel="canonical"
-href="https://uma-connect.github.io/Uma-connect-web/index.html">
-
-<meta property="og:url"
-content="https://uma-connect.github.io/Uma-connect-web/index.html">
-
-<meta property="og:image"
-content="https://uma-connect.github.io/Uma-connect-web/ogp.png">
-
-<meta property="og:image:alt"
-content="UMA CONNECT 競馬が好き。だから、つながる。">
-
-<meta name="twitter:image"
-content="https://uma-connect.github.io/Uma-connect-web/ogp.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>UMA CONNECT｜競馬ファンの交流・学習プラットフォーム</title>
 
+<link rel="canonical"
+href="https://uma-connect.github.io/Uma-connect-web/index.html">
+
 <meta name="description"
-content="競馬が好き。だから、つながる。UMA CONNECTは競馬ファンのための交流・学習プラットフォームです。競馬仲間募集、競馬クイズ、競馬講座、騎手名鑑、競馬ニュースなどを楽しめます。">
+content="競馬が好き。だから、つながる。UMA CONNECTは競馬ファンのための交流・学習プラットフォームです。競馬仲間募集、競馬クイズ、競馬講座、騎手名鑑、競馬ニュースや動画紹介を楽しめます。">
 
 <meta name="theme-color" content="#164734">
 
@@ -36,8 +24,20 @@ content="UMA CONNECT｜競馬が好き。だから、つながる。">
 <meta property="og:description"
 content="競馬ファンのための交流・学習プラットフォーム。競馬仲間とつながり、競馬をもっと楽しもう！">
 
+<meta property="og:url"
+content="https://uma-connect.github.io/Uma-connect-web/index.html">
+
+<meta property="og:image"
+content="https://uma-connect.github.io/Uma-connect-web/ogp.png">
+
+<meta property="og:image:alt"
+content="UMA CONNECT 競馬が好き。だから、つながる。">
+
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@UMA_CONNECT">
+
+<meta name="twitter:image"
+content="https://uma-connect.github.io/Uma-connect-web/ogp.png">
 
 <style>
 * {
@@ -184,46 +184,19 @@ main {
   margin: 5px 0 0;
 }
 
-/* ニュース */
-
-.news {
-  background: #ffffff;
-  border: 1px solid #d8c69b;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 25px;
-}
-
-.news a {
-  display: block;
-  color: #164734;
-  text-decoration: none;
-}
-
-.news h2 {
-  font-size: 20px;
-  margin: 0 0 8px;
-}
-
-.news p {
-  color: #666;
-  font-size: 13px;
-  margin: 0;
-}
-
 .section-title {
   text-align: center;
-  margin: 30px 0 20px;
+  margin: 26px 0 18px;
   font-size: 21px;
 }
 
-/* ４大カテゴリー */
+/* 5大カテゴリー */
 
 details {
   background: #ffffff;
   border: 1px solid #d8c69b;
   border-radius: 14px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   overflow: hidden;
   scroll-margin-top: 16px;
 }
@@ -233,7 +206,7 @@ summary {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 23px 40px 23px 18px;
+  padding: 18px 40px 18px 18px;
   background: #164734;
   color: white;
   cursor: pointer;
@@ -496,6 +469,7 @@ summary:focus-visible {
 
 <header>
   🏇 UMA CONNECT
+
   <button
     type="button"
     class="menu-toggle"
@@ -505,15 +479,18 @@ summary:focus-visible {
     aria-expanded="false">
     ☰
   </button>
+
 </header>
 
-<nav class="site-menu" id="siteMenu"
-     aria-label="メインメニュー" hidden>
+<nav class="site-menu"
+     id="siteMenu"
+     aria-label="メインメニュー"
+     hidden>
 
   <a href="index.html">🏠 ホーム</a>
   <a href="mypage.html">👤 マイページ</a>
   <a href="login.html">🔑 ログイン・新規登録</a>
-  <a href="news.html">📰 競馬NEWS</a>
+  <a href="#uma-file">📁 UMA FILE</a>
   <a href="#uma-love">❤️ 馬 LOVE</a>
   <a href="#academy">📚 競馬脳</a>
   <a href="#jockey-room">🏇 JOCKEY ROOM</a>
@@ -524,6 +501,7 @@ summary:focus-visible {
 <main>
 
 <section class="hero">
+
   <small>HORSE RACING COMMUNITY</small>
 
   <h1>競馬が好き。<br>だから、つながる。</h1>
@@ -531,14 +509,19 @@ summary:focus-visible {
   <p>競馬好きのための総合プラットフォーム</p>
 
   <div class="hero-actions">
+
     <a href="login.html">ログイン</a>
+
     <a href="login.html" class="register">
       新規会員登録
     </a>
+
   </div>
+
 </section>
 
 <section class="notice">
+
   <strong>📢 運営からのお知らせ</strong>
 
   <p>
@@ -549,247 +532,440 @@ summary:focus-visible {
   <p>
     基本サービスは無料でお楽しみいただけます。
   </p>
+
 </section>
 
-<section class="news">
-  <a href="news.html">
-    <h2>📰 競馬NEWS →</h2>
-    <p>競馬の今を、毎日お届け。</p>
-  </a>
-</section>
+<h2 class="section-title">5つの楽しみ方</h2>
 
-<h2 class="section-title">4つの楽しみ方</h2>
+<!-- UMA FILE -->
+
+<details id="uma-file">
+
+  <summary>
+
+    <span class="category-icon">📁</span>
+
+    <span>
+      <span class="category-en">INFORMATION</span>
+
+      <span class="category-name">UMA FILE</span>
+
+      <span class="category-description">
+        知る・発見する
+      </span>
+    </span>
+
+  </summary>
+
+  <div class="content">
+
+    <a class="room" href="news.html">
+
+      <span class="room-icon">📰</span>
+
+      <span class="room-text">
+
+        <span class="room-name">競馬NEWS</span>
+
+        <span class="room-description">
+          競馬の今を、毎日お届け。
+        </span>
+
+      </span>
+
+      <span class="arrow">›</span>
+
+    </a>
+
+    <a class="room" href="umafile.html">
+
+      <span class="room-icon">🎬</span>
+
+      <span class="room-text">
+
+        <span class="room-name">
+          動画・特集記事
+        </span>
+
+        <span class="room-description">
+          競馬MOVIE・インタビュー・
+          競馬カルチャー・競馬STORY
+        </span>
+
+      </span>
+
+      <span class="arrow">›</span>
+
+    </a>
+
+  </div>
+
+</details>
 
 <!-- 馬 LOVE -->
 
 <details id="uma-love">
+
   <summary>
+
     <span class="category-icon">❤️</span>
+
     <span>
+
       <span class="category-en">COMMUNITY</span>
+
       <span class="category-name">馬 LOVE</span>
+
       <span class="category-description">
         つながる・楽しむ
       </span>
+
     </span>
+
   </summary>
 
   <div class="content">
 
     <a class="room" href="community.html">
+
       <span class="room-icon">💬</span>
+
       <span class="room-text">
+
         <span class="room-name">みんなの広場</span>
+
         <span class="room-description">
           自由投稿・雑談・競馬ネタも大歓迎！
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
     <a class="room" href="community.html?room=friends">
+
       <span class="room-icon">🤝</span>
+
       <span class="room-text">
+
         <span class="room-name">競馬仲間募集</span>
+
         <span class="room-description">
           競馬好きの仲間を見つけよう
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
     <a class="room" href="community.html?room=race">
+
       <span class="room-icon">🏆</span>
+
       <span class="room-text">
+
         <span class="room-name">重賞レースルーム</span>
+
         <span class="room-description">
           今週の重賞で盛り上がろう
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
     <a class="room" href="community.html?room=favorite">
+
       <span class="room-icon">💕</span>
+
       <span class="room-text">
+
         <span class="room-name">推し活ルーム</span>
+
         <span class="room-description">
           大好きな馬・騎手を応援しよう
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
     <a class="room" href="community.html?room=beginner">
+
       <span class="room-icon">🔰</span>
+
       <span class="room-text">
+
         <span class="room-name">初心者ルーム</span>
+
         <span class="room-description">
           気軽に質問して競馬を楽しもう
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
     <a class="room" href="keibao.html">
+
       <span class="room-icon">👑</span>
+
       <span class="room-text">
+
         <span class="room-name">競馬王</span>
+
         <span class="room-description">
           競馬クイズに挑戦！
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
   </div>
+
 </details>
 
 <!-- 競馬脳 -->
 
 <details id="academy">
+
   <summary>
+
     <span class="category-icon">📚</span>
+
     <span>
+
       <span class="category-en">ACADEMY</span>
+
       <span class="category-name">競馬脳</span>
+
       <span class="category-description">
         競馬を学ぶ・知識を深める
       </span>
+
     </span>
+
   </summary>
 
   <div class="content">
 
     <a class="room" href="keibano.html">
+
       <span class="room-icon">📖</span>
+
       <span class="room-text">
+
         <span class="room-name">競馬脳 基礎講座</span>
+
         <span class="room-description">
           基礎から楽しく学ぶ競馬講座
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
     <a class="room" href="keibano.html">
+
       <span class="room-icon">👑</span>
+
       <span class="room-text">
+
         <span class="room-name">競馬脳 PREMIUM</span>
+
         <span class="room-description">
           競馬をもっと深く学ぶ応用講座
         </span>
+
       </span>
+
       <span class="soon">準備中</span>
+
     </a>
 
   </div>
+
 </details>
 
 <!-- JOCKEY ROOM -->
 
 <details id="jockey-room">
+
   <summary>
+
     <span class="category-icon">🏇</span>
+
     <span>
+
       <span class="category-en">JOCKEY</span>
+
       <span class="category-name">JOCKEY ROOM</span>
+
       <span class="category-description">
         騎手の魅力をもっと知る
       </span>
+
     </span>
+
   </summary>
 
   <div class="content">
 
     <a class="room" href="jockey.html">
+
       <span class="room-icon">🌟</span>
+
       <span class="room-text">
+
         <span class="room-name">
           ピックアップジョッキー
         </span>
+
         <span class="room-description">
           注目の騎手を紹介
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
     <a class="room" href="jockey.html">
+
       <span class="room-icon">📖</span>
+
       <span class="room-text">
+
         <span class="room-name">現役騎手名鑑</span>
+
         <span class="room-description">
           美浦・栗東のジョッキーを知ろう
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
     <a class="room" href="jockey.html">
+
       <span class="room-icon">🏆</span>
+
       <span class="room-text">
+
         <span class="room-name">歴戦の騎手</span>
+
         <span class="room-description">
           競馬の歴史を彩ったジョッキー
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
     <a class="room" href="jockey.html">
+
       <span class="room-icon">🔥</span>
+
       <span class="room-text">
+
         <span class="room-name">JOCKEY CHALLENGE</span>
+
         <span class="room-description">
           注目騎手の成績を追いかけよう
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
   </div>
+
 </details>
 
 <!-- 競馬メモリー -->
 
 <details id="memory">
+
   <summary>
+
     <span class="category-icon">📷</span>
+
     <span>
+
       <span class="category-en">MEMORY</span>
+
       <span class="category-name">競馬メモリー</span>
+
       <span class="category-description">
         競馬の思い出を残す
       </span>
+
     </span>
+
   </summary>
 
   <div class="content">
 
     <a class="room" href="memory.html">
+
       <span class="room-icon">📸</span>
+
       <span class="room-text">
+
         <span class="room-name">フォトルーム</span>
+
         <span class="room-description">
           大切な競馬写真を共有しよう
         </span>
+
       </span>
+
       <span class="arrow">›</span>
+
     </a>
 
     <div class="room">
+
       <span class="room-icon">📔</span>
+
       <span class="room-text">
+
         <span class="room-name">競馬日記</span>
+
         <span class="room-description">
           観戦記録や競馬の思い出を残そう
         </span>
+
       </span>
+
       <span class="soon">準備中</span>
+
     </div>
 
   </div>
+
 </details>
 
 <!-- 安心・安全への取り組み -->
@@ -910,12 +1086,19 @@ summary:focus-visible {
 </footer>
 
 <script>
-const menuToggle = document.getElementById("menuToggle");
-const siteMenu = document.getElementById("siteMenu");
+
+const menuToggle =
+  document.getElementById("menuToggle");
+
+const siteMenu =
+  document.getElementById("siteMenu");
 
 function setMenu(open) {
+
   siteMenu.hidden = !open;
-  menuToggle.textContent = open ? "✕" : "☰";
+
+  menuToggle.textContent =
+    open ? "✕" : "☰";
 
   menuToggle.setAttribute(
     "aria-expanded",
@@ -929,38 +1112,54 @@ function setMenu(open) {
 }
 
 menuToggle.addEventListener("click", function () {
+
   setMenu(siteMenu.hidden);
+
 });
 
 document.addEventListener("keydown", function (event) {
+
   if (event.key === "Escape" && !siteMenu.hidden) {
+
     setMenu(false);
+
     menuToggle.focus();
   }
+
 });
 
-siteMenu.querySelectorAll('a[href^="#"]').forEach(function (link) {
-  link.addEventListener("click", function (event) {
-    const target = document.getElementById(
-      link.getAttribute("href").slice(1)
-    );
+siteMenu.querySelectorAll('a[href^="#"]')
+  .forEach(function (link) {
 
-    if (target) {
-      event.preventDefault();
-      target.open = true;
-      setMenu(false);
+    link.addEventListener("click", function (event) {
 
-      target.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+      const target = document.getElementById(
+        link.getAttribute("href").slice(1)
+      );
 
-      target.querySelector("summary").focus({
-        preventScroll: true
-      });
-    }
+      if (target) {
+
+        event.preventDefault();
+
+        target.open = true;
+
+        setMenu(false);
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+        target.querySelector("summary").focus({
+          preventScroll: true
+        });
+
+      }
+
+    });
+
   });
-});
+
 </script>
 
 </body>
