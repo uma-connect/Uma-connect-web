@@ -1,5 +1,31 @@
 const news = [
-    {
+      {
+    id: "20261227-arima-kinen-croix-du-nord",
+    date: "2026-12-27",
+    category: "race",
+    title: "クロワデュノールが有馬記念制覇！父子制覇を達成",
+    summary: "C.デムーロ騎手が騎乗したクロワデュノールが有馬記念を制し、父キタサンブラックとの父子制覇を達成。2着はバステール、3着はダノンデサイル。勝ち時計は2分33秒0だった。",
+    source: "JRA",
+    url: "https://jra.jp/datafile/seiseki/g1/arima/result/arima2026.html"
+  },
+  {
+    id: "20261227-lemaire-leading-jockey",
+    date: "2026-12-27",
+    category: "jockey",
+    title: "C.ルメール騎手が年間176勝、自身4度目の騎手大賞",
+    summary: "C.ルメール騎手が年間176勝、うち重賞15勝を挙げ、2026年度のJRAリーディングジョッキーに輝いた。勝利数・勝率・獲得賞金の3部門でトップとなり、自身4度目の騎手大賞を獲得した。",
+    source: "JRA",
+    url: "https://www.jra.go.jp/news/202612/122708.html"
+  },
+  {
+    id: "20261227-igarashi-kido-final-ride",
+    date: "2026-12-27",
+    category: "jockey",
+    title: "五十嵐雄祐・城戸義政騎手が最後の騎乗を終える",
+    summary: "五十嵐雄祐騎手は阪神5Rのノーブルクライ、城戸義政騎手は阪神11Rのヨリノレジェンドで最後の騎乗を迎えた。ともに2着で騎手生活を締めくくった。",
+    source: "JRA",
+    url: "https://www.jra.go.jp/news/202612/122703.html"
+  },{
     id: "20261224-arima-kinen-draw",
     date: "2026-12-24",
     category: "race",
