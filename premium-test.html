@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+
+<title>PREMIUM決済テスト | UMA CONNECT</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f5f0;
+  color: #164734;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+header {
+  background: #164734;
+  color: white;
+  text-align: center;
+  padding: 24px;
+  font-size: 24px;
+  font-weight: bold;
+  border-bottom: 3px solid #b99a50;
+}
+
+main {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 16px;
+}
+
+.premium {
+  background: #164734;
+  color: white;
+  border: 2px solid #b99a50;
+  border-radius: 20px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.premium h1 {
+  color: #dfc17c;
+  font-size: 24px;
+}
+
+.price {
+  font-size: 40px;
+  color: #dfc17c;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+.price small {
+  font-size: 15px;
+}
+
+.features {
+  text-align: left;
+  line-height: 2.5;
+  border-top: 1px solid #b99a50;
+  padding: 20px 5px;
+  list-style: none;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 10px;
+  background: #dfc17c;
+  color: #164734;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.notice {
+  background: #fff8e5;
+  color: #72571e;
+  font-size: 13px;
+  line-height: 1.8;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  border: 1px solid #d8c69b;
+}
+
+#message {
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin: 25px 0;
+  color: #164734;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🏇 UMA CONNECT</header>
+
+<main>
+
+<div class="notice">
+  🛠️ 運営者専用・決済テスト環境<br>
+  実際の料金は請求されません。
+  本物のカード情報は入力しないでください。
+</div>
+
+<section class="premium">
+
+  <h1>👑 UMA CONNECT PREMIUM</h1>
+
+  <p>もっと深く、もっと楽しく。</p>
+
+  <div class="price">
+    ¥300 <small>／月</small>
+  </div>
+
+  <ul class="features">
+    <li>✓ 競馬脳 PREMIUM（予定）</li>
+    <li>✓ 競馬王 拡張版（予定）</li>
+    <li>✓ 会員限定コンテンツ（予定）</li>
+  </ul>
+
+  <button id="checkoutButton" disabled>
+    テスト決済に進む
+  </button>
+
+  <p id="message" role="status">
+    ログイン状態を確認しています…
+  </p>
+
+</section>
+
+<a class="back" href="login.html">
+  ログイン画面へ
+</a>
+
+<a class="back" href="mypage.html">
+  マイページへ戻る
+</a>
+
+</main>
+
+<footer>© 2026 UMA CONNECT</footer>
+
+<script>
+
+const SUPABASE_URL =
+  "https://bwgejfnzggbbwgpsbnkg.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_UiUJen86MkJyin7r75eZug_2mc6GZ1b";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const button =
+  document.getElementById("checkoutButton");
+
+const message =
+  document.getElementById("message");
+
+async function checkLogin() {
+
+  const { data, error } =
+    await client.auth.getSession();
+
+  if (error || !data.session) {
+
+    message.textContent =
+      "テスト用アカウントでログインしてください。";
+
+    button.disabled = true;
+    return;
+
+  }
+
+  button.disabled = false;
+
+  message.textContent =
+    "テスト決済の準備ができました。";
+
+}
+
+button.addEventListener("click", async () => {
+
+  button.disabled = true;
+
+  message.textContent =
+    "決済画面を準備しています…";
+
+  try {
+
+    const { data, error } =
+      await client.auth.getSession();
+
+    if (error || !data.session) {
+      throw new Error("ログインしてください。");
+    }
+
+    const response = await fetch(
+      SUPABASE_URL +
+      "/functions/v1/create-checkout-test",
+      {
+        method: "POST",
+        headers: {
+          "Authorization":
+            "Bearer " + data.session.access_token,
+          "apikey": SUPABASE_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({})
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.url) {
+      throw new Error(
+        result.error || "決済画面を作成できませんでした。"
+      );
+    }
+
+    const url = new URL(result.url);
+
+    if (
+      url.protocol !== "https:" ||
+      url.hostname !== "checkout.stripe.com"
+    ) {
+      throw new Error("決済先URLが無効です。");
+    }
+
+    location.href = url.href;
+
+  } catch (error) {
+
+    message.textContent =
+      error.message || "通信エラーが発生しました。";
+
+    button.disabled = false;
+
+  }
+
+});
+
+checkLogin().catch(() => {
+  message.textContent = "ログイン状態を確認できませんでした。";
+});
+
+</script>
+
+</body>
+</html>
