@@ -228,6 +228,59 @@ a {
   letter-spacing: 2px;
 }
 
+/* PREMIUMテスト入会 */
+
+.premium-menu {
+  display: block;
+  background: #164734;
+  border: 2px solid #b99a50;
+  border-radius: 14px;
+  padding: 22px 16px;
+  margin-bottom: 18px;
+  text-align: center;
+  text-decoration: none;
+  color: #dfc17c;
+}
+
+.premium-title {
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.premium-price {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.premium-price small {
+  font-size: 12px;
+}
+
+.premium-description {
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.premium-action {
+  display: block;
+  background: #dfc17c;
+  color: #164734;
+  padding: 14px;
+  border-radius: 9px;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+.premium-test-label {
+  font-size: 11px;
+  margin-top: 12px;
+  color: #ffffff;
+}
+
 footer {
   text-align: center;
   padding: 22px;
@@ -351,6 +404,39 @@ UMA CONNECT MEMBER
   <small>ADMIN DASHBOARD</small>
 </a>
 
+<!-- PREMIUMテスト入会 -->
+
+<a class="premium-menu"
+   id="premiumTestMenu"
+   href="premium-test.html"
+   hidden>
+
+<div class="premium-title">
+👑 UMA CONNECT PREMIUM
+</div>
+
+<div class="premium-price">
+¥300 <small>／月</small>
+</div>
+
+<div class="premium-description">
+もっと深く、もっと楽しく。
+<br>
+競馬が好き。だから、つながる。
+</div>
+
+<span class="premium-action">
+PREMIUM テスト入会 ›
+</span>
+
+<div class="premium-test-label">
+管理者限定・テスト決済専用
+</div>
+
+</a>
+
+<!-- PREMIUMテスト入会 ここまで -->
+
 <a class="menu-item" href="community.html">
 💬 馬LOVE・みんなの広場
 <span class="arrow">›</span>
@@ -415,6 +501,9 @@ const logoutButton =
 const adminMenu =
   document.getElementById("adminMenu");
 
+const premiumTestMenu =
+  document.getElementById("premiumTestMenu");
+
 function showMessage(text) {
 
   document.getElementById("message")
@@ -424,6 +513,7 @@ function showMessage(text) {
 async function loadAdminMenu() {
 
   adminMenu.hidden = true;
+  premiumTestMenu.hidden = true;
 
   if (!currentUser) return;
 
@@ -440,11 +530,14 @@ async function loadAdminMenu() {
 
     adminMenu.hidden = data !== true;
 
+    premiumTestMenu.hidden = data !== true;
+
   } catch (error) {
 
     console.error("Admin menu error:", error);
 
     adminMenu.hidden = true;
+    premiumTestMenu.hidden = true;
   }
 }
 
@@ -514,6 +607,7 @@ async function loadProfile() {
       currentUser = null;
       profileReady = false;
       adminMenu.hidden = true;
+      premiumTestMenu.hidden = true;
 
       document.getElementById("profile")
         .hidden = true;
@@ -815,6 +909,7 @@ async function logout() {
     currentUser = null;
     profileReady = false;
     adminMenu.hidden = true;
+    premiumTestMenu.hidden = true;
 
     window.location.href = "login.html";
 
@@ -849,6 +944,7 @@ client.auth.onAuthStateChange((event, session) => {
     currentUser = null;
     profileReady = false;
     adminMenu.hidden = true;
+    premiumTestMenu.hidden = true;
 
     document.getElementById("profile")
       .hidden = true;
