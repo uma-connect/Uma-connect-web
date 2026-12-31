@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>セキュリティ検査</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<h2>契約管理API検査</h2>
+
+<button id="test">検査開始</button>
+
+<pre id="result"></pre>
+
+<script>
+const url = "https://bwgejfnzggbbwgpsbnkg.supabase.co";
+
+const key = "sb_publishable_UiUJen86MkJyin7r75eZug_2mc6GZ1b";
+
+const sb = supabase.createClient(url, key);
+
+const result = document.getElementById("result");
+
+document.getElementById("test").onclick = async () => {
+  result.textContent = "検査中...";
+
+  try {
+    const { data, error } = await sb.auth.getSession();
+    const session = data.session;
+
+    if (error || !session) {
+      result.textContent = "ログインしてください";
+      return;
+    }
+
+    const { data: userData, error: authError } =
+      await sb.auth.getUser(session.access_token);
+
+    if (authError || !userData.user) {
+      result.textContent = "認証エラー";
+      return;
+    }
+
+    const response = await fetch(
+      url + "/functions/v1/create-portal-test",
+      {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + session.access_token,
+          "apikey": key,
+          "Content-Type": "application/json"
+        },
+        body: "{}"
+      }
+    );
+
+    result.textContent =
+      "HTTP " + response.status +
+      "\n" +
+      (response.status === 403
+        ? "アクセス拒否"
+        : "要確認");
+
+  } catch {
+    result.textContent = "通信エラー";
+  }
+};
+</script>
+
+</body>
+</html>
