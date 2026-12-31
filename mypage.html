@@ -293,8 +293,6 @@ a {
   color: #ffffff;
 }
 
-/* PREMIUM会員情報 */
-
 .premium-status {
   display: inline-block;
   padding: 8px 16px;
@@ -328,6 +326,32 @@ a {
   font-size: 12px;
   text-align: center;
   line-height: 1.8;
+}
+
+/* PREMIUM契約管理 */
+
+.portal-button {
+  background: #dfc17c;
+  color: #164734;
+  border: 1px solid #b99a50;
+  margin-top: 24px;
+  padding: 17px 10px;
+  font-size: 15px;
+  border-radius: 10px;
+}
+
+.portal-description {
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 10px 0 0;
+}
+
+#portalMessage {
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
 footer {
@@ -530,6 +554,25 @@ PREMIUM テスト入会 ›
 競馬が好き。だから、つながる。
 </div>
 
+<!-- PREMIUM契約管理ボタン -->
+
+<button
+  type="button"
+  class="portal-button"
+  id="portalButton"
+  hidden
+>
+⚙️ PREMIUM 契約管理 ›
+</button>
+
+<p class="portal-description"
+   id="portalDescription"
+   hidden>
+お支払い方法の変更・請求履歴・解約
+</p>
+
+<p id="portalMessage" role="status" hidden></p>
+
 <div class="premium-test-label">
 テスト会員・実際の課金はありません
 </div>
@@ -537,8 +580,6 @@ PREMIUM テスト入会 ›
 </div>
 
 <p id="premiumMessage" role="status" hidden></p>
-
-<!-- PREMIUMここまで -->
 
 <a class="menu-item" href="community.html">
 💬 馬LOVE・みんなの広場
@@ -628,6 +669,15 @@ const premiumCancelNotice =
 const premiumStateNotice =
   document.getElementById("premiumStateNotice");
 
+const portalButton =
+  document.getElementById("portalButton");
+
+const portalDescription =
+  document.getElementById("portalDescription");
+
+const portalMessage =
+  document.getElementById("portalMessage");
+
 function showMessage(text) {
 
   document.getElementById("message")
@@ -648,9 +698,18 @@ function clearPremiumDisplay() {
   premiumStatus.classList.remove("active");
 
   premiumCancelNotice.hidden = true;
-
   premiumStateNotice.hidden = true;
   premiumStateNotice.textContent = "";
+
+  portalButton.hidden = true;
+  portalButton.disabled = false;
+
+  portalButton.textContent =
+    "⚙️ PREMIUM 契約管理 ›";
+
+  portalDescription.hidden = true;
+  portalMessage.hidden = true;
+  portalMessage.textContent = "";
 }
 
 function clearMemberDisplay() {
@@ -721,7 +780,7 @@ async function loadPremiumMembership(userId) {
     const { data, error } = await client
       .from("premium_memberships_test")
       .select(
-        "status,current_period_end,cancel_at_period_end"
+        "status,current_period_end,cancel_at_period_end,stripe_customer_id"
       )
       .eq("user_id", userId)
       .maybeSingle();
@@ -732,8 +791,6 @@ async function loadPremiumMembership(userId) {
 
     premiumMessage.hidden = true;
 
-    /* 未登録会員 */
-
     if (!data) {
 
       premiumTestMenu.hidden = false;
@@ -741,10 +798,7 @@ async function loadPremiumMembership(userId) {
       return;
     }
 
-    /* 登録済み会員 */
-
     premiumTestMenu.hidden = true;
-
     premiumMemberCard.hidden = false;
 
     const expiryTime =
@@ -818,6 +872,17 @@ async function loadPremiumMembership(userId) {
       premiumStateNotice.hidden = false;
     }
 
+    /* 契約管理ボタン表示 */
+
+    if (
+      typeof data.stripe_customer_id === "string" &&
+      data.stripe_customer_id.startsWith("cus_")
+    ) {
+
+      portalButton.hidden = false;
+      portalDescription.hidden = false;
+    }
+
   } catch (error) {
 
     console.error("Premium membership error:", error);
@@ -830,6 +895,115 @@ async function loadPremiumMembership(userId) {
       "PREMIUM会員情報を取得できませんでした。ページを再読み込みしてください。";
 
     premiumMessage.hidden = false;
+  }
+}
+
+/* Stripe契約管理画面へ移動 */
+
+async function openPremiumPortal() {
+
+  if (
+    !currentUser ||
+    portalButton.hidden ||
+    portalButton.disabled ||
+    premiumMemberCard.hidden
+  ) return;
+
+  const userId = currentUser.id;
+
+  portalButton.disabled = true;
+
+  portalButton.textContent =
+    "契約管理画面を準備しています…";
+
+  portalMessage.hidden = false;
+
+  portalMessage.textContent =
+    "Stripeに接続しています…";
+
+  try {
+
+    const { data, error } =
+      await client.auth.getSession();
+
+    if (
+      error ||
+      !data.session?.access_token ||
+      data.session.user.id !== userId
+    ) {
+
+      throw new Error(
+        "再度ログインしてください。"
+      );
+    }
+
+    if (currentUser?.id !== userId) return;
+
+    const response = await fetch(
+      SUPABASE_URL +
+      "/functions/v1/create-portal-test",
+      {
+        method: "POST",
+        headers: {
+          "Authorization":
+            "Bearer " + data.session.access_token,
+          "apikey": SUPABASE_KEY,
+          "Content-Type": "application/json"
+        },
+        cache: "no-store",
+        body: JSON.stringify({})
+      }
+    );
+
+    const result = await response.json();
+
+    if (currentUser?.id !== userId) return;
+
+    if (!response.ok) {
+
+      throw new Error(
+        typeof result.error === "string"
+          ? result.error
+          : "契約管理画面を作成できませんでした。"
+      );
+    }
+
+    if (typeof result.url !== "string") {
+
+      throw new Error(
+        "契約管理画面を取得できませんでした。"
+      );
+    }
+
+    const portalUrl = new URL(result.url);
+
+    if (
+      portalUrl.origin !==
+      "https://billing.stripe.com"
+    ) {
+
+      throw new Error(
+        "無効な契約管理URLです。"
+      );
+    }
+
+    portalMessage.textContent =
+      "契約管理画面へ移動します。";
+
+    window.location.assign(portalUrl.href);
+
+  } catch (error) {
+
+    if (currentUser?.id !== userId) return;
+
+    portalMessage.textContent =
+      error.message ||
+      "通信エラーが発生しました。";
+
+    portalButton.disabled = false;
+
+    portalButton.textContent =
+      "⚙️ PREMIUM 契約管理 ›";
   }
 }
 
@@ -1230,6 +1404,10 @@ logoutButton.addEventListener(
   "click", logout
 );
 
+portalButton.addEventListener(
+  "click", openPremiumPortal
+);
+
 client.auth.onAuthStateChange((event, session) => {
 
   if (event === "SIGNED_OUT" ||
@@ -1243,6 +1421,16 @@ client.auth.onAuthStateChange((event, session) => {
     window.location.replace("login.html");
   }
 
+});
+
+/* ブラウザの戻る操作でも最新情報を取得 */
+
+window.addEventListener("pageshow", (event) => {
+
+  if (event.persisted) {
+
+    window.location.reload();
+  }
 });
 
 loadProfile();
