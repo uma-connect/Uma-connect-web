@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -84,6 +83,19 @@ h1 {
   border-radius: 20px;
   font-size: 12px;
   font-weight: bold;
+}
+
+.premium-badge {
+  width: fit-content;
+  margin: 10px auto;
+  padding: 8px 18px;
+  background: #dfc17c;
+  color: #164734;
+  border: 1px solid #b99a50;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
 .member-label {
@@ -228,7 +240,7 @@ a {
   letter-spacing: 2px;
 }
 
-/* PREMIUMテスト入会 */
+/* PREMIUM */
 
 .premium-menu {
   display: block;
@@ -279,6 +291,43 @@ a {
   font-size: 11px;
   margin-top: 12px;
   color: #ffffff;
+}
+
+/* PREMIUM会員情報 */
+
+.premium-status {
+  display: inline-block;
+  padding: 8px 16px;
+  margin: 20px 0 14px;
+  border-radius: 30px;
+  background: #f4ebcf;
+  color: #70571e;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.premium-status.active {
+  background: #dfc17c;
+  color: #164734;
+}
+
+.premium-details {
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 2;
+  border-top: 1px solid #b99a50;
+  padding-top: 16px;
+  margin-top: 12px;
+}
+
+.premium-details strong {
+  color: #dfc17c;
+}
+
+#premiumMessage {
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.8;
 }
 
 footer {
@@ -334,6 +383,11 @@ footer {
 <div class="official-badge"
      id="officialBadge" hidden>
 ✓ 公式運営者
+</div>
+
+<div class="premium-badge"
+     id="premiumBadge" hidden>
+👑 PREMIUM TEST MEMBER
 </div>
 
 <div class="member-label" id="memberLabel">
@@ -404,7 +458,7 @@ UMA CONNECT MEMBER
   <small>ADMIN DASHBOARD</small>
 </a>
 
-<!-- PREMIUMテスト入会 -->
+<!-- PREMIUM未登録者用 -->
 
 <a class="premium-menu"
    id="premiumTestMenu"
@@ -435,7 +489,56 @@ PREMIUM テスト入会 ›
 
 </a>
 
-<!-- PREMIUMテスト入会 ここまで -->
+<!-- PREMIUM登録済み会員用 -->
+
+<div class="premium-menu"
+     id="premiumMemberCard"
+     hidden>
+
+<div class="premium-title">
+👑 UMA CONNECT PREMIUM
+</div>
+
+<div class="premium-status"
+     id="premiumStatus"
+     role="status">
+確認中
+</div>
+
+<div class="premium-price">
+¥300 <small>／月</small>
+</div>
+
+<div class="premium-details">
+
+現在の契約期間終了日時
+<br>
+
+<strong id="premiumExpiry">－</strong>
+
+<p id="premiumCancelNotice" hidden>
+契約期間終了時に解約予定です。
+</p>
+
+<p id="premiumStateNotice" hidden></p>
+
+</div>
+
+<div class="premium-description">
+もっと深く、もっと楽しく。
+<br>
+競馬が好き。だから、つながる。
+</div>
+
+<div class="premium-test-label">
+テスト会員・実際の課金はありません
+</div>
+
+</div>
+
+<p id="premiumMessage" role="status" hidden></p>
+
+<!-- PREMIUMここまで -->
 
 <a class="menu-item" href="community.html">
 💬 馬LOVE・みんなの広場
@@ -504,16 +607,69 @@ const adminMenu =
 const premiumTestMenu =
   document.getElementById("premiumTestMenu");
 
+const premiumMemberCard =
+  document.getElementById("premiumMemberCard");
+
+const premiumBadge =
+  document.getElementById("premiumBadge");
+
+const premiumStatus =
+  document.getElementById("premiumStatus");
+
+const premiumMessage =
+  document.getElementById("premiumMessage");
+
+const premiumExpiry =
+  document.getElementById("premiumExpiry");
+
+const premiumCancelNotice =
+  document.getElementById("premiumCancelNotice");
+
+const premiumStateNotice =
+  document.getElementById("premiumStateNotice");
+
 function showMessage(text) {
 
   document.getElementById("message")
     .textContent = text;
 }
 
+function clearPremiumDisplay() {
+
+  premiumTestMenu.hidden = true;
+  premiumMemberCard.hidden = true;
+  premiumBadge.hidden = true;
+  premiumMessage.hidden = true;
+
+  premiumMessage.textContent = "";
+  premiumExpiry.textContent = "－";
+
+  premiumStatus.textContent = "確認中";
+  premiumStatus.classList.remove("active");
+
+  premiumCancelNotice.hidden = true;
+
+  premiumStateNotice.hidden = true;
+  premiumStateNotice.textContent = "";
+}
+
+function clearMemberDisplay() {
+
+  adminMenu.hidden = true;
+
+  clearPremiumDisplay();
+
+  document.getElementById("profile")
+    .hidden = true;
+
+  document.getElementById("memberMenu")
+    .hidden = true;
+}
+
 async function loadAdminMenu() {
 
   adminMenu.hidden = true;
-  premiumTestMenu.hidden = true;
+  clearPremiumDisplay();
 
   if (!currentUser) return;
 
@@ -530,14 +686,150 @@ async function loadAdminMenu() {
 
     adminMenu.hidden = data !== true;
 
-    premiumTestMenu.hidden = data !== true;
+    if (data === true) {
+
+      await loadPremiumMembership(userId);
+    }
 
   } catch (error) {
 
     console.error("Admin menu error:", error);
 
+    if (currentUser?.id !== userId) return;
+
     adminMenu.hidden = true;
+
+    clearPremiumDisplay();
+  }
+}
+
+/* PREMIUM会員資格確認 */
+
+async function loadPremiumMembership(userId) {
+
+  clearPremiumDisplay();
+
+  if (currentUser?.id !== userId) return;
+
+  premiumMessage.textContent =
+    "PREMIUM会員情報を確認しています…";
+
+  premiumMessage.hidden = false;
+
+  try {
+
+    const { data, error } = await client
+      .from("premium_memberships_test")
+      .select(
+        "status,current_period_end,cancel_at_period_end"
+      )
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (currentUser?.id !== userId) return;
+
+    premiumMessage.hidden = true;
+
+    /* 未登録会員 */
+
+    if (!data) {
+
+      premiumTestMenu.hidden = false;
+
+      return;
+    }
+
+    /* 登録済み会員 */
+
     premiumTestMenu.hidden = true;
+
+    premiumMemberCard.hidden = false;
+
+    const expiryTime =
+      data.current_period_end
+        ? Date.parse(data.current_period_end)
+        : NaN;
+
+    const hasValidExpiry =
+      Number.isFinite(expiryTime);
+
+    const isActive =
+      data.status === "active" &&
+      hasValidExpiry &&
+      expiryTime > Date.now();
+
+    if (hasValidExpiry) {
+
+      premiumExpiry.textContent =
+        new Intl.DateTimeFormat("ja-JP", {
+          timeZone: "Asia/Tokyo",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(new Date(expiryTime))
+        + "（日本時間）";
+    }
+
+    if (isActive) {
+
+      premiumBadge.hidden = false;
+
+      premiumStatus.textContent =
+        "✓ テスト会員資格 有効";
+
+      premiumStatus.classList.add("active");
+
+      if (data.cancel_at_period_end === true) {
+
+        premiumCancelNotice.hidden = false;
+      }
+
+    } else {
+
+      premiumBadge.hidden = true;
+
+      premiumStatus.classList.remove("active");
+
+      const statusLabels = {
+
+        active: "有効期限の確認が必要",
+        canceled: "解約済み",
+        past_due: "お支払い確認中",
+        unpaid: "未払い",
+        incomplete: "登録未完了",
+        incomplete_expired: "登録期限切れ",
+        paused: "一時停止中",
+        trialing: "トライアル中",
+        inactive: "無効"
+      };
+
+      premiumStatus.textContent =
+        statusLabels[data.status] ||
+        "会員資格確認中";
+
+      premiumStateNotice.textContent =
+        "現在、テスト会員資格は有効と判定されていません。";
+
+      premiumStateNotice.hidden = false;
+    }
+
+  } catch (error) {
+
+    console.error("Premium membership error:", error);
+
+    if (currentUser?.id !== userId) return;
+
+    clearPremiumDisplay();
+
+    premiumMessage.textContent =
+      "PREMIUM会員情報を取得できませんでした。ページを再読み込みしてください。";
+
+    premiumMessage.hidden = false;
   }
 }
 
@@ -606,14 +898,8 @@ async function loadProfile() {
 
       currentUser = null;
       profileReady = false;
-      adminMenu.hidden = true;
-      premiumTestMenu.hidden = true;
 
-      document.getElementById("profile")
-        .hidden = true;
-
-      document.getElementById("memberMenu")
-        .hidden = true;
+      clearMemberDisplay();
 
       showMessage("ログインしてください。");
 
@@ -624,6 +910,8 @@ async function loadProfile() {
     }
 
     currentUser = data.user;
+
+    const userId = currentUser.id;
 
     document.getElementById("loginGuide")
       .hidden = true;
@@ -639,8 +927,10 @@ async function loadProfile() {
     const result = await client
       .from("profiles")
       .select("username,favorite_horse,bio")
-      .eq("id", currentUser.id)
+      .eq("id", userId)
       .maybeSingle();
+
+    if (currentUser?.id !== userId) return;
 
     if (result.error) {
 
@@ -776,6 +1066,8 @@ async function saveProfile(event) {
       !profileReady ||
       saveButton.disabled) return;
 
+  const userId = currentUser.id;
+
   const username =
     document.getElementById("username")
       .value.trim();
@@ -816,13 +1108,15 @@ async function saveProfile(event) {
     const { error } = await client
       .from("profiles")
       .upsert({
-        id: currentUser.id,
+        id: userId,
         username: username,
         favorite_horse: favoriteHorse,
         bio: bio
       });
 
     if (error) throw error;
+
+    if (currentUser?.id !== userId) return;
 
     document.getElementById("displayName")
       .textContent = username;
@@ -908,8 +1202,8 @@ async function logout() {
 
     currentUser = null;
     profileReady = false;
-    adminMenu.hidden = true;
-    premiumTestMenu.hidden = true;
+
+    clearMemberDisplay();
 
     window.location.href = "login.html";
 
@@ -943,14 +1237,8 @@ client.auth.onAuthStateChange((event, session) => {
 
     currentUser = null;
     profileReady = false;
-    adminMenu.hidden = true;
-    premiumTestMenu.hidden = true;
 
-    document.getElementById("profile")
-      .hidden = true;
-
-    document.getElementById("memberMenu")
-      .hidden = true;
+    clearMemberDisplay();
 
     window.location.replace("login.html");
   }
